@@ -1,0 +1,624 @@
+---
+import type { ComponentProps, HTMLAttributes } from "astro/types";
+import type SectionPropsSource from "@/components/wrapper/Section.astro";
+
+import Img from "@/components/media/Img.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+
+import { destinations, facts } from "@/features/yezfuel/global/content.js";
+
+interface Props
+  extends
+    HTMLAttributes<"div">,
+    Pick<ComponentProps<typeof SectionPropsSource>, "render"> {
+  /** Asset directory URL. Defaults to the bundled assets. */
+  assetBase?: string;
+}
+const {
+  render = true,
+  assetBase = `${import.meta.env.BASE_URL}global-network/`,
+  class: className,
+  ...rest
+} = Astro.props;
+const base = assetBase.replace(/\/$/, "");
+const masks = `--network-globe-mask:url('${base}/globe-mask.avif');--network-city-mask:url('${base}/city-mask.avif');--network-mobile-city-mask:url('${base}/mobile-city-mask.avif');--network-globe-over:url('${base}/globe-over.avif')`;
+---
+
+{
+  render && (
+    <>
+      <global-network
+        class:list={["network-global_wrap", className]}
+        {...rest}
+        id="global"
+        data-asset-base={base}
+        style={masks}
+        role="region"
+        aria-labelledby="network-heading"
+      >
+        <svg
+          class="network-global_color-defs"
+          width={0}
+          height={0}
+          aria-hidden="true"
+          focusable="false"
+        >
+          <defs>
+            <filter
+              id="network-globe-blue"
+              x="0"
+              y="0"
+              width="100%"
+              height="100%"
+              color-interpolation-filters="sRGB"
+            >
+              <feColorMatrix
+                type="matrix"
+                values="0.161262 0.542495 0.054765 0 0.043137  0.137165 0.461432 0.046582 0 0.164706  0.118629 0.399077 0.040287 0 0.313725  0 0 0 1 0"
+              />
+            </filter>
+          </defs>
+        </svg>
+        <div class="network-global_stage">
+          <div class="network-global_city-mask">
+            <div class="network-global_destinations">
+              <Heading tag="h2" variant="h5" id="network-heading">
+                Fuel supply
+                <br />
+                network across
+              </Heading>
+              <div class="network-global_route-diagram" aria-hidden="true">
+                <svg
+                  class="network-global_ship"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 13V8h4V4h5v4h5v5M2 13h20l-3.5 6h-13L2 13ZM8 8h5M7 11h1m3 0h1m3 0h1M2 22c1.7 0 1.7-1 3.3-1s1.7 1 3.4 1 1.6-1 3.3-1 1.7 1 3.3 1 1.7-1 3.4-1 1.6 1 3.3 1" />
+                </svg>
+              </div>
+              <div class="network-global_city-window" aria-hidden="true">
+                <div class="network-global_city-slot">
+                  <ul
+                    data-looping-words-list
+                    class="network-global_city-list network-global_city-item"
+                  >
+                    {[...destinations, ...destinations, ...destinations].map(
+                      (city, i) => (
+                        <li
+                          class:list={[
+                            "network-global_city-item",
+                            { "is-current": i % destinations.length === 0 },
+                          ]}
+                        >
+                          <Paragraph class="network-global_city-name">
+                            {city}
+                          </Paragraph>
+                        </li>
+                      ),
+                    )}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="network-global_word" aria-hidden="true">
+            <svg
+              viewBox="0 0 1440 360"
+              width={1440}
+              height={360}
+              focusable="false"
+            >
+              <>
+                <defs>
+                  <linearGradient
+                    id="network-uae-gradient"
+                    x1="706.771"
+                    y1="40.8779"
+                    x2="706.771"
+                    y2="331.192"
+                    gradientUnits="userSpaceOnUse"
+                  >
+                    <stop stop-color="#001d4b" />
+                    <stop offset="0.117896" stop-color="#082451" />
+                    <stop offset="0.213837" stop-color="#102b56" />
+                    <stop offset="0.2912" stop-color="#18325c" />
+                    <stop offset="0.353363" stop-color="#203962" />
+                    <stop offset="0.403704" stop-color="#284167" />
+                    <stop offset="0.4456" stop-color="#32496e" />
+                    <stop offset="0.48243" stop-color="#3a5074" />
+                    <stop offset="0.51757" stop-color="#425879" />
+                    <stop offset="0.5544" stop-color="#4a5f7f" />
+                    <stop offset="0.596296" stop-color="#506483" />
+                    <stop offset="0.646637" stop-color="#566988" />
+                    <stop offset="0.7088" stop-color="#5c6f8c" />
+                    <stop offset="0.786163" stop-color="#5e708d" />
+                    <stop offset="0.882104" stop-color="#627490" />
+                    <stop offset="1" stop-color="#627490" />
+                  </linearGradient>
+                </defs>
+                <text
+                  x="720"
+                  y="321.7"
+                  text-anchor="middle"
+                  fill="url(#network-uae-gradient)"
+                >
+                  UAE
+                </text>
+              </>
+            </svg>
+          </div>
+          <div class="network-global_earth">
+            <Img
+              class="network-global_earth-still"
+              src={`${base}/globe.avif`}
+              width={900}
+              height={900}
+              alt=""
+              loading="eager"
+            />
+            <Img
+              class="network-global_orbits"
+              src={`${base}/mobile-orbits.svg`}
+              width={768}
+              height={768}
+              alt=""
+              loading="eager"
+            />
+            <div
+              class="network-global_globe-view"
+              role="img"
+              tabindex="0"
+              aria-label="Globe centered on the Middle East and Gulf, with the UAE highlighted. Drag or use the left and right arrow keys to rotate."
+            >
+              <canvas aria-hidden="true" />
+            </div>
+          </div>
+        </div>
+          <div class="network-global_facts">
+            {facts.map((fact, index) => (
+              <div
+                id={index === 0 ? "achieve" : undefined}
+                class={`network-global_fact ${fact.position}`}
+                style={`--fact-index:${index}`}
+              >
+                <Paragraph variant="h2" class="network-global_value">
+                  {fact.value}
+                  {fact.unit && <span>{fact.unit}</span>}
+                </Paragraph>
+                <div class="network-global_fact-copy">
+                  <Heading tag="h3" variant="h3">
+                    {fact.label}
+                  </Heading>
+                  <Paragraph>{fact.description}</Paragraph>
+                </div>
+              </div>
+            ))}
+          </div>
+      </global-network>
+    </>
+  )
+}
+<script>
+  import { mountGlobalNetwork } from "@/features/yezfuel/global/main.js";
+  class GlobalNetworkElement extends HTMLElement {
+    controller?: ReturnType<typeof mountGlobalNetwork>;
+    connectedCallback() {
+      this.controller ??= mountGlobalNetwork(this);
+    }
+    disconnectedCallback() {
+      this.controller?.destroy();
+      this.controller = undefined;
+    }
+  }
+  if (!customElements.get("global-network"))
+    customElements.define("global-network", GlobalNetworkElement);
+</script>
+
+<style is:global>
+  @layer components {
+    .network-global_wrap,
+    .network-global_style-guide {
+      --network-ink: #000;
+      --network-blue: var(--brand-500);
+      --network-blue-light: var(--brand-muted);
+      --network-ocean: #0b2a50;
+      --network-card: var(--light-100);
+      --network-white: var(--light-100);
+      --network-muted: var(--brand-muted);
+      --network-gutter: 6.666667vw;
+      --network-label: 1.666667vw;
+      --network-copy: 1.111111vw;
+      --network-gradient: linear-gradient(
+        var(--network-blue) 0%,
+        #082451 11.79%,
+        #102b56 21.38%,
+        #18325c 29.12%,
+        #203962 35.34%,
+        #284167 40.37%,
+        #32496e 44.56%,
+        #3a5074 48.24%,
+        #425879 51.76%,
+        #4a5f7f 55.44%,
+        #506483 59.63%,
+        #566988 64.66%,
+        #5c6f8c 70.88%,
+        #5e708d 78.62%,
+        var(--network-blue-light) 88.21%
+      );
+      font-family: var(--font-site);
+      font-weight: var(--primary-medium);
+      line-height: var(--network-style-guide-line-height);
+      color: var(--network-white);
+    }
+    .network-global_wrap {
+      --network-section-space: clamp(2rem, 8svh, 5.5rem);
+      --network-card-height: min(28vw, 50svh);
+      --network-card-width: 26.666667vw;
+      --network-card-step: calc(
+        100svh + var(--network-card-height) + var(--network-section-space)
+      );
+      position: relative;
+      display: block;
+      height: calc(
+        400svh + 3 * var(--network-card-height) + 4 *
+          var(--network-section-space)
+      );
+      background: var(--network-blue-light);
+      isolation: isolate;
+      overflow: clip;
+    }
+    .network-global_wrap * {
+      box-sizing: border-box;
+    }
+    .network-global_color-defs {
+      position: absolute;
+      pointer-events: none;
+    }
+    .network-global_wrap h1,
+    .network-global_wrap h2,
+    .network-global_wrap h3,
+    .network-global_wrap p {
+      margin: 0;
+      font-weight: var(--primary-medium);
+    }
+    .network-global_stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      width: 100%;
+      background: var(--network-gradient);
+      overflow: hidden;
+    }
+    .network-global_word {
+      position: absolute;
+      inset: 0 0 33.333333vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      pointer-events: none;
+      transform: translateY(33.333333vw);
+      will-change: transform;
+    }
+    .network-global_word svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4;
+    }
+    .network-global_word text {
+      font-family: var(--font-site);
+      font-size: var(--network-word-text-size);
+      font-weight: var(--primary-medium);
+      letter-spacing: var(--letter-spacing-normal);
+    }
+    .network-global_city-mask {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      mask-image: var(--network-globe-mask);
+      mask-repeat: no-repeat;
+      mask-position: 50% 0;
+      mask-size: 100% var(--city-mask, 100%);
+      pointer-events: none;
+    }
+    .network-global_destinations {
+      display: grid;
+      grid-template-columns: 24.166667vw 11.666667vw 24.166667vw;
+      gap: 0.833333vw;
+      align-items: center;
+      height: 60%;
+      justify-content: center;
+      font-size: var(--network-label);
+      line-height: var(--network-style-guide-line-height);
+    }
+    .network-global_destinations h2 {
+      text-align: right;
+      font-size: inherit;
+      line-height: var(--line-height-medium);
+    }
+    .network-global_route-diagram {
+      display: flex;
+      align-items: center;
+      gap: 0.833333vw;
+      height: 2.5vw;
+    }
+    .network-global_route-diagram::before,
+    .network-global_route-diagram::after {
+      content: "";
+      height: 0.0625rem;
+      flex: 1;
+      background: linear-gradient(90deg, #fff0, #ffffff40);
+    }
+    .network-global_route-diagram::after {
+      transform: scaleX(-1);
+    }
+    .network-global_route-diagram svg {
+      width: 1.666667vw;
+      height: 1.666667vw;
+      flex: none;
+    }
+    .network-global_city-window {
+      height: 25vw;
+      display: flex;
+      align-items: center;
+      mask-image: var(--network-city-mask);
+      mask-size: 100% 100%;
+      overflow: hidden;
+    }
+    .network-global_city-slot {
+      width: 100%;
+      height: 2.5vw;
+    }
+    .network-global_city-list {
+      text-transform: uppercase;
+      display: flex;
+      flex-direction: column;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      will-change: transform;
+    }
+    .network-global_city-list li {
+      flex: none;
+      padding: 0.416667vw 0;
+      height: 2.5vw;
+      color: #ffffff26;
+      transition: color 0.2s cubic-bezier(0.77, 0, 0.175, 1);
+      white-space: nowrap;
+    }
+    .network-global_city-list li.is-current {
+      color: var(--light-100);
+    }
+    .network-global_earth {
+      position: absolute;
+      z-index: 1;
+      bottom: 2.5vw;
+      left: 50%;
+      width: 36.666667vw;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--network-ocean);
+      transform: translateX(-50%) translateY(135%) scale(2);
+      will-change: transform;
+    }
+    .network-global_globe-view {
+      position: absolute;
+      inset: -29%;
+      border-radius: 50%;
+      mask-image: var(--network-globe-over);
+      mask-position: var(--globe-mask-x, 50%) 50%;
+      mask-size: 200% 200%;
+      mask-repeat: no-repeat;
+      cursor: grab;
+      touch-action: pan-y;
+    }
+    .network-global_globe-view:active {
+      cursor: grabbing;
+    }
+    .network-global_globe-view:focus-visible {
+      outline: 0.0625rem solid #ffffff60;
+      outline-offset: -0.5rem;
+    }
+    .network-global_globe-view canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .network-global_earth-still {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+    }
+    .network-global_earth-still,
+    .network-global_orbits {
+      filter: url(#network-globe-blue);
+    }
+    .network-global_wrap[data-globe-ready] .network-global_earth-still {
+      visibility: hidden;
+    }
+    .network-global_orbits {
+      display: none;
+    }
+    .network-global_facts {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .network-global_fact {
+      position: absolute;
+      top: calc(
+        100svh + var(--network-section-space) + var(--fact-index) *
+          var(--network-card-step)
+      );
+      width: var(--network-card-width);
+      height: var(--network-card-height);
+      padding: 2vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--network-card);
+      color: var(--network-ink);
+    }
+    .network-global_fact.left {
+      left: var(--network-gutter);
+    }
+    .network-global_fact.center {
+      left: calc((100% - var(--network-card-width)) / 2);
+    }
+    .network-global_fact.right {
+      right: var(--network-gutter);
+    }
+    .network-global_fact :is(h2, h3, p) {
+      font-weight: var(--primary-regular);
+    }
+    .network-global_fact .network-global_value {
+      font-family: var(--font-site);
+      font-size: var(--network-fact-h2-size);
+      line-height: var(--network-fact-h2-line-height);
+      letter-spacing: var(--network-fact-h2-letter-spacing);
+      padding-right: 2.5vw;
+    }
+    .network-global_fact .network-global_value span {
+      display: block;
+    }
+    .network-global_fact h3 {
+      font-size: var(--network-fact-h3-size);
+      line-height: var(--ocean-about-statement-line-height-2);
+      margin-bottom: 1.5em;
+      text-transform: uppercase;
+    }
+    .network-global_fact-copy p {
+      font-size: clamp(0.8125rem, var(--network-copy), 1.25rem);
+      line-height: var(--ocean-hero-line-height);
+    }
+    .network-global_accessible {
+      position: absolute !important;
+      width: 0.0625rem;
+      height: 0.0625rem;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .network-global_wrap {
+      @media (min-width: 62rem) and (max-height: 40.625rem) {
+        & .network-global_fact .network-global_value {
+          font-size: var(--network-fact-h2-size-2);
+        }
+        & .network-global_fact h3 {
+          margin-bottom: 0.8em;
+        }
+      }
+    }
+    .network-global_wrap {
+      @media (max-width: 61.9375rem) {
+        &,
+        & .network-global_style-guide {
+          --network-gutter: 6.451613vw;
+          --network-label: 5.376vw;
+          --network-copy: 3.763vw;
+          --network-card-unit: min(1vw, 0.55svh);
+        }
+        & .network-global_destinations {
+          height: 80%;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          gap: 3.225806vw;
+        }
+        & .network-global_destinations h2 {
+          text-align: center;
+        }
+        & .network-global_route-diagram {
+          width: 31.183vw;
+          height: 31.183vw;
+          transform: rotate(90deg);
+          gap: 3.225806vw;
+        }
+        & .network-global_route-diagram svg {
+          width: 5.376vw;
+          height: 5.376vw;
+          transform: rotate(-90deg);
+        }
+        & .network-global_city-window {
+          width: calc(100% - 2 * var(--network-gutter));
+          height: 8.601763vw;
+          flex: none;
+          mask-image: var(--network-mobile-city-mask);
+        }
+        & .network-global_city-slot {
+          height: 100%;
+          width: 100%;
+        }
+        & .network-global_city-list {
+          flex-direction: row;
+          padding-left: calc(50% - 32.2580645vw);
+        }
+        & .network-global_city-list li {
+          width: 64.516129vw;
+          height: 8.601763vw;
+          text-align: center;
+          padding: 1.612903vw 0;
+        }
+        & .network-global_word {
+          top: auto;
+          bottom: 46.397849vw;
+          inset-inline: 0;
+          display: block;
+          transform: none;
+        }
+        & .network-global_earth {
+          bottom: 0;
+          transform: translate(-50%, 35%);
+          width: 87.096774vw;
+        }
+        &[data-globe-ready] .network-global_orbits {
+          display: none;
+        }
+        & .network-global_orbits {
+          display: block;
+          position: absolute;
+          width: 126.88172vw;
+          height: 126.88172vw;
+          max-width: none;
+          left: 50%;
+          top: 50%;
+          transform: translate(-50%, -50%);
+          pointer-events: none;
+          color: var(--network-muted);
+        }
+        & {
+          --network-card-width: min(74.2vw, 58svh);
+          --network-card-height: min(88vw, 52svh);
+        }
+        & .network-global_fact {
+          padding: calc(5 * var(--network-card-unit));
+        }
+        & .network-global_fact .network-global_value {
+          font-size: calc(12.9 * var(--network-card-unit));
+          padding-right: calc(8 * var(--network-card-unit));
+        }
+        & .network-global_fact h3 {
+          font-size: max(0.75rem, 2.688172 * var(--network-card-unit));
+        }
+        & .network-global_fact-copy p {
+          font-size: max(0.875rem, 3.763 * var(--network-card-unit));
+        }
+      }
+    }
+    .network-global_wrap {
+      @media (prefers-reduced-motion: reduce) {
+        & .network-global_city-list li {
+          transition: none;
+        }
+      }
+    }
+  }
+</style>

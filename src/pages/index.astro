@@ -1,0 +1,34 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import HeroOcean from "@/components/section/HeroOcean.astro";
+import NetworkGlobal from "@/components/section/NetworkGlobal.astro";
+import JourneyLogistics from "@/components/section/JourneyLogistics.astro";
+import ContactMain from "@/components/section/ContactMain.astro";
+import NavFuel from "@/components/global/NavFuel.astro";
+import FooterFuel from "@/components/global/FooterFuel.astro";
+import CursorProgress from "@/components/global/CursorProgress.astro";
+import switzer from "@/assets/fonts/Switzer-Variable.woff2?url";
+---
+
+<BaseLayout title="Fuel Supply & Marine Bunkering in the UAE" theme="light">
+  <Fragment slot="head">
+    <link
+      rel="preload"
+      href={switzer}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+  </Fragment>
+  <NavFuel slot="nav" contactHref="#contact" />
+  <!-- Ocean and about -->
+  <HeroOcean />
+  <!-- Global supply network -->
+  <NetworkGlobal />
+  <!-- Services, desert journey and partners -->
+  <JourneyLogistics trust />
+  <!-- Enquiries -->
+  <ContactMain />
+  <FooterFuel slot="footer" />
+  <CursorProgress slot="overlay" />
+</BaseLayout>

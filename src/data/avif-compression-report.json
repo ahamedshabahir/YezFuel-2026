@@ -1,0 +1,632 @@
+{
+  "images": [
+    {
+      "source": "public/services/about-office.jpg",
+      "output": "public/services/about-office.avif",
+      "lossless": false,
+      "width": 1300,
+      "height": 1300,
+      "originalBytes": 611467,
+      "previousWebP": null,
+      "bytes": 84953
+    },
+    {
+      "source": "public/services/bunkering-0.jpg",
+      "output": "public/services/bunkering-0.avif",
+      "lossless": false,
+      "width": 2880,
+      "height": 1620,
+      "originalBytes": 3543187,
+      "previousWebP": null,
+      "bytes": 478904
+    },
+    {
+      "source": "public/services/bunkering-1.jpg",
+      "output": "public/services/bunkering-1.avif",
+      "lossless": false,
+      "width": 1280,
+      "height": 1280,
+      "originalBytes": 727288,
+      "previousWebP": null,
+      "bytes": 90997
+    },
+    {
+      "source": "public/services/bunkering-2.jpg",
+      "output": "public/services/bunkering-2.avif",
+      "lossless": false,
+      "width": 1380,
+      "height": 1280,
+      "originalBytes": 835460,
+      "previousWebP": null,
+      "bytes": 60814
+    },
+    {
+      "source": "public/services/bunkering-3.jpg",
+      "output": "public/services/bunkering-3.avif",
+      "lossless": false,
+      "width": 1380,
+      "height": 1280,
+      "originalBytes": 1184582,
+      "previousWebP": null,
+      "bytes": 182457
+    },
+    {
+      "source": "public/services/import-and-export-0.jpg",
+      "output": "public/services/import-and-export-0.avif",
+      "lossless": false,
+      "width": 2890,
+      "height": 1620,
+      "originalBytes": 3124505,
+      "previousWebP": null,
+      "bytes": 407782
+    },
+    {
+      "source": "public/services/import-and-export-1.jpg",
+      "output": "public/services/import-and-export-1.avif",
+      "lossless": false,
+      "width": 1280,
+      "height": 1280,
+      "originalBytes": 1679836,
+      "previousWebP": null,
+      "bytes": 236760
+    },
+    {
+      "source": "public/services/import-and-export-2.jpg",
+      "output": "public/services/import-and-export-2.avif",
+      "lossless": false,
+      "width": 1280,
+      "height": 1280,
+      "originalBytes": 1052797,
+      "previousWebP": null,
+      "bytes": 112090
+    },
+    {
+      "source": "public/services/import-and-export-3.jpg",
+      "output": "public/services/import-and-export-3.avif",
+      "lossless": false,
+      "width": 1380,
+      "height": 1280,
+      "originalBytes": 1535212,
+      "previousWebP": null,
+      "bytes": 234785
+    },
+    {
+      "source": "public/services/island-operation.jpg",
+      "output": "public/services/island-operation.avif",
+      "lossless": false,
+      "width": 1290,
+      "height": 1300,
+      "originalBytes": 1005134,
+      "previousWebP": null,
+      "bytes": 132728
+    },
+    {
+      "source": "public/services/retail-sales-0.jpg",
+      "output": "public/services/retail-sales-0.avif",
+      "lossless": false,
+      "width": 2880,
+      "height": 1620,
+      "originalBytes": 1702343,
+      "previousWebP": null,
+      "bytes": 191912
+    },
+    {
+      "source": "public/services/retail-sales-1.jpg",
+      "output": "public/services/retail-sales-1.avif",
+      "lossless": false,
+      "width": 1380,
+      "height": 1280,
+      "originalBytes": 566931,
+      "previousWebP": null,
+      "bytes": 57437
+    },
+    {
+      "source": "public/services/retail-sales-2.jpg",
+      "output": "public/services/retail-sales-2.avif",
+      "lossless": false,
+      "width": 1380,
+      "height": 1280,
+      "originalBytes": 929716,
+      "previousWebP": null,
+      "bytes": 109329
+    },
+    {
+      "source": "public/services/retail-sales-3.jpg",
+      "output": "public/services/retail-sales-3.avif",
+      "lossless": false,
+      "width": 1380,
+      "height": 1280,
+      "originalBytes": 513179,
+      "previousWebP": null,
+      "bytes": 58114
+    },
+    {
+      "source": "public/services/transportation-0.jpg",
+      "output": "public/services/transportation-0.avif",
+      "lossless": false,
+      "width": 2880,
+      "height": 1620,
+      "originalBytes": 1965987,
+      "previousWebP": null,
+      "bytes": 193744
+    },
+    {
+      "source": "public/services/transportation-1.jpg",
+      "output": "public/services/transportation-1.avif",
+      "lossless": false,
+      "width": 1380,
+      "height": 1280,
+      "originalBytes": 1240803,
+      "previousWebP": null,
+      "bytes": 182883
+    },
+    {
+      "source": "public/services/transportation-2.jpg",
+      "output": "public/services/transportation-2.avif",
+      "lossless": false,
+      "width": 1380,
+      "height": 1280,
+      "originalBytes": 1144695,
+      "previousWebP": null,
+      "bytes": 111322
+    },
+    {
+      "source": "public/services/transportation-3.jpg",
+      "output": "public/services/transportation-3.avif",
+      "lossless": false,
+      "width": 1380,
+      "height": 1280,
+      "originalBytes": 869622,
+      "previousWebP": null,
+      "bytes": 121594
+    },
+    {
+      "source": "public/services/world-islands.jpg",
+      "output": "public/services/world-islands.avif",
+      "lossless": false,
+      "width": 1300,
+      "height": 1300,
+      "originalBytes": 809631,
+      "previousWebP": null,
+      "bytes": 100566
+    },
+    {
+      "source": "public/footer/background-desktop.webp",
+      "output": "public/footer/background-desktop.avif",
+      "lossless": false,
+      "width": 1920,
+      "height": 1092,
+      "originalBytes": 90832,
+      "previousWebP": null,
+      "bytes": 99469
+    },
+    {
+      "source": "public/footer/background-mobile.webp",
+      "output": "public/footer/background-mobile.avif",
+      "lossless": false,
+      "width": 760,
+      "height": 1870,
+      "originalBytes": 41800,
+      "previousWebP": null,
+      "bytes": 46855
+    },
+    {
+      "source": "public/footer/background-tablet.webp",
+      "output": "public/footer/background-tablet.avif",
+      "lossless": false,
+      "width": 1110,
+      "height": 1080,
+      "originalBytes": 63396,
+      "previousWebP": null,
+      "bytes": 68581
+    },
+    {
+      "source": "public/global-network/city-mask.webp",
+      "output": "public/global-network/city-mask.avif",
+      "lossless": true,
+      "width": 1416,
+      "height": 720,
+      "originalBytes": 41156,
+      "previousWebP": null,
+      "bytes": 198546
+    },
+    {
+      "source": "public/global-network/globe-mask.webp",
+      "output": "public/global-network/globe-mask.avif",
+      "lossless": true,
+      "width": 1440,
+      "height": 840,
+      "originalBytes": 49528,
+      "previousWebP": null,
+      "bytes": 189127
+    },
+    {
+      "source": "public/global-network/globe-over.webp",
+      "output": "public/global-network/globe-over.avif",
+      "lossless": true,
+      "width": 1056,
+      "height": 1056,
+      "originalBytes": 79960,
+      "previousWebP": null,
+      "bytes": 168214
+    },
+    {
+      "source": "public/global-network/globe.webp",
+      "output": "public/global-network/globe.avif",
+      "lossless": true,
+      "width": 1056,
+      "height": 1056,
+      "originalBytes": 30186,
+      "previousWebP": null,
+      "bytes": 209136
+    },
+    {
+      "source": "public/global-network/mobile-city-mask.webp",
+      "output": "public/global-network/mobile-city-mask.avif",
+      "lossless": true,
+      "width": 324,
+      "height": 36,
+      "originalBytes": 2006,
+      "previousWebP": null,
+      "bytes": 2510
+    },
+    {
+      "source": "public/trust/partner-artwork.png",
+      "output": "public/trust/partner-artwork.avif",
+      "lossless": true,
+      "width": 1778,
+      "height": 1126,
+      "originalBytes": 243380,
+      "previousWebP": null,
+      "bytes": 131678
+    },
+    {
+      "source": "public/case-studies/yamama-desktop.webp",
+      "output": "public/case-studies/yamama-desktop.avif",
+      "lossless": false,
+      "width": 1920,
+      "height": 1262,
+      "originalBytes": 130580,
+      "previousWebP": null,
+      "bytes": 158756
+    },
+    {
+      "source": "public/case-studies/yamama-mobile.webp",
+      "output": "public/case-studies/yamama-mobile.avif",
+      "lossless": false,
+      "width": 720,
+      "height": 1590,
+      "originalBytes": 69010,
+      "previousWebP": null,
+      "bytes": 83054
+    },
+    {
+      "source": "public/case-studies/yamama-tablet.webp",
+      "output": "public/case-studies/yamama-tablet.avif",
+      "lossless": false,
+      "width": 1110,
+      "height": 1350,
+      "originalBytes": 113324,
+      "previousWebP": null,
+      "bytes": 137509
+    },
+    {
+      "source": "public/ocean-hero/static/images/chapter_preview-00.jpg",
+      "output": "public/ocean-hero/static/images/chapter_preview-00.avif",
+      "lossless": false,
+      "width": 500,
+      "height": 500,
+      "originalBytes": 71233,
+      "previousWebP": null,
+      "bytes": 42386
+    },
+    {
+      "source": "public/ocean-hero/static/images/chapter_preview-01.jpg",
+      "output": "public/ocean-hero/static/images/chapter_preview-01.avif",
+      "lossless": false,
+      "width": 500,
+      "height": 500,
+      "originalBytes": 71816,
+      "previousWebP": null,
+      "bytes": 45159
+    },
+    {
+      "source": "public/ocean-hero/static/images/chapter_preview-02.jpg",
+      "output": "public/ocean-hero/static/images/chapter_preview-02.avif",
+      "lossless": false,
+      "width": 500,
+      "height": 500,
+      "originalBytes": 77027,
+      "previousWebP": null,
+      "bytes": 40408
+    },
+    {
+      "source": "public/ocean-hero/static/images/chapter_preview-03.jpg",
+      "output": "public/ocean-hero/static/images/chapter_preview-03.avif",
+      "lossless": false,
+      "width": 500,
+      "height": 500,
+      "originalBytes": 106976,
+      "previousWebP": null,
+      "bytes": 41060
+    },
+    {
+      "source": "public/ocean-hero/static/images/chapter_preview-04.jpg",
+      "output": "public/ocean-hero/static/images/chapter_preview-04.avif",
+      "lossless": false,
+      "width": 500,
+      "height": 500,
+      "originalBytes": 103159,
+      "previousWebP": null,
+      "bytes": 46318
+    },
+    {
+      "source": "public/ocean-hero/static/images/chapter_preview-05.jpg",
+      "output": "public/ocean-hero/static/images/chapter_preview-05.avif",
+      "lossless": false,
+      "width": 500,
+      "height": 500,
+      "originalBytes": 59951,
+      "previousWebP": null,
+      "bytes": 35868
+    },
+    {
+      "source": "public/ocean-hero/static/images/chapter_preview-06.jpg",
+      "output": "public/ocean-hero/static/images/chapter_preview-06.avif",
+      "lossless": false,
+      "width": 500,
+      "height": 500,
+      "originalBytes": 129266,
+      "previousWebP": null,
+      "bytes": 54776
+    },
+    {
+      "source": "public/ocean-hero/static/images/map-00.png",
+      "output": "public/ocean-hero/static/images/map-00.avif",
+      "lossless": true,
+      "width": 1360,
+      "height": 2480,
+      "originalBytes": 10137324,
+      "previousWebP": null,
+      "bytes": 4317707
+    },
+    {
+      "source": "public/ocean-hero/static/images/map-01.png",
+      "output": "public/ocean-hero/static/images/map-01.avif",
+      "lossless": true,
+      "width": 1360,
+      "height": 2480,
+      "originalBytes": 10137324,
+      "previousWebP": null,
+      "bytes": 3595336
+    },
+    {
+      "source": "public/ocean-hero/static/images/map-02.png",
+      "output": "public/ocean-hero/static/images/map-02.avif",
+      "lossless": true,
+      "width": 1360,
+      "height": 2480,
+      "originalBytes": 10137324,
+      "previousWebP": null,
+      "bytes": 3586592
+    },
+    {
+      "source": "public/ocean-hero/static/images/map-03.png",
+      "output": "public/ocean-hero/static/images/map-03.avif",
+      "lossless": true,
+      "width": 1360,
+      "height": 2480,
+      "originalBytes": 10137324,
+      "previousWebP": null,
+      "bytes": 3195328
+    },
+    {
+      "source": "public/ocean-hero/static/images/map-04.png",
+      "output": "public/ocean-hero/static/images/map-04.avif",
+      "lossless": true,
+      "width": 1360,
+      "height": 2480,
+      "originalBytes": 10137324,
+      "previousWebP": null,
+      "bytes": 3583531
+    },
+    {
+      "source": "public/ocean-hero/static/images/map-05.png",
+      "output": "public/ocean-hero/static/images/map-05.avif",
+      "lossless": true,
+      "width": 1360,
+      "height": 2480,
+      "originalBytes": 10137324,
+      "previousWebP": null,
+      "bytes": 4333362
+    },
+    {
+      "source": "public/ocean-hero/static/images/map-06.png",
+      "output": "public/ocean-hero/static/images/map-06.avif",
+      "lossless": true,
+      "width": 1360,
+      "height": 2480,
+      "originalBytes": 10137324,
+      "previousWebP": null,
+      "bytes": 3597220
+    },
+    {
+      "source": "public/ocean-hero/static/images/timor-leste-01.jpg",
+      "output": "public/ocean-hero/static/images/timor-leste-01.avif",
+      "lossless": false,
+      "width": 1000,
+      "height": 600,
+      "originalBytes": 241961,
+      "previousWebP": null,
+      "bytes": 95634
+    },
+    {
+      "source": "public/ocean-hero/static/images/timor-leste-02.jpg",
+      "output": "public/ocean-hero/static/images/timor-leste-02.avif",
+      "lossless": false,
+      "width": 1000,
+      "height": 600,
+      "originalBytes": 338320,
+      "previousWebP": null,
+      "bytes": 163122
+    },
+    {
+      "source": "public/ocean-hero/static/images/timor-leste-03.jpg",
+      "output": "public/ocean-hero/static/images/timor-leste-03.avif",
+      "lossless": false,
+      "width": 1000,
+      "height": 600,
+      "originalBytes": 167786,
+      "previousWebP": null,
+      "bytes": 78459
+    },
+    {
+      "source": "public/ocean-hero/static/images/timor-leste-04.jpg",
+      "output": "public/ocean-hero/static/images/timor-leste-04.avif",
+      "lossless": false,
+      "width": 1000,
+      "height": 600,
+      "originalBytes": 201285,
+      "previousWebP": null,
+      "bytes": 102565
+    },
+    {
+      "source": "public/ocean-hero/static/images/timor-leste-05.jpg",
+      "output": "public/ocean-hero/static/images/timor-leste-05.avif",
+      "lossless": false,
+      "width": 1000,
+      "height": 600,
+      "originalBytes": 118403,
+      "previousWebP": null,
+      "bytes": 48792
+    },
+    {
+      "source": "public/ocean-hero/static/images/timor-leste-06.jpg",
+      "output": "public/ocean-hero/static/images/timor-leste-06.avif",
+      "lossless": false,
+      "width": 1000,
+      "height": 600,
+      "originalBytes": 153300,
+      "previousWebP": null,
+      "bytes": 99364
+    },
+    {
+      "source": "public/ocean-hero/static/images/timor-leste-07.jpg",
+      "output": "public/ocean-hero/static/images/timor-leste-07.avif",
+      "lossless": false,
+      "width": 1000,
+      "height": 600,
+      "originalBytes": 189510,
+      "previousWebP": null,
+      "bytes": 87753
+    },
+    {
+      "source": "public/dubai-logistics/services/air-freight.webp",
+      "output": "public/dubai-logistics/services/air-freight.avif",
+      "lossless": false,
+      "width": 1536,
+      "height": 1024,
+      "originalBytes": 154962,
+      "previousWebP": null,
+      "bytes": 124152
+    },
+    {
+      "source": "public/dubai-logistics/services/customs-brokerage.webp",
+      "output": "public/dubai-logistics/services/customs-brokerage.avif",
+      "lossless": false,
+      "width": 1536,
+      "height": 1024,
+      "originalBytes": 170188,
+      "previousWebP": null,
+      "bytes": 147829
+    },
+    {
+      "source": "public/dubai-logistics/services/ocean-freight.webp",
+      "output": "public/dubai-logistics/services/ocean-freight.avif",
+      "lossless": false,
+      "width": 1536,
+      "height": 1024,
+      "originalBytes": 262828,
+      "previousWebP": null,
+      "bytes": 220059
+    },
+    {
+      "source": "public/dubai-logistics/services/warehousing-3pl.webp",
+      "output": "public/dubai-logistics/services/warehousing-3pl.avif",
+      "lossless": false,
+      "width": 1536,
+      "height": 1024,
+      "originalBytes": 286786,
+      "previousWebP": null,
+      "bytes": 233598
+    },
+    {
+      "source": "public/dubai-logistics/optimized/sprites/desktop/body.png",
+      "output": "public/dubai-logistics/optimized/sprites/desktop/body.avif",
+      "lossless": true,
+      "width": 3072,
+      "height": 999,
+      "originalBytes": 325264,
+      "previousWebP": 103966,
+      "bytes": 154810
+    },
+    {
+      "source": "public/dubai-logistics/optimized/sprites/desktop/top.png",
+      "output": "public/dubai-logistics/optimized/sprites/desktop/top.avif",
+      "lossless": true,
+      "width": 768,
+      "height": 2910,
+      "originalBytes": 311749,
+      "previousWebP": 97962,
+      "bytes": 151451
+    },
+    {
+      "source": "public/dubai-logistics/optimized/sprites/desktop/wheel.png",
+      "output": "public/dubai-logistics/optimized/sprites/desktop/wheel.avif",
+      "lossless": true,
+      "width": 384,
+      "height": 384,
+      "originalBytes": 45946,
+      "previousWebP": 20124,
+      "bytes": 32606
+    },
+    {
+      "source": "public/dubai-logistics/optimized/sprites/mobile/body.png",
+      "output": "public/dubai-logistics/optimized/sprites/mobile/body.avif",
+      "lossless": true,
+      "width": 1536,
+      "height": 500,
+      "originalBytes": 114711,
+      "previousWebP": 42576,
+      "bytes": 69614
+    },
+    {
+      "source": "public/dubai-logistics/optimized/sprites/mobile/top.png",
+      "output": "public/dubai-logistics/optimized/sprites/mobile/top.avif",
+      "lossless": true,
+      "width": 512,
+      "height": 1940,
+      "originalBytes": 172595,
+      "previousWebP": 59304,
+      "bytes": 93695
+    },
+    {
+      "source": "public/dubai-logistics/optimized/sprites/mobile/wheel.png",
+      "output": "public/dubai-logistics/optimized/sprites/mobile/wheel.avif",
+      "lossless": true,
+      "width": 192,
+      "height": 192,
+      "originalBytes": 16005,
+      "previousWebP": 7134,
+      "bytes": 13333
+    }
+  ],
+  "sourceBytes": 100194624,
+  "avifBytes": 33074493,
+  "retainedFormats": {
+    "svg": "Vector logos/icons remain scalable",
+    "icons": "PNG/ICO retained for browser and webclip compatibility",
+    "social": "JPEG retained for social preview compatibility",
+    "webgl": "KTX2 textures and original build inputs retained; AVIF is not GPU texture compression"
+  }
+}

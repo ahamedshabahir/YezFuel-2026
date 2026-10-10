@@ -1,0 +1,7 @@
+Cargo ship
+Author: hungry_drifter
+Author URL: https://sketchfab.com/hungry_drifter
+Source: https://sketchfab.com/3d-models/cargo-ship-b7c97df584824ca682d26daabf401f87
+License: CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
+
+User-supplied cargo_ship.glb copied without modification. Runtime transform centers and scales the model and positions its hull at the waterline. Embedded geometry, textures, and PBR materials are retained.

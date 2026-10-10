@@ -1,0 +1,12 @@
+{
+  "asset": "public/webgl/textures/clouds/atmosphere-cloud-v2.png",
+  "created": "2026-09-21",
+  "tool": "Built-in image_gen.imagegen",
+  "purpose": "Three world-space cloud banks for the on-load atmospheric descent. Original OceanX cloud textures remain as ocean wisps.",
+  "dimensions": [
+    1254,
+    1254
+  ],
+  "alpha": true,
+  "prompt": "Use case: photorealistic-natural.\nAsset type: a high-resolution transparent RGBA cloud sprite for a cinematic WebGL website. This will be placed horizontally above a realistic ocean, and the camera will fly downward through it.\nPrimary request: one large, irregular, natural white cumulus cloud bank viewed STRAIGHT DOWN from high above, as if photographed from an aircraft looking vertically down. This is a texture asset, not a complete scene.\nComposition: a single asymmetric connected bank of a few billowing cloud lobes, with subtle smaller wisps and naturally torn, feathered semi-transparent edges; cloud occupies about 75% of the square image. Leave generous genuinely transparent margins all around. The camera sees the tops of the cloud, not its side. High-resolution fine atmospheric detail, no repeating pattern.\nLighting: natural daylight from upper left; luminous ivory-white tops, gentle pale cool shadows in folds, bright ambient skylight. Realistic three-dimensional depth, subtle internal layering, soft scattering, convincing vapor edges. Keep shadows light, no charcoal or dark grey.\nBackground: genuinely transparent alpha channel. No sky, ocean, ground, horizon, scenery, checkered pattern, text, logos, borders or drop shadow. No cartoon cotton balls, smoke, procedural noise, extreme contrast or lens blur. Deliver a crisp high-quality photoreal texture, preferably 2048x2048 PNG with transparency."
+}

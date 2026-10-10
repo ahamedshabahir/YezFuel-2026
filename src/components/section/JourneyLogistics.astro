@@ -1,0 +1,123 @@
+---
+import type { ComponentProps, HTMLAttributes } from "astro/types";
+import type SectionPropsSource from "@/components/wrapper/Section.astro";
+
+import LogisticsServices3D from "@/components/section/ServicesLogistics.astro";
+import DubaiLogistics3D from "@/components/section/JourneyDesert.astro";
+import TrustSection from "@/components/section/PartnersTrust.astro";
+
+interface Props
+  extends
+    HTMLAttributes<"div">,
+    Pick<ComponentProps<typeof SectionPropsSource>, "render"> {
+  /** Asset directory URL. Defaults to the bundled assets. */
+  assetBase?: string;
+  /** Rendering quality. `auto` adapts to the device. */
+  quality?: "auto" | "desktop" | "mobile";
+  /** Include the partner section after the desert scene. */
+  trust?: boolean;
+}
+
+const {
+  render = true,
+  assetBase,
+  quality = "auto",
+  trust = false,
+  class: className,
+  ...rest
+} = Astro.props;
+---
+
+{
+  render && (
+    <>
+      <div class:list={["journey-logistics_wrap", className]} {...rest}>
+        <div class="journey-logistics_stage">
+          <LogisticsServices3D assetBase={assetBase} quality={quality} />
+          <DubaiLogistics3D
+            assetBase={assetBase}
+            quality={quality}
+            scrollEntry
+          />
+          {trust && <TrustSection />}
+        </div>
+      </div>
+    </>
+  )
+}
+
+<style is:global>
+  @layer components {
+    .journey-logistics_wrap {
+      display: block;
+      position: relative;
+      background: var(--brand-500);
+    }
+    .journey-logistics_wrap .journey-logistics_stage {
+      display: contents;
+    }
+    .journey-logistics_wrap dubai-logistics-3d .journey-desert_viewport {
+      transition: none;
+    }
+    .journey-logistics_wrap[data-journey-ready] {
+      height: calc(
+        var(--journey-screens) * 100svh + var(--journey-tail-height, 0rem)
+      );
+    }
+    .journey-logistics_wrap[data-journey-ready] .journey-logistics_stage {
+      display: block;
+      position: sticky;
+      top: 0;
+      height: calc(100svh + var(--journey-tail-height, 0rem));
+      overflow: hidden;
+      isolation: isolate;
+      background: var(--brand-500);
+    }
+    .journey-logistics_wrap[data-journey-ready]
+      .journey-logistics_stage
+      > logistics-services-3d,
+    .journey-logistics_wrap[data-journey-ready]
+      .journey-logistics_stage
+      > dubai-logistics-3d {
+      position: absolute;
+      inset: 0;
+      height: 100svh !important;
+      background: transparent;
+    }
+    .journey-logistics_wrap[data-journey-ready]
+      .journey-logistics_stage
+      > logistics-services-3d {
+      z-index: 2;
+      pointer-events: none;
+    }
+    .journey-logistics_wrap[data-journey-ready]
+      .journey-logistics_stage
+      > dubai-logistics-3d {
+      z-index: 1;
+    }
+    .journey-logistics_wrap[data-journey-ready]
+      .services-logistics_scroll-track {
+      height: 100%;
+    }
+    .journey-logistics_wrap[data-journey-ready] .services-logistics_viewport,
+    .journey-logistics_wrap[data-journey-ready]
+      dubai-logistics-3d
+      .journey-desert_viewport {
+      position: absolute;
+      inset: 0;
+      will-change: transform;
+    }
+    .journey-logistics_wrap[data-journey-ready]
+      dubai-logistics-3d
+      .journey-desert_viewport {
+      transform: translate3d(0, var(--desert-entry-y, 100svh), 0);
+    }
+    .journey-logistics_wrap {
+      @media (max-width: 47.9375rem) {
+        &[data-journey-ready] dubai-logistics-3d .journey-desert_viewport {
+          transform: none;
+        }
+      }
+    }
+  }
+</style>

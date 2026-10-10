@@ -1,0 +1,20 @@
+{
+  "variant": "optimized",
+  "model": "optimized/vehicle.glb",
+  "volume": "volumes/cumulus-96.rgba.gz",
+  "textures": {
+    "diff": "optimized/diff-1024.ktx2",
+    "nor_gl": "optimized/nor_gl-1024.ktx2",
+    "rough": "optimized/rough-1024.ktx2",
+    "disp": "optimized/disp-1024.ktx2",
+    "occlusion": "optimized/occlusion.ktx2"
+  },
+  "mobileTextures": {
+    "diff": "optimized/diff-512.ktx2",
+    "nor_gl": "optimized/nor_gl-512.ktx2",
+    "rough": "optimized/rough-512.ktx2",
+    "disp": "optimized/disp-512.ktx2",
+    "occlusion": "optimized/occlusion.ktx2"
+  },
+  "environment": "optimized/environment.rgba16f.gz"
+}

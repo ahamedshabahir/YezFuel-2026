@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 360" fill="none"><title>UAE</title><defs><linearGradient id="uae-gradient" x1="706.771" y1="40.8779" x2="706.771" y2="331.192" gradientUnits="userSpaceOnUse">
+<stop stop-color="#001d4b"></stop>
+<stop offset="0.117896" stop-color="#082451"></stop>
+<stop offset="0.213837" stop-color="#102b56"></stop>
+<stop offset="0.2912" stop-color="#18325c"></stop>
+<stop offset="0.353363" stop-color="#203962"></stop>
+<stop offset="0.403704" stop-color="#284167"></stop>
+<stop offset="0.4456" stop-color="#32496e"></stop>
+<stop offset="0.48243" stop-color="#3a5074"></stop>
+<stop offset="0.51757" stop-color="#425879"></stop>
+<stop offset="0.5544" stop-color="#4a5f7f"></stop>
+<stop offset="0.596296" stop-color="#506483"></stop>
+<stop offset="0.646637" stop-color="#566988"></stop>
+<stop offset="0.7088" stop-color="#5c6f8c"></stop>
+<stop offset="0.786163" stop-color="#5e708d"></stop>
+<stop offset="0.882104" stop-color="#627490"></stop>
+<stop offset="1" stop-color="#627490"></stop>
+</linearGradient></defs><path d="M196.13 40.88L196.13 193.55C196.13 273.84 253.48 331.19 357.11 331.19C460.34 331.19 517.69 273.84 517.69 193.95L517.69 40.88L459.94 40.88L459.94 189.59C459.94 242.59 422.37 284.92 357.11 284.92C291.05 284.92 253.48 242.99 253.48 189.59L253.48 40.88Z" fill="url(#uae-gradient)"/><path d="M556.85 321.7L618.94 321.7L649.79 261.98L831.74 261.98L862.59 321.7L924.68 321.7L774.38 40.88L707.54 40.88ZM671.15 221.24L725.34 116.82L740.37 82.01L741.16 82.01C745.51 92.69 752.63 108.91 756.59 116.82L810.77 221.24Z" fill="url(#uae-gradient)"/><path d="M1025.54 278.59L1025.54 199.09L1234.38 199.09L1234.38 157.95L1025.54 157.95L1025.54 83.99L1241.1 83.99L1241.1 40.88L967.8 40.88L967.8 321.7L1243.87 321.7L1243.87 278.59Z" fill="url(#uae-gradient)"/></svg>

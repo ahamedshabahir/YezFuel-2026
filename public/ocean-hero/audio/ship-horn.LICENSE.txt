@@ -1,0 +1,10 @@
+Boat Horn — Felix Blume
+Source: https://freesound.org/people/felix.blume/sounds/162350/
+High-quality preview: https://cdn.freesound.org/previews/162/162350_1661766-hq.mp3
+License: CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Real cruiser horn recorded in Istanbul in June 2012.
+The website plays only the first 7.2 seconds (one blast and its natural decay),
+with a gentle playback fade and reduced volume. No pitch shifting or looping.
+The supplied preview audio is otherwise unmodified.

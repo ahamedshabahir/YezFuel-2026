@@ -1,0 +1,106 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Button from "@/components/Button.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import { contact } from "@/features/yezfuel/contact/config.js";
+interface Props extends HTMLAttributes<"footer"> {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+const { render = true, class: className, ...rest } = Astro.props;
+const background = `${import.meta.env.BASE_URL}services/import-and-export-0.avif`;
+const home = Astro.url.pathname === import.meta.env.BASE_URL ? "" : import.meta.env.BASE_URL;
+const links = [
+  { key: "services", href: `${home}#our-services`, label: "Our Services" },
+  { key: "achieve", href: `${home}#achieve`, label: "Our Network" },
+  { key: "about", href: `${home}#about-us`, label: "About Us" },
+  { key: "why", href: `${home}#why-us`, label: "Why Us" },
+  { key: "contact", href: `${home}#contact`, label: "Contact" },
+];
+---
+{render && (
+  <footer class:list={["footer-fuel_wrap", className]} {...rest} id="footer">
+    <picture class="footer-fuel_background" aria-hidden="true">
+      <img src={background} alt="" width="2890" height="1620" loading="lazy" decoding="async" />
+    </picture>
+    <ContentWrapper class="footer-fuel_content">
+      <div class="footer-fuel_top">
+        <a class="footer-fuel_brand" href={`${home}#home`} aria-label="YEZ Fuel home">
+          <img src={`${import.meta.env.BASE_URL}brand/logo.svg`} width="270" height="54" alt="YEZ Fuel" loading="lazy" />
+        </a>
+        <nav class="footer-fuel_nav" aria-label="Footer navigation">
+          {links.map(link => <a class="link-underline" href={link.href} data-footer-nav={link.href.startsWith("#") ? link.key : undefined}>{link.label}</a>)}
+        </nav>
+      </div>
+      <div class="footer-fuel_bottom">
+        <div class="footer-fuel_legal">
+          <Paragraph class="footer-fuel_copy">{new Date().getFullYear()} © YEZ Fuel. All rights reserved.</Paragraph>
+          {contact.privacyHref && <a class="link-underline" href={contact.privacyHref}>Privacy Policy</a>}
+        </div>
+        <Button element="link" variant="link" class="footer-fuel_credit" href="https://shab-design.vercel.app/" target="_blank" rel="noopener noreferrer"><span class="link-underline">Created by shab.design</span></Button>
+      </div>
+    </ContentWrapper>
+  </footer>
+)}
+<script>
+  const mountFooter = () => {
+    document.querySelectorAll<HTMLElement>(".footer-fuel_wrap").forEach(footer => {
+      if (footer.dataset.mounted) return;
+      footer.dataset.mounted = "true";
+      const image = footer.querySelector<HTMLImageElement>("picture img")!;
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+      const controller = new AbortController();
+      const options = { signal: controller.signal };
+      let frame = 0;
+      const draw = () => {
+        frame = 0;
+        const rect = footer.getBoundingClientRect();
+        const progress = Math.max(0, Math.min(1, (innerHeight - rect.top) / (innerHeight + rect.height)));
+        image.style.transform = reduced.matches ? "none" : `translateY(${-20 * progress}%)`;
+      };
+      const schedule = () => { if (!frame) frame = requestAnimationFrame(draw); };
+      window.addEventListener("scroll", schedule, { ...options, passive: true });
+      window.addEventListener("resize", schedule, options);
+      reduced.addEventListener("change", schedule, options);
+      draw();
+      document.addEventListener("astro:before-swap", () => { controller.abort(); cancelAnimationFrame(frame); }, { once: true });
+    });
+  };
+  mountFooter();
+  document.addEventListener("astro:page-load", mountFooter);
+</script>
+<style is:global>
+  @layer components {
+    .footer-fuel_wrap { position: relative; isolation: isolate; overflow: clip; background: #101c32; color: #fff; font-family: var(--font-site); padding: clamp(2rem, 5vw, 5rem) 1.25rem 1.25rem; }
+    .footer-fuel_background { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+    .footer-fuel_background img { display: block; width: 100%; height: 125%; object-fit: cover; object-position: 68% 72%; }
+    .footer-fuel_background::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(0 25 57 / 65%), rgb(0 25 57 / 30%) 50%, rgb(0 25 57 / 80%)); }
+    .footer-fuel_content { --_alignment: stretch; }
+    .footer-fuel_wrap a { color: inherit; text-decoration: none; }
+    .footer-fuel_top { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.25rem; align-items: start; }
+    .footer-fuel_brand { display: block; width: min(12rem, 100%); }
+    .footer-fuel_brand img { display: block; width: 100%; height: auto; }
+    .footer-fuel_nav { display: flex; justify-content: flex-end; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; font-size: 0.8125rem; line-height: 1rem; }
+    .footer-fuel_bottom { display: flex; justify-content: space-between; gap: 1.25rem; align-items: center; margin-top: 7.5rem; padding-top: 1.25rem; border-top: 0.0625rem solid rgb(255 255 255 / 25%); font-size: 0.8125rem; line-height: 1rem; }
+    .footer-fuel_legal { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; }
+    .footer-fuel_copy { margin: 0; color: rgb(255 255 255 / 75%); font-size: inherit; }
+    .footer-fuel_credit.button_wrap.link {
+      --link-text-hover: #fff;
+      flex-shrink: 0;
+      font-size: 0.8125rem;
+      background-image: none;
+      border-bottom-color: transparent;
+    }
+    .footer-fuel_wrap a:focus-visible { outline: 0.125rem solid #8ed5ff; outline-offset: 0.25rem; }
+    .footer-fuel_wrap {
+      @media (width < 64rem) {
+        & .footer-fuel_top { grid-template-columns: 1fr; gap: 3rem; }
+        & .footer-fuel_brand { width: 10rem; }
+        & .footer-fuel_nav { justify-content: flex-start; }
+        & .footer-fuel_bottom { flex-direction: column; align-items: flex-start; margin-top: 4rem; }
+        & .footer-fuel_credit { margin-left: 0; }
+      }
+    }
+  }
+</style>

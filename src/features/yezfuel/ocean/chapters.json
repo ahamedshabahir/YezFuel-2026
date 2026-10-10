@@ -1,0 +1,242 @@
+[
+  {
+    "id": "0",
+    "heading1": "United Nations Ocean Conference",
+    "heading2": "UNOC3, a Tide of Progress",
+    "subHeading": "Global action & collective leadership — the High Seas Treaty milestone",
+    "link": "Learn more",
+    "previewImage": {
+      "src": "/static/images/chapter_preview-00.avif",
+      "altText": "alt"
+    },
+    "article": {
+      "sections": [
+        {
+          "type": "title",
+          "text": "Turning the Tide Together"
+        },
+        {
+          "type": "subTitle",
+          "text": "Momentum through science, education, and partnership for the ocean we share"
+        },
+        {
+          "type": "paragraph",
+          "text": "In June 2025, global leaders, scientists, and educators gathered in Nice for the 3rd United Nations Ocean Conference. During the week, nineteen countries advanced the High Seas Treaty (BBNJ Agreement), marking important momentum in safeguarding the largest shared ecosystem on Earth. \n"
+        },
+        {
+          "type": "youtubeEmbed",
+          "url": "https://www.youtube.com/embed/s42JoP-ECwU?si=kD5rX47QvipT8Zl7"
+        },
+        {
+          "type": "paragraph",
+          "text": "OceanX helped bring science and education into the heart of these conversations. The OceanXplorer became a living laboratory for collaboration as partners came aboard to explore how knowledge can support a sustainable ocean future. In the UN Blue Zone, Co-CEO and Chief Science Officer Dr Vincent Pieribone emphasized that open data and shared scientific capability enable all nations to engage fully in ocean governance. In the UN Green Zone, he reached public audiences with why the ocean shapes climate, food security, and life on Earth. Nearby, the Deep Blue Pavilion, created with MBARI, Schmidt Ocean Institute, and WHOI, revealed the deep ocean through immersive storytelling rooted in science.\n"
+        },
+        {
+          "type": "paragraph",
+          "text": "As the week unfolded, the vessel hosted dialogue, showcased technology, and strengthened partnerships that carry discovery into action. By year end, the Treaty reached the threshold for entry into force in 2026, proof that as collaboration grows, so does hope for a sustainable ocean future.\n"
+        }
+      ],
+      "badges": [
+        {
+          "theme": "dark",
+          "text": "2025 UN Ocean Conference"
+        },
+        {
+          "theme": "light",
+          "text": "june 2025"
+        }
+      ],
+      "map": {
+        "location": "NICE, FRANCE",
+        "mapImage": {
+          "src": "/static/images/map-00.avif",
+          "altText": "OceanX UNOC 3"
+        },
+        "x": 22.5,
+        "y": 33.5,
+        "textAlignment": "right"
+      }
+    }
+  },
+  {
+    "id": "1",
+    "heading1": "Around Africa Expedition",
+    "heading2": "Africa’s Ocean Leaders of Tomorrow",
+    "subHeading": "Hands-on discovery inspiring the next generation of ocean stewards",
+    "link": "Learn more",
+    "previewImage": {
+      "src": "/static/images/chapter_preview-01.avif",
+      "altText": "alt"
+    },
+    "article": {
+      "sections": [
+        {
+          "type": "title",
+          "text": "Africa’s Ocean Leaders of Tomorrow"
+        },
+        {
+          "type": "subTitle",
+          "text": "Hands-on discovery inspiring the next generation of ocean stewards"
+        },
+        {
+          "type": "paragraph",
+          "text": "From the Mozambique Channel to Cabo Verde, the Around Africa Expedition, in collaboration with OceanQuest, advanced deep-ocean science while creating opportunities for emerging talent across the continent. Researchers from thirty-one countries joined the voyage, working alongside African and international experts aboard the OceanXplorer to investigate some of the region’s least-studied seamount systems. Across multiple sites, teams mapped complex geological structures, documented coral and sponge communities, and gathered biodiversity and oceanographic data that help explain how these seamounts shape ecosystem productivity and connectivity along Africa’s coasts. \n"
+        },
+        {
+          "type": "youtubeEmbed",
+          "url": "https://www.youtube.com/embed/6HNTZ2m8I00?si=3akgGyTnY0zgN898"
+        },
+        {
+          "type": "paragraph",
+          "text": "OceanX helped bring the deep ocean within reach for those who will shape its future. Early-career participants gained their first experience at sea, while principal investigators and regional specialists contributed expertise that strengthened the scientific output and supported skill development across the cohort. The mission showed how shared access to advanced technology and collaborative fieldwork reinforce scientific networks and build capability for the long term.\n"
+        },
+        {
+          "type": "paragraph",
+          "text": "Recognized as an endorsed UN Ocean Decade Action, the expedition reflects OceanX’s commitment to advancing science and supporting the people who will drive Africa’s ocean future. By investing in both knowledge and leadership, the mission helped inspire a new generation who will carry forward efforts to understand and protect Africa’s ocean.\n"
+        }
+      ],
+      "badges": [
+        {
+          "theme": "dark",
+          "text": "Around Africa Expedition"
+        },
+        {
+          "theme": "light",
+          "text": "Dec 2024 - Apr 2025"
+        }
+      ],
+      "map": {
+        "location": "Around Africa",
+        "mapImage": {
+          "src": "/static/images/map-01.avif",
+          "altText": "Around Africa"
+        },
+        "x": 40,
+        "y": 65,
+        "textAlignment": "left"
+      }
+    }
+  },
+  {
+    "id": "2",
+    "heading1": "Cabo Verde: Digital Deep",
+    "heading2": "Technology Strengthening Stewardship",
+    "subHeading": "AI-enabled research opening new pathways for deep-ocean understanding worldwide",
+    "link": "Learn more",
+    "previewImage": {
+      "src": "/static/images/chapter_preview-02.avif",
+      "altText": "alt"
+    },
+    "article": {
+      "sections": [
+        {
+          "type": "title",
+          "text": "Technology Strengthening Stewardship"
+        },
+        {
+          "type": "subTitle",
+          "text": "AI-enabled research opening new pathways for deep-ocean understanding worldwide"
+        },
+        {
+          "type": "paragraph",
+          "text": "Led jointly by OceanX and Cabo Verde’s Instituto do Mar, Digital Deep advanced artificial intelligence to support deep-ocean research and conservation planning in the Nola Seamount region. Working across the seamounts near Santo Antão and São Vicente, the team focused on habitats that shape biodiversity, fisheries, and ecosystem resilience throughout the surrounding waters.  \n"
+        },
+        {
+          "type": "youtubeEmbed",
+          "url": "https://www.youtube.com/embed/AhUPy8VpO1Q?si=9MnCxpPIC_TspLFQ"
+        },
+        {
+          "type": "paragraph",
+          "text": "Using imaging, eDNA sampling, and oceanographic data, scientists trained SeaSwipe, an onboard AI system that helps recognize patterns in ROV footage and identify where vulnerable marine communities may be found. These insights contribute to the development of a Digital Twin of the seamounts, a dynamic model designed to help visualize habitats in three dimensions and inform future decisions that support ecosystem health.\n"
+        },
+        {
+          "type": "paragraph",
+          "text": "The mission also advanced local capability in ocean technology. Cabo Verdean researchers worked hands-on with AI-driven tools aboard the OceanXplorer, gaining experience that will support continued study and stewardship of these waters. Collaboration between scientific expertise and emerging technology demonstrated an evolving approach to accelerating discovery and understanding of the deep ocean."
+        }
+      ],
+      "badges": [
+        {
+          "theme": "dark",
+          "text": "Cabo Verde Archipelago"
+        },
+        {
+          "theme": "light",
+          "text": "July 2025"
+        }
+      ],
+      "map": {
+        "location": "Cabo Verde Archipelago",
+        "mapImage": {
+          "src": "/static/images/map-02.avif",
+          "altText": "Cabo Verde Archipelago"
+        },
+        "x": 24.6,
+        "y": 41.2,
+        "textAlignment": "right"
+      }
+    }
+  },
+  {
+    "id": "3",
+    "heading1": "Into the Deep: Monsoon Rise",
+    "heading2": "Cooperation Beyond Borders",
+    "subHeading": "AI-enabled research opening new pathways for deep-ocean understanding worldwide",
+    "link": "Learn more",
+    "previewImage": {
+      "src": "/static/images/chapter_preview-03.avif",
+      "altText": "alt"
+    },
+    "article": {
+      "sections": [
+        {
+          "type": "title",
+          "text": "Cooperation Beyond Borders"
+        },
+        {
+          "type": "subTitle",
+          "text": "Strengthening regional networks through joint exploration and shared data"
+        },
+        {
+          "type": "paragraph",
+          "text": "In October 2025, OceanX and the National University of Singapore co-led Into the Deep: Monsoon Rise, a breakthrough expedition bringing researchers from across Southeast Asia and the Pacific into the High Seas. The mission reflected the cooperation envisioned under the BBNJ Agreement, strengthening regional capability to study and protect the ocean beyond national borders.  \n"
+        },
+        {
+          "type": "youtubeEmbed",
+          "url": "https://www.youtube.com/embed/3OtCsNBJU6w?si=dHv9GVIfevaxzEOm"
+        },
+        {
+          "type": "paragraph",
+          "text": "Using advanced mapping and imaging technology, the team revealed previously uncharted seamounts and documented ecosystems shaped by coral, sponges, and the remarkable species that depend on them. These deep habitats influence biodiversity and resilience across the region. Advancing knowledge about them supports informed conservation for generations ahead.\n"
+        },
+        {
+          "type": "paragraph",
+          "text": "The mission’s greatest achievement was how it worked. Scientists, engineers, and storytellers from five countries across Southeast Asia and the Pacific trained together, exchanged methods, and built trust that will support future research across borders. Aboard the OceanXplorer, discovery moved forward through shared expertise and regional leadership, proving that collaboration creates the strongest foundation for ocean science."
+        },
+        {
+          "type": "paragraph",
+          "text": "With these partnerships in place, future deep-ocean research can advance faster and more effectively, strengthening the long-term stewardship that a healthy and resilient ocean requires."
+        }
+      ],
+      "badges": [
+        {
+          "theme": "dark",
+          "text": "Indian Ocean"
+        },
+        {
+          "theme": "light",
+          "text": "October 2025"
+        }
+      ],
+      "map": {
+        "location": "Indian Ocean",
+        "mapImage": {
+          "src": "/static/images/map-03.avif",
+          "altText": "Indian Ocean"
+        },
+        "x": 18.5,
+        "y": 43.5,
+        "textAlignment": "right"
+      }
+    }
+  }
+]

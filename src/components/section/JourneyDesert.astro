@@ -1,0 +1,388 @@
+---
+import type { ComponentProps, HTMLAttributes } from "astro/types";
+import type SectionPropsSource from "@/components/wrapper/Section.astro";
+
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+
+interface Props
+  extends
+    HTMLAttributes<"div">,
+    Pick<ComponentProps<typeof SectionPropsSource>, "render"> {
+  /** Asset directory URL. Defaults to the bundled assets. */
+  assetBase?: string;
+  /** Rendering quality. `auto` adapts to the device. */
+  quality?: "auto" | "desktop" | "mobile";
+  /** Expose scene diagnostics in development. */
+  debug?: boolean;
+  /** Use smaller textures on mobile devices. */
+  mobileTextures?: boolean;
+  /** Start the desert scene during the services transition. */
+  scrollEntry?: boolean;
+}
+
+const {
+  render = true,
+  assetBase = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/dubai-logistics/`,
+  quality = "auto",
+  debug = false,
+  mobileTextures = true,
+  scrollEntry = false,
+  class: className,
+  ...rest
+} = Astro.props;
+---
+
+{
+  render && (
+    <>
+      <dubai-logistics-3d
+        class:list={["journey-desert_wrap", className]}
+        {...rest}
+        role="region"
+        data-asset-base={assetBase}
+        data-quality={quality}
+        data-debug={debug ? "true" : "false"}
+        data-mobile-textures={mobileTextures ? "true" : "false"}
+        data-scroll-entry={scrollEntry ? "true" : "false"}
+        aria-label="Aerial desert highway and Why Us. Scroll down to continue the journey; scroll up to reverse it."
+      >
+        <div class="journey-desert_viewport" data-viewport>
+          <canvas
+            data-scene
+            role="img"
+            aria-label="A silver logistics tanker on a desert highway, seen directly from above. The view continuously pulls away, then rises through clouds to white as you scroll."
+          />
+          <section
+            class="journey-desert_us"
+            aria-label="Why us"
+            aria-hidden="true"
+          >
+            <header id="why-us" class="journey-desert_intro" aria-hidden="true">
+              <Paragraph class="journey-desert_eyebrow">Why us</Paragraph>
+              <Heading tag="h2" variant="h1">
+                Fuel supply that
+                <br />
+                works as hard
+                <br />
+                as you do
+              </Heading>
+            </header>
+            <article
+              class="journey-desert_point journey-desert_point-one"
+              aria-hidden="true"
+            >
+              <span class="journey-desert_point-number" aria-hidden="true">
+                01
+              </span>
+              <Heading tag="h3" variant="h5">
+                One point
+                <br />
+                of contact
+              </Heading>
+              <Paragraph>
+                One team coordinates your fuel enquiry, quote, documentation
+                and delivery.
+              </Paragraph>
+            </article>
+            <article
+              class="journey-desert_point journey-desert_point-two"
+              aria-hidden="true"
+            >
+              <span class="journey-desert_point-number" aria-hidden="true">
+                02
+              </span>
+              <Heading tag="h3" variant="h5">
+                Uae supply
+                <br />
+                network
+              </Heading>
+              <Paragraph>
+                Supply points in Ras Al Khaimah and Fujairah connect fuel
+                deliveries with ports and customers across the UAE.
+              </Paragraph>
+            </article>
+            <article
+              class="journey-desert_point journey-desert_point-three"
+              aria-hidden="true"
+            >
+              <span class="journey-desert_point-number" aria-hidden="true">
+                03
+              </span>
+              <Heading tag="h3" variant="h5">
+                Careful handling
+                <br />
+                at every step
+              </Heading>
+              <Paragraph>
+                Trained crews, maintained equipment and delivery checks
+                support safe petroleum handling on land and at sea.
+              </Paragraph>
+            </article>
+            <article
+              class="journey-desert_point journey-desert_point-four"
+              aria-hidden="true"
+            >
+              <span class="journey-desert_point-number" aria-hidden="true">
+                04
+              </span>
+              <Heading tag="h3" variant="h5">
+                Competitive,
+                <br />
+                transparent pricing
+              </Heading>
+              <Paragraph>
+                Understand the cost upfront, with straightforward rates and
+                sales support at every stage.
+              </Paragraph>
+            </article>
+            <article
+              class="journey-desert_point journey-desert_point-five"
+              aria-hidden="true"
+            >
+              <span class="journey-desert_point-number" aria-hidden="true">
+                05
+              </span>
+              <Heading tag="h3" variant="h5">
+                Fast issue resolution
+              </Heading>
+              <Paragraph>
+                When plans change, the team responds quickly and takes ownership
+                of keeping your delivery on schedule.
+              </Paragraph>
+            </article>
+          </section>
+        </div>
+      </dubai-logistics-3d>
+    </>
+  )
+}
+<script>
+  import "@/features/yezfuel/experience/element.js";
+</script>
+
+<style is:global>
+  @layer components {
+    .journey-desert_wrap {
+      display: block;
+      position: relative;
+      width: 100%;
+      background: var(--light-100);
+      color: #fffdf7;
+      font-family: var(--font-site);
+      color-scheme: light;
+    }
+    .journey-desert_wrap,
+    .journey-desert_wrap * {
+      box-sizing: border-box;
+    }
+    .journey-desert_wrap :is(h1, h2, p) {
+      font-family: inherit;
+      color: inherit;
+    }
+    .journey-desert_wrap
+      :is(.journey-desert_us, .journey-desert_intro, .journey-desert_point) {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+    }
+    .journey-desert_wrap {
+      height: 1500svh;
+    }
+    .journey-desert_wrap .journey-desert_viewport {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: 100svh;
+      overflow: hidden;
+      background: var(--light-100);
+    }
+    .journey-desert_wrap [data-scene] {
+      display: block;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+    }
+    .journey-desert_wrap [data-scene][data-ready="true"] {
+      opacity: 1;
+    }
+    .journey-desert_wrap
+      [data-scene]:not([data-ready="true"])
+      + .journey-desert_us {
+      opacity: 0;
+    }
+    .journey-desert_wrap .journey-desert_us {
+      position: absolute;
+      inset: 0;
+      visibility: visible;
+      pointer-events: none;
+      --readability: 0;
+    }
+    .journey-desert_wrap .journey-desert_us::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: calc(var(--readability) * 0.17);
+      background: #201e1a;
+      pointer-events: none;
+    }
+    .journey-desert_wrap .journey-desert_intro,
+    .journey-desert_wrap .journey-desert_point {
+      position: absolute;
+      top: 0;
+      transform: translateY(120vh);
+      will-change: transform;
+    }
+    .journey-desert_wrap .journey-desert_intro {
+      left: 25%;
+      width: 50%;
+      text-align: center;
+      will-change: transform, opacity, filter;
+    }
+    .journey-desert_wrap .journey-desert_point-number,
+    .journey-desert_wrap .journey-desert_point h3,
+    .journey-desert_wrap .journey-desert_point p {
+      will-change: transform;
+    }
+    .journey-desert_wrap .journey-desert_eyebrow {
+      margin: 0 0 1.125rem;
+      font-size: var(--ocean-hero-size-3);
+      line-height: var(--line-height-large);
+      font-weight: var(--primary-medium);
+      letter-spacing: var(--eyebrow-letter-spacing);
+    }
+    .journey-desert_wrap .journey-desert_intro h2 {
+      font-size: var(--why-intro-h2-size);
+      font-weight: var(--primary-medium);
+      line-height: var(--why-intro-h2-line-height);
+      letter-spacing: var(--why-intro-h2-letter-spacing);
+      margin: 0;
+      text-wrap: balance;
+      text-shadow: 0 0.125rem 1.375rem #29251e22;
+    }
+    .journey-desert_wrap .journey-desert_point {
+      width: 23%;
+      max-width: 20.625rem;
+      text-wrap: balance;
+      text-shadow: 0 0.0625rem 0.75rem #30241945;
+    }
+    .journey-desert_wrap .journey-desert_point-one,
+    .journey-desert_wrap .journey-desert_point-three {
+      right: 59%;
+      text-align: right;
+    }
+    .journey-desert_wrap .journey-desert_point-two,
+    .journey-desert_wrap .journey-desert_point-four {
+      left: 59%;
+      text-align: left;
+    }
+    .journey-desert_wrap .journey-desert_point-five {
+      left: 36%;
+      width: 28%;
+      max-width: none;
+      text-align: center;
+    }
+    .journey-desert_wrap .journey-desert_point-number {
+      font-family: var(--font-site);
+      font-size: var(--ocean-hero-size-3);
+      letter-spacing: var(--point-number-letter-spacing);
+      display: block;
+      margin-bottom: 0.8125rem;
+      color: #fffcf2bb;
+    }
+    .journey-desert_wrap .journey-desert_point h3 {
+      font-size: var(--why-point-h3-size);
+      line-height: var(--why-point-h3-line-height);
+      letter-spacing: var(--why-point-h3-letter-spacing);
+      font-weight: var(--primary-medium);
+      margin: 0 0 0.8125rem;
+    }
+    .journey-desert_wrap .journey-desert_point p {
+      font-size: var(--why-point-p-size);
+      line-height: var(--why-point-p-line-height);
+      letter-spacing: var(--why-point-p-letter-spacing);
+      margin: 0;
+      color: #fffcf2e6;
+    }
+    .journey-desert_wrap {
+      @media (max-width: 47.5rem) {
+        & .journey-desert_intro {
+          left: 8%;
+          width: 84%;
+        }
+        & .journey-desert_intro h2 {
+          font-size: var(--why-intro-h2-size-2);
+        }
+        & .journey-desert_eyebrow {
+          font-size: var(--ocean-hero-size-2);
+          margin-bottom: 0.875rem;
+        }
+        & .journey-desert_point {
+          width: 34%;
+        }
+        & .journey-desert_point-one,
+        & .journey-desert_point-three {
+          right: 60%;
+        }
+        & .journey-desert_point-two,
+        & .journey-desert_point-four {
+          left: 60%;
+        }
+        & .journey-desert_point-five {
+          left: 21%;
+          width: 58%;
+        }
+        & .journey-desert_point-number {
+          font-size: var(--ocean-hero-size-2);
+          margin-bottom: 0.625rem;
+        }
+        & .journey-desert_point h3 {
+          font-size: var(--why-point-h3-size-2);
+          line-height: var(--ocean-heading-line-height);
+          margin-bottom: 0.625rem;
+        }
+        & .journey-desert_point p {
+          font-size: var(--why-point-p-size-2);
+          line-height: var(--ocean-hero-line-height);
+        }
+      }
+    }
+    .journey-desert_wrap {
+      @media (max-height: 38.75rem) and (min-width: 47.5625rem) {
+        & .journey-desert_intro {
+          width: 44%;
+          left: 28%;
+        }
+        & .journey-desert_intro h2 {
+          font-size: var(--why-intro-h2-size-3);
+        }
+        & .journey-desert_point-number {
+          margin-bottom: 0.375rem;
+        }
+        & .journey-desert_point h3 {
+          font-size: var(--why-point-h3-size-3);
+          margin-bottom: 0.4375rem;
+        }
+        & .journey-desert_point p {
+          font-size: var(--ocean-hero-size);
+          line-height: var(--services-item-p-line-height);
+        }
+      }
+    }
+    .journey-desert_wrap .journey-desert_viewport {
+      opacity: 0;
+      transition: opacity 0.18s linear;
+    }
+    .journey-desert_wrap[data-state="ready"] .journey-desert_viewport {
+      opacity: 1;
+    }
+    .journey-desert_wrap {
+      @media (prefers-reduced-motion: reduce) {
+        & .journey-desert_viewport {
+          transition: none;
+        }
+      }
+    }
+  }
+</style>

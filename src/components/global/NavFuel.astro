@@ -1,0 +1,351 @@
+---
+import type { ComponentProps, HTMLAttributes } from "astro/types";
+import type SectionPropsSource from "@/components/wrapper/Section.astro";
+
+import Button from "@/components/Button.astro";
+import Img from "@/components/media/Img.astro";
+
+interface Props
+  extends
+    HTMLAttributes<"div">,
+    Pick<ComponentProps<typeof SectionPropsSource>, "render"> {
+  /** Contact link destination. */
+  contactHref?: string;
+}
+const links = [
+  { href: "#about-us", key: "about", label: "About Us" },
+  { href: "#achieve", key: "achieve", label: "Our Network" },
+  { href: "#our-services", key: "services", label: "Our Services" },
+  { href: "#why-us", key: "why", label: "Why Us" },
+];
+
+const { render = true, contactHref, class: className, ...rest } = Astro.props;
+const home = Astro.url.pathname === import.meta.env.BASE_URL ? "" : import.meta.env.BASE_URL;
+---
+
+{
+  render && (
+    <>
+      <site-navbar class:list={["nav-fuel_wrap", className]} {...rest}>
+        <header class="nav-fuel_bar">
+          <a class="nav-fuel_brand" href={`${home}#home`} aria-label="YEZFUEL home">
+            <Img
+              src={`${import.meta.env.BASE_URL}brand/logo.svg`}
+              width={135}
+              height={27}
+              alt=""
+              transparent
+              loading="eager"
+            />
+          </a>
+          <nav
+            class="nav-fuel_links"
+            id="site-navigation"
+            aria-label="Main navigation"
+          >
+            <ul class="nav-fuel_items" role="list">
+              {links.map((link) => (
+                <li>
+                  <a class="link-underline" href={`${home}${link.href}`} data-nav={link.key}>
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            {contactHref ? (
+              <Button
+                element="link"
+                class="nav-fuel_contact"
+                href={contactHref}
+                data-nav={contactHref === "#contact" ? "contact" : undefined}
+              >
+                <span class="link-underline">Contact Us</span>
+              </Button>
+            ) : (
+              <Button class="nav-fuel_contact" type="button" disabled>
+                Contact Us
+              </Button>
+            )}
+          </nav>
+          <button
+            class="nav-fuel_toggle"
+            type="button"
+            aria-label="Open navigation"
+            aria-expanded="false"
+            aria-controls="site-navigation"
+          >
+            <>
+              <span />
+              <span />
+            </>
+          </button>
+        </header>
+      </site-navbar>
+    </>
+  )
+}
+<script>
+  import { mountNavigation } from "@/features/yezfuel/navigation/main.js";
+  class SiteNavbarElement extends HTMLElement {
+    dispose?: () => void;
+    connectedCallback() {
+      this.dispose ??= mountNavigation(this);
+    }
+    disconnectedCallback() {
+      this.dispose?.();
+      this.dispose = undefined;
+    }
+  }
+  if (!customElements.get("site-navbar"))
+    customElements.define("site-navbar", SiteNavbarElement);
+</script>
+
+<style is:global>
+  @layer components {
+    .nav-fuel_wrap {
+      display: block;
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 80;
+      color: var(--light-100);
+      font-family: var(--font-site);
+      font-weight: var(--primary-regular);
+      background: transparent;
+      visibility: hidden;
+      will-change: transform;
+      isolation: isolate;
+    }
+    .nav-fuel_wrap[data-ready] {
+      visibility: visible;
+    }
+    .nav-fuel_wrap,
+    .nav-fuel_wrap * {
+      box-sizing: border-box;
+    }
+    .nav-fuel_bar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 2rem;
+      margin: 0 auto;
+      padding: 1.5rem clamp(1.5rem, 4.1667vw, 5rem);
+      max-width: 137.5rem;
+    }
+    .nav-fuel_wrap a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .nav-fuel_brand {
+      display: inline-flex;
+      align-items: center;
+      justify-self: start;
+      min-height: 2.75rem;
+    }
+    .nav-fuel_brand img {
+      display: block;
+      width: 8.4375rem;
+      height: auto;
+    }
+    .nav-fuel_links {
+      display: contents;
+    }
+    .nav-fuel_items {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      gap: clamp(1.5rem, 2.5vw, 3rem);
+    }
+    .nav-fuel_items a {
+      --underline-offset: 0.3125rem;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      font-size: var(--site-navbar-items-a-size);
+      white-space: nowrap;
+    }
+    .nav-fuel_wrap .nav-fuel_contact {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      justify-self: end;
+      min-height: 2.75rem;
+      padding: 0 1.5rem;
+      border: 0.0625rem solid var(--light-100);
+      border-radius: 62.4375rem;
+      background: var(--light-100);
+      color: var(--brand-500);
+      font: 400 0.875rem/1 var(--font-site);
+      white-space: nowrap;
+      transition:
+        background 0.2s,
+        color 0.2s,
+        border-color 0.2s;
+    }
+    .nav-fuel_contact:not(:disabled) {
+      cursor: pointer;
+    }
+    .nav-fuel_wrap .nav-fuel_contact:not(:disabled):is(:hover, :focus-visible) {
+      background: var(--brand-500);
+      color: var(--light-100);
+      border-color: var(--brand-500);
+    }
+    .nav-fuel_wrap a:focus-visible,
+    .nav-fuel_wrap button:focus-visible {
+      outline: 0.125rem solid #8ad8ff;
+      outline-offset: 0.3125rem;
+    }
+    .nav-fuel_toggle {
+      display: none;
+      position: relative;
+      width: 2.75rem;
+      height: 2.75rem;
+      padding: 0.625rem;
+      background: none;
+      color: inherit;
+      border: 0.0625rem solid #ffffff60;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    .nav-fuel_toggle span {
+      position: absolute;
+      left: 0.75rem;
+      width: 1.125rem;
+      height: 0.0625rem;
+      background: currentColor;
+      transition:
+        transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+        top 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-fuel_toggle span:first-child {
+      top: 1.0625rem;
+    }
+    .nav-fuel_toggle span:last-child {
+      top: 1.5rem;
+    }
+    .nav-fuel_wrap[data-open] .nav-fuel_toggle span:first-child {
+      top: 1.3125rem;
+      transform: rotate(45deg);
+    }
+    .nav-fuel_wrap[data-open] .nav-fuel_toggle span:last-child {
+      top: 1.3125rem;
+      transform: rotate(-45deg);
+    }
+    .nav-fuel_wrap {
+      @media (max-width: 56.1875rem) {
+        &::before {
+          content: "";
+          position: absolute;
+          z-index: 0;
+          inset: 0 0 auto;
+          height: 100dvh;
+          background: #07192d38;
+          -webkit-backdrop-filter: blur(1.5rem);
+          backdrop-filter: blur(1.5rem);
+          opacity: 0;
+          visibility: hidden;
+          pointer-events: none;
+          transition:
+            opacity 0.45s ease,
+            visibility 0s 0.45s;
+        }
+        &[data-open]::before {
+          opacity: 1;
+          visibility: visible;
+          pointer-events: auto;
+          transition-delay: 0s;
+        }
+        & .nav-fuel_bar {
+          position: relative;
+          z-index: 1;
+          grid-template-columns: 1fr auto;
+          gap: 1rem;
+          padding: 0.875rem 1.25rem;
+        }
+        & .nav-fuel_brand img {
+          width: 7.5rem;
+        }
+        & .nav-fuel_contact {
+          width: 100%;
+          min-height: 3.25rem;
+          flex-shrink: 0;
+          margin-top: auto;
+          padding: 0 1.25rem;
+          font-size: var(--contact-noscript-size);
+        }
+        & .nav-fuel_toggle {
+          display: block;
+          justify-self: end;
+        }
+        & .nav-fuel_links {
+          position: absolute;
+          top: 100%;
+          left: 1.25rem;
+          right: 1.25rem;
+          height: calc(100dvh - 100%);
+          display: flex;
+          align-items: stretch;
+          flex-direction: column;
+          gap: 1.5rem;
+          padding: 0.75rem 0 max(1.25rem, env(safe-area-inset-bottom));
+          border-top: 0.0625rem solid #ffffff24;
+          overflow: auto;
+          overscroll-behavior: contain;
+          opacity: 0;
+          visibility: hidden;
+          pointer-events: none;
+          transform: translateY(-0.75rem);
+          transition:
+            opacity 0.35s ease,
+            transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+            visibility 0s 0.5s;
+        }
+        &[data-open] .nav-fuel_links {
+          opacity: 1;
+          visibility: visible;
+          pointer-events: auto;
+          transform: translateY(0);
+          transition-delay: 0s;
+        }
+        & .nav-fuel_items {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 0.25rem;
+          flex-shrink: 0;
+        }
+        & .nav-fuel_items a {
+          font-size: var(--ocean-hero-span-size);
+          padding: 0.5rem 0;
+          min-height: 3rem;
+        }
+      }
+    }
+    .nav-fuel_wrap {
+      @media (max-width: 22.4375rem) {
+        & .nav-fuel_bar {
+          padding-inline: 0.875rem;
+          gap: 0.625rem;
+        }
+        & .nav-fuel_brand img {
+          width: 6.625rem;
+        }
+        & .nav-fuel_links {
+          left: 0.875rem;
+          right: 0.875rem;
+        }
+      }
+    }
+    .nav-fuel_wrap {
+      @media (prefers-reduced-motion: reduce) {
+        &,
+        &::before,
+        & *,
+        & *::after {
+          transition: none !important;
+        }
+      }
+    }
+  }
+</style>

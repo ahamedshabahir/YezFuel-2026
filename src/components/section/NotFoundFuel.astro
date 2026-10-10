@@ -1,0 +1,99 @@
+---
+import type { ComponentProps } from "astro/types";
+import type Section from "@/components/wrapper/Section.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Button from "@/components/Button.astro";
+
+type Props = Pick<ComponentProps<typeof Section>, "render">;
+const { render = true } = Astro.props;
+---
+
+{render && (
+  <section class="not-found_wrap" aria-labelledby="not-found-heading">
+    <div class="not-found_number" aria-hidden="true">404</div>
+    <ContentWrapper class="not-found_content">
+      <p class="not-found_eyebrow">404 — Page not found</p>
+      <Heading tag="h1" variant="display" id="not-found-heading" class="not-found_title">Let’s get you<br />back on course</Heading>
+      <Paragraph class="not-found_text">The page you’re looking for may have moved or no longer exists. Your next move starts here.</Paragraph>
+      <Button element="link" href={import.meta.env.BASE_URL} class="not-found_button">Back to home</Button>
+    </ContentWrapper>
+  </section>
+)}
+
+<style is:global>
+  @layer components {
+    .not-found_wrap {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      align-items: center;
+      min-height: 100svh;
+      overflow: hidden;
+      padding: 10rem clamp(1.5rem, 4.1667vw, 5rem) 6rem;
+      background: #001c43;
+      color: #fff;
+      font-family: var(--font-site);
+      & .not-found_number {
+        position: absolute;
+        z-index: -1;
+        right: -0.035em;
+        bottom: -0.19em;
+        color: #ffffff08;
+        font-size: clamp(20rem, 47vw, 70rem);
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: -0.07em;
+        pointer-events: none;
+      }
+      & .not-found_content {
+        width: 100%;
+        max-width: 127.5rem;
+        margin-inline: auto;
+        gap: 2rem;
+      }
+      & .not-found_eyebrow {
+        font-size: 0.875rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      & .not-found_title {
+        font-family: inherit;
+        font-size: clamp(3rem, 7.5vw, 9rem);
+        font-weight: 400;
+        line-height: 1.04;
+        letter-spacing: -0.045em;
+      }
+      & .not-found_text {
+        max-width: 40ch;
+        color: #ffffffb3;
+        font-size: clamp(1rem, 1.4vw, 1.25rem);
+        line-height: 1.6;
+      }
+      & .not-found_button {
+        align-self: flex-start;
+        margin-top: 2rem;
+        border: 0.0625rem solid #fff;
+        border-radius: 999rem;
+        padding: 1.1rem 2rem;
+        background: #fff;
+        color: #001c43;
+        font: 400 1rem/1.2 var(--font-site);
+        transition: background 0.2s, color 0.2s;
+      }
+      & .not-found_button:is(:hover, :focus-visible) {
+        background: var(--brand-500);
+        color: #fff;
+      }
+      @media (max-width: 48rem) {
+        min-height: 85svh;
+        padding-block: 9rem 5rem;
+        & .not-found_content { gap: 1.5rem; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        & .not-found_button { transition: none; }
+      }
+    }
+  }
+</style>

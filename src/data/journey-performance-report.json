@@ -1,0 +1,206 @@
+{
+  "method": "Chrome headless, 1366x768, DPR 2, 4x CPU throttling; 100 animation frames sampled while scrolling each section. GPU was not throttled. This is not a physical low-end-device benchmark.",
+  "before": {
+    "points": [
+      {
+        "selector": "global-network",
+        "top": 3954.359375,
+        "height": 4465
+      },
+      {
+        "selector": ".journey-logistics_wrap",
+        "top": 8419.546875,
+        "height": 19817
+      }
+    ],
+    "errors": [],
+    "global-network": {
+      "median": 16.700000047683716,
+      "p95": 22.700000047683716,
+      "over50": 2,
+      "states": [
+        [
+          "LOGISTICS-SERVICES-3D",
+          "loading"
+        ],
+        [
+          "DUBAI-LOGISTICS-3D",
+          "loading"
+        ],
+        [
+          "DIV",
+          "idle"
+        ]
+      ]
+    },
+    ".journey-logistics_wrap": {
+      "median": 16.700000047683716,
+      "p95": 21.09999990463257,
+      "over50": 3,
+      "states": [
+        [
+          "LOGISTICS-SERVICES-3D",
+          "ready"
+        ],
+        [
+          "DUBAI-LOGISTICS-3D",
+          "ready"
+        ],
+        [
+          "DIV",
+          "idle"
+        ]
+      ]
+    },
+    "stalls": [
+      {
+        "start": 356.60000014305115,
+        "duration": 457
+      },
+      {
+        "start": 851.3000001907349,
+        "duration": 74
+      },
+      {
+        "start": 1473.1000001430511,
+        "duration": 148
+      },
+      {
+        "start": 1672.4000000953674,
+        "duration": 54
+      },
+      {
+        "start": 1860,
+        "duration": 71
+      },
+      {
+        "start": 1951.6000001430511,
+        "duration": 137
+      },
+      {
+        "start": 2089,
+        "duration": 51
+      },
+      {
+        "start": 11757.700000047684,
+        "duration": 51
+      },
+      {
+        "start": 11841.300000190735,
+        "duration": 1357
+      },
+      {
+        "start": 14451,
+        "duration": 1089
+      },
+      {
+        "start": 15582.5,
+        "duration": 632
+      }
+    ]
+  },
+  "after": {
+    "points": [
+      {
+        "selector": "global-network",
+        "top": 3954.359375,
+        "height": 4465
+      },
+      {
+        "selector": ".journey-logistics_wrap",
+        "top": 8419.546875,
+        "height": 19817
+      }
+    ],
+    "errors": [],
+    "global-network": {
+      "median": 16.5,
+      "p95": 21.200000047683716,
+      "over50": 1,
+      "states": [
+        [
+          "LOGISTICS-SERVICES-3D",
+          "loading"
+        ],
+        [
+          "DUBAI-LOGISTICS-3D",
+          "loading"
+        ],
+        [
+          "DIV",
+          "idle"
+        ]
+      ]
+    },
+    ".journey-logistics_wrap": {
+      "median": 16.59999990463257,
+      "p95": 18.40000009536743,
+      "over50": 0,
+      "states": [
+        [
+          "LOGISTICS-SERVICES-3D",
+          "ready"
+        ],
+        [
+          "DUBAI-LOGISTICS-3D",
+          "ready"
+        ],
+        [
+          "DIV",
+          "idle"
+        ]
+      ]
+    },
+    "stalls": [
+      {
+        "start": 251.5,
+        "duration": 58
+      },
+      {
+        "start": 374.2000000476837,
+        "duration": 62
+      },
+      {
+        "start": 464.09999990463257,
+        "duration": 440
+      },
+      {
+        "start": 973.7999999523163,
+        "duration": 79
+      },
+      {
+        "start": 1581.5999999046326,
+        "duration": 142
+      },
+      {
+        "start": 1780.2999999523163,
+        "duration": 63
+      },
+      {
+        "start": 1981.9000000953674,
+        "duration": 68
+      },
+      {
+        "start": 2071,
+        "duration": 126
+      },
+      {
+        "start": 11892.099999904633,
+        "duration": 58
+      },
+      {
+        "start": 13149.900000095367,
+        "duration": 68
+      },
+      {
+        "start": 13590.200000047684,
+        "duration": 200
+      }
+    ]
+  },
+  "notes": [
+    "Cloud volume remains a gzip-compressed 3D texture; cloud GPU cost is reduced with a smaller raymarch target and fewer samples.",
+    "All static sand maps plus the baked sky-visibility map now use KTX2.",
+    "Procedural geometry uses lower vertex budgets and worker generation; Draco is applied to the imported tanker model."
+  ]
+}

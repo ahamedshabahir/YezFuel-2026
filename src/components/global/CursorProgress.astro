@@ -1,0 +1,150 @@
+---
+import type { ComponentProps, HTMLAttributes } from "astro/types";
+import type SectionPropsSource from "@/components/wrapper/Section.astro";
+
+interface Props
+  extends
+    HTMLAttributes<"div">,
+    Pick<ComponentProps<typeof SectionPropsSource>, "render"> {}
+
+const { render = true, class: className, ...rest } = Astro.props;
+---
+
+{
+  render && (
+    <>
+      <progress-cursor
+        class:list={["cursor-progress_wrap", className]}
+        {...rest}
+        aria-hidden="true"
+      >
+        <span class:list={["cursor-progress_shape", className]} {...rest}>
+          <svg viewBox="0 0 48 48" fill="none">
+            <circle class="cursor-progress_track" cx="24" cy="24" r="21" />
+            <circle
+              class="cursor-progress_ring"
+              data-cursor-ring
+              cx="24"
+              cy="24"
+              r="21"
+              pathLength="100"
+            />
+          </svg>
+          <span class="cursor-progress_dot" />
+          <span class="cursor-progress_hint">TAP</span>
+        </span>
+      </progress-cursor>
+    </>
+  )
+}
+<script>
+  import { mountProgressCursor } from "@/features/yezfuel/cursor/progress.js";
+  class ProgressCursorElement extends HTMLElement {
+    dispose?: () => void;
+    connectedCallback() {
+      this.dispose ??= mountProgressCursor(this);
+    }
+    disconnectedCallback() {
+      this.dispose?.();
+      this.dispose = undefined;
+    }
+  }
+  if (!customElements.get("progress-cursor"))
+    customElements.define("progress-cursor", ProgressCursorElement);
+</script>
+
+<style is:global>
+  @layer components {
+    progress-cursor {
+      position: fixed;
+      inset: 0 auto auto 0;
+      width: 0;
+      height: 0;
+      z-index: 10000;
+      pointer-events: none;
+      mix-blend-mode: normal;
+      color: #fff;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.15s;
+      contain: layout style;
+      will-change: transform;
+    }
+    progress-cursor[data-visible] {
+      opacity: 1;
+      visibility: visible;
+    }
+    .cursor-progress_shape {
+      position: absolute;
+      left: -1.5rem;
+      top: -1.5rem;
+      width: 3rem;
+      height: 3rem;
+      transition: transform 0.3s cubic-bezier(0.2, 0.65, 0.3, 1);
+    }
+    .cursor-progress_shape svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      transform: rotate(-90deg);
+    }
+    .cursor-progress_shape circle {
+      stroke: currentColor;
+      stroke-width: 1.3;
+      vector-effect: non-scaling-stroke;
+    }
+    .cursor-progress_track {
+      opacity: 0.22;
+    }
+    .cursor-progress_ring {
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+      stroke-linecap: round;
+    }
+    .cursor-progress_dot {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 0.25rem;
+      height: 0.25rem;
+      margin: -0.125rem 0 0 -0.125rem;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    progress-cursor[data-interactive] .cursor-progress_shape {
+      transform: scale(1.18);
+    }
+    .cursor-progress_hint {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font: 400 0.75rem/1 var(--font-site);
+      opacity: 0;
+    }
+    progress-cursor[data-tap-hint] .cursor-progress_hint { opacity: 1; }
+    progress-cursor[data-tap-hint] .cursor-progress_dot { opacity: 0; }
+    @media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+      html[data-progress-cursor],
+      html[data-progress-cursor] * {
+        cursor: none !important;
+      }
+    }
+    .cursor-progress_wrap {
+      @media (hover: none), (pointer: coarse), (forced-colors: active) {
+        & {
+          display: none;
+        }
+      }
+    }
+    .cursor-progress_wrap {
+      @media (prefers-reduced-motion: reduce) {
+        &,
+        & .cursor-progress_shape {
+          transition: none;
+        }
+      }
+    }
+  }
+</style>

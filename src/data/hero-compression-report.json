@@ -1,0 +1,31 @@
+{
+  "scope": "Hero assets and startup scheduling; original assets retained as compression sources",
+  "tools": {
+    "geometry": "Draco via glTF Transform",
+    "textures": "KTX2 ETC1S for ship color/environment, UASTC for ship data textures, cloud alpha and water normal",
+    "rebuild": "KTX_BIN=/path/to/ktx/bin node scripts/compress-hero.mjs"
+  },
+  "cargoShip": {
+    "beforeBytes": 25533750,
+    "afterBytes": 6818212,
+    "geometry": "8 meshes, 73448 triangles preserved",
+    "textures": "9 KTX2 textures, 1024px maximum"
+  },
+  "heroAssetBytes": {
+    "before": 29377302,
+    "after": 11617224
+  },
+  "localDevMeasurement": {
+    "beforeReadyMs": 3214.9000000953674,
+    "afterReadyMs": 1309.7999999523163,
+    "beforeLongestTaskMs": 1342,
+    "afterLongestTaskMs": 279,
+    "note": "Single local Chrome samples, not a field performance guarantee."
+  },
+  "validation": {
+    "productionReadyMs": 848.0999999046326,
+    "productionErrors": [],
+    "mobile": "390x844 at deviceScaleFactor 3; render buffer 585x1266; compressed model loaded, deferred desert ready, reverse entry passed",
+    "tests": 64
+  }
+}
