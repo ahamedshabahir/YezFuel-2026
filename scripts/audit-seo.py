@@ -7,7 +7,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path('dist')
 PUBLIC = ['/']
-PRIVATE = ['/404', '/style-guide', '/example-components']
+DRAFTS = ['/style-guide', '/example-components']
 
 class Page(HTMLParser):
     def __init__(self, file):
@@ -96,9 +96,9 @@ for path in ROOT.glob('sitemap-*.xml'):
     urls += [e.text for e in tree.findall('.//s:url/s:loc',ns)]
 assert {urlparse(url).path for url in urls} == set(PUBLIC), 'sitemap does not match public routes'
 assert 'Sitemap:' in (ROOT/'robots.txt').read_text(), 'robots missing sitemap'
-for route in PRIVATE:
-    file = ROOT/'404.html' if route == '/404' else file_for(route)
-    assert 'noindex' in str(Page(file).meta('robots')), f'{route} not excluded from search'
+assert 'noindex' in str(Page(ROOT/'404.html').meta('robots')), '/404 not excluded from search'
+for route in DRAFTS:
+    assert not file_for(route).exists(), f'{route} draft was published'
 for asset in ['favicon.svg','favicon.ico','favicon-32.png','apple-touch-icon.png','site.webmanifest']:
     assert (ROOT/asset).exists(), f'missing icon {asset}'
 print(json.dumps(report,indent=2))

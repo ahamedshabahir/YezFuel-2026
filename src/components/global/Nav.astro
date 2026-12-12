@@ -87,7 +87,7 @@ const fuelLinks = [
               )) : (
                 <>
                   <NavLink href="/">Home</NavLink>
-                  <NavLink href="/example-components">Example Components</NavLink>
+                  {import.meta.env.DEV && <NavLink href="/example-components">Example Components</NavLink>}
                 </>
               )}
             </ul>

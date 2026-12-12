@@ -7,6 +7,21 @@ import { isNoindexRoute } from "./src/utils/seo.ts";
 export default defineConfig({
   site: SITE_URL,
   integrations: [
+    {
+      name: "draft-pages",
+      hooks: {
+        "astro:config:setup": ({ command, injectRoute }) => {
+          if (command !== "dev") return;
+
+          for (const page of ["style-guide", "example-components"]) {
+            injectRoute({
+              pattern: `/${page}`,
+              entrypoint: new URL(`./src/pages/_drafts/${page}.astro`, import.meta.url),
+            });
+          }
+        },
+      },
+    },
     sitemap({
       filter: (page) => !isNoindexRoute(new URL(page).pathname),
     }),

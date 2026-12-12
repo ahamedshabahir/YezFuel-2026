@@ -28,7 +28,7 @@ const links: { href: string; label: string; key?: string }[] = fuel
     ]
   : [
       { href: "/", label: "Home" },
-      { href: "/example-components", label: "Example Components" },
+      ...(import.meta.env.DEV ? [{ href: "/example-components", label: "Example Components" }] : []),
     ];
 const year = new Date().getFullYear();
 ---

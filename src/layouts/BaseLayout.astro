@@ -23,6 +23,7 @@ const { variant = "main", theme = "inherit", overlap = false, ...seo } = Astro.p
 const base = import.meta.env.BASE_URL;
 const contactHref = `${Astro.url.pathname === base ? "" : base}#contact`;
 const nav = variant === "fuel" ? { variant, contactHref } : { overlap };
+const analyticsToken = import.meta.env.PROD && import.meta.env.PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN?.trim();
 ---
 
 <!doctype html>
@@ -39,6 +40,14 @@ const nav = variant === "fuel" ? { variant, contactHref } : { overlap };
     </main>
     <slot name="footer"><Footer variant={variant} /></slot>
     <slot name="overlay" />
+    {analyticsToken && (
+      <script
+        is:inline
+        type="module"
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: analyticsToken })}
+      ></script>
+    )}
   </body>
 </html>
 
