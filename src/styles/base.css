@@ -53,9 +53,7 @@
   --viewport-max: 1440;
 
   /* Max width */
-  --max-width-small: 70rem;
   --max-width-main: calc(var(--viewport-max) / 16 * 1rem);
-  --max-width-full: 100%;
 
   /* Nav */
   --nav-height: 5rem;
@@ -273,7 +271,6 @@
   --text: var(--dark-900);
   --text-2: color-mix(in lab, currentcolor 60%, transparent);
   --border: color-mix(in lab, var(--text) 20%, transparent);
-  --heading-accent: color-mix(in srgb, var(--brand-500), black 20%);
 
   --selection-background: var(--text);
   --selection-text: var(--background);
@@ -309,7 +306,6 @@
   --text: var(--light-100);
   --text-2: color-mix(in lab, currentcolor 60%, transparent);
   --border: color-mix(in lab, var(--text) 20%, transparent);
-  --heading-accent: var(--brand-500);
 
   --selection-background: var(--text);
   --selection-text: var(--background);
@@ -344,7 +340,6 @@
   --text: var(--brand-text);
   --text-2: color-mix(in lab, currentcolor 60%, transparent);
   --border: color-mix(in lab, var(--text) 20%, transparent);
-  --heading-accent: color-mix(in srgb, var(--text), white 20%);
 
   --selection-background: var(--text);
   --selection-text: var(--background);

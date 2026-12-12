@@ -1,6 +1,5 @@
 
-// Services and the final handoff share offline cutouts of the exact same GLB.
-// Own the loading lifetime here so disconnecting one consumer cannot abort another.
+// Services uses offline cutouts of the exact same GLB.
 const entries=new Map();
 export async function acquireTanker(base,mobile){
  base=new URL(base.endsWith('/')?base:base+'/',document.baseURI).href;

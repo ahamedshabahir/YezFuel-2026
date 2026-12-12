@@ -1233,10 +1233,6 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
       font-weight: var(--primary-regular);
       color-scheme: light;
     }
-    [data-services-logistics-wrap],
-    [data-services-logistics-wrap] * {
-      box-sizing: border-box;
-    }
     [data-services-logistics-wrap] :is(h2, h3, p, ol) {
       margin: 0;
       padding: 0;
@@ -1380,7 +1376,6 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
       display: block;
       width: 100%;
       height: clamp(7.5rem, calc(58svh - 15rem), 18.125rem);
-      object-fit: cover;
       border-radius: 0;
       margin-bottom: 1.125rem;
       background: #222;
@@ -1507,7 +1502,6 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
         & [data-services-logistics-card] .card_visual {
           height: auto;
           aspect-ratio: 3/2;
-          object-fit: cover;
           margin-bottom: 1.125rem;
           border-radius: 0;
         }
@@ -1720,10 +1714,6 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
       color: #fffdf7;
       font-family: var(--font-site);
       color-scheme: light;
-    }
-    [data-journey-desert-wrap],
-    [data-journey-desert-wrap] * {
-      box-sizing: border-box;
     }
     [data-journey-desert-wrap] :is(h1, h2, p) {
       font-family: inherit;
@@ -2039,7 +2029,6 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
             </ContentWrapper>
           </ContentWrapper>
         </ContentWrapper>
-        <canvas data-partners-trust-handoff aria-hidden="true" />
 
 <script>
   import { mountTrustReveal } from "@/features/yezfuel/trust/reveal.js";
@@ -2093,17 +2082,6 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
     }
     [data-partners-trust-wrap][data-interactive] [data-partners-trust-content] {
       pointer-events: auto;
-    }
-    [data-partners-trust-handoff] {
-      display: none;
-    }
-    [data-partners-trust-wrap][data-ready] [data-partners-trust-handoff] {
-      display: block;
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100svh;
-      pointer-events: none;
     }
     [data-partners-trust-content] {
       --_alignment: stretch;
