@@ -2,34 +2,20 @@ import * as T from "three";
 
 export const INTRO_DURATION = 3.8;
 
-// One clock starts with the loading frames. Stay above the cloud deck while
-// assets prepare, then continue from the same position AND velocity.
+// The descent follows wall time so slow assets cannot hold the camera still.
 export class IntroTimeline {
   constructor() {
     this.progress = 0;
     this.elapsed = 0;
     this.rate = 1 / INTRO_DURATION;
-    this.handoff = null;
   }
   advance(dt, ready, reduced = false) {
-    if (reduced) return (this.progress = ready ? 1 : 0);
+    if (reduced) return (this.progress = 1);
     if (!Number.isFinite(dt) || dt < 0) return this.progress;
-    if (!ready) {
-      this.elapsed += dt;
-      const cap = .12;
-      const decay = Math.exp(-this.elapsed / (INTRO_DURATION * cap));
-      this.rate = decay / INTRO_DURATION;
-      return (this.progress = cap * (1 - decay));
-    }
-    if (!this.handoff) this.handoff = {
-      start: this.progress, slope: this.rate * INTRO_DURATION,
-      duration: INTRO_DURATION * (1 - this.progress), elapsed: 0,
-    };
-    const h = this.handoff;
-    h.elapsed += dt;
-    const t = Math.min(h.elapsed / h.duration, 1);
-    const blend = (h.slope - 1) * t ** 3 + (2 - 2 * h.slope) * t ** 2 + h.slope * t;
-    return (this.progress = h.start + (1 - h.start) * blend);
+    this.elapsed += dt;
+    this.progress = Math.min(this.elapsed / INTRO_DURATION, 1);
+    this.rate = this.progress === 1 ? 0 : 1 / INTRO_DURATION;
+    return this.progress;
   }
 }
 const rotation = new T.Quaternion();

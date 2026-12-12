@@ -109,10 +109,19 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
             fetchPriority="high"
           />
         </picture>
+        <picture class="hero-ocean_ready-poster" aria-hidden="true">
+          <source media="(width < 48rem)" srcset={`${poster}/ocean-ready-mobile.avif`} />
+          <Img
+            src={`${poster}/ocean-ready-desktop.avif`}
+            width={1600}
+            height={900}
+            alt=""
+            class="cover"
+            transparent
+            loading="eager"
+          />
+        </picture>
         <canvas id="ocean" class="cover" aria-hidden="true"></canvas>
-        <Button id="skip" variant="link" hidden>
-          Skip descent
-        </Button>
         <span id="scroll-hint" aria-hidden="true">↓</span>
         <ContentWrapper id="fallback" class="min-height-screen" column1Class="gap-5" hidden>
           <Heading tag="h2" variant="h1" data-ocean-fallback-heading>Ocean view unavailable</Heading>
@@ -152,7 +161,7 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
 
       @keyframes oceanPosterDrift {
         from { transform: scale(1.04) translateY(0); }
-        to { transform: scale(1.1) translateY(-1.5%); }
+        to { transform: scale(1.15) translateY(-4%); }
       }
 
       [data-ocean-hero] {
@@ -192,18 +201,25 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
           }
         }
 
-        & :is(.hero-ocean_poster, #ocean) {
+        & :is(.hero-ocean_poster, .hero-ocean_ready-poster, #ocean) {
           position: absolute;
           inset: 0;
         }
 
-        & .hero-ocean_poster {
+        & :is(.hero-ocean_poster, .hero-ocean_ready-poster) {
           pointer-events: none;
 
           & img {
             object-fit: cover;
-            animation: oceanPosterDrift 8s ease-in-out infinite alternate;
           }
+        }
+
+        & .hero-ocean_poster img {
+          animation: oceanPosterDrift 3.8s ease-out both;
+        }
+
+        & .hero-ocean_ready-poster {
+          opacity: var(--hero-ocean-poster-opacity, 0);
         }
 
         & [data-ocean-visuals]:has(#ocean[data-atmosphere-ready]) .hero-ocean_poster img {
@@ -219,30 +235,6 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
           }
         }
 
-        & #skip {
-          position: absolute;
-          right: var(--site-gutter);
-          bottom: 4.5rem;
-          z-index: 30;
-
-          &:not(:focus-visible) {
-            clip-path: inset(50%);
-          }
-
-          &:focus-visible {
-            padding: 0.75rem 1.125rem;
-            background: #153a4e;
-            border-radius: 1.5rem;
-          }
-
-          @media (width < 64rem) {
-            bottom: 1.5rem;
-          }
-        }
-
-        &.loading #skip {
-          visibility: hidden;
-        }
 
         & #scroll-hint {
           position: absolute;
@@ -322,7 +314,7 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
             height: auto;
           }
 
-          & :is(#ocean, #skip, #scroll-hint, [data-ocean-heading]),
+          & :is(#ocean, #scroll-hint, [data-ocean-heading]),
           & [data-ocean-visuals]::after {
             display: none;
           }
@@ -369,7 +361,7 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
         <Video
           src={aboutVideo}
           variant="custom"
-          ratio="var(--about-video-ratio, 16 / 9)"
+          ratio="16 / 9"
           transparent
           data-about-video
           preload="none"
@@ -455,7 +447,7 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
           }
         }
 
-        & :is(.about-fuel_statement, [data-about-video]) {
+        & .about-fuel_statement {
           width: min(72vw, 70rem);
           margin-inline: auto;
         }
@@ -472,8 +464,17 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
         }
 
         & [data-about-video] {
+          width: min(72vw, 70rem);
+          max-width: 100%;
+          margin-inline: auto;
           margin-top: var(--about-gutter);
           background: var(--brand-500);
+        }
+
+        @media (width < 64rem) {
+          & [data-about-video] {
+            width: 100%;
+          }
         }
 
         @media (width < 48rem) {
@@ -481,6 +482,7 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
             --about-section-padding: 6.25rem;
             --about-gutter: 1.5rem;
             --about-content-gap: 1.75rem;
+            justify-content: center;
           }
 
           & .about-fuel_label {
@@ -495,9 +497,7 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
           }
 
           & [data-about-video] {
-            --about-video-ratio: 1;
             margin-top: 1.25rem;
-            object-fit: cover;
           }
         }
 
@@ -679,6 +679,7 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
           width={900}
           height={900}
           alt=""
+          transparent
           loading="lazy"
         />
         <Img
@@ -687,6 +688,7 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
           width={768}
           height={768}
           alt=""
+          transparent
           loading="lazy"
         />
         <canvas
@@ -1057,6 +1059,10 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
             mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
           }
 
+          & [data-network-city-mask] {
+            mask: none;
+          }
+
           & [data-network-city-list] {
             flex-direction: row;
             padding-left: calc(50% - 32.2580645vw);
@@ -1071,6 +1077,7 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
           & [data-network-word] {
             bottom: 46.397849vw;
             transform: none;
+            opacity: 0;
           }
 
           & [data-network-earth] {
@@ -1104,6 +1111,16 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
             & > p:last-child {
               --text-small: max(0.875rem, 3.763 * var(--network-card-unit));
             }
+          }
+        }
+
+        @media (48rem <= width < 62rem) {
+          & [data-network-earth] {
+            transform: translate(-50%, 65%);
+          }
+
+          & [data-network-word] {
+            bottom: 12vw;
           }
         }
       }
@@ -2195,6 +2212,7 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
     [data-partners-trust-image] {
       display: flex;
       flex: 1;
+      min-height: 0;
       align-items: center;
       justify-content: center;
     }
@@ -2202,6 +2220,7 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
       display: block;
       width: 50%;
       height: 10rem;
+      max-height: 100%;
       overflow: hidden;
       filter: url(#trust-clear-background) grayscale(1);
     }
@@ -2379,7 +2398,6 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
             method="post"
             action={contact.endpoint || undefined}
           >
-            <Paragraph data-contact-subtitle>Request a quote</Paragraph>
             <ContentWrapper data-contact-form-inner column1Class="display-contents">
               {[
                 { name: "firstName", label: "First Name", variant: "first-name" as const, id: "contact-first-name" },
@@ -2491,11 +2509,6 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
           color: inherit;
           text-underline-offset: 0.2em;
         }
-        [data-contact-subtitle] {
-          margin: 0 0 5rem;
-          font-size: 0.8125rem;
-          line-height: 1rem;
-        }
         [data-contact-form-inner] {
           display: grid;
           grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2538,7 +2551,6 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
         @media (width < 48rem) {
           [data-contact-intro] { --contact-intro-inset: 0; }
           [data-contact-form-inner] { grid-template-columns: 1fr; }
-          [data-contact-subtitle] { margin-bottom: 2.5rem; }
         }
       }
     </style>

@@ -4,7 +4,7 @@ export interface SeoProps {
   title?: string;
   /** Page and social description. Defaults to `SITE_DESCRIPTION`. */
   description?: string;
-  /** Social image. Defaults to `/og-image.jpg`. */
+  /** Social image. Defaults to `/og-image-yezfuel.jpg`. */
   image?: string;
   /** Alternative text describing the social image. */
   imageAlt?: string;

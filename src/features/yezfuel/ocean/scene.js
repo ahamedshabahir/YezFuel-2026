@@ -360,6 +360,10 @@ export class OceanScene {
     this.resize();
   }
   renderLoading() {
+    if (this.introProgress >= 1) {
+      delete this.canvas.dataset.atmosphereReady;
+      return;
+    }
     this.renderer.setRenderTarget(null);
     this.renderer.clear();
     this.atmosphere?.update(this.camera, this.reduced ? 0 : this.cloudTime, this.reduced);
@@ -437,6 +441,7 @@ export class OceanScene {
     });
     this.post.render(intro);
     this.atmosphere.render(this.camera);
+    this.canvas.dataset.atmosphereReady = "";
     if (import.meta.env.DEV) {
       this.canvas.dataset.cameraAltitude = this.camera.position.y.toFixed(3);
       this.canvas.dataset.cameraPose = this.camera.position.toArray().map(v => v.toFixed(3)).join(",");

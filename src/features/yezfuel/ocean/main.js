@@ -23,15 +23,14 @@ export function mountOceanHero(root) {
     target.addEventListener(type, callback, {...options, signal: abort.signal});
   let disposed = false, visible = root.getBoundingClientRect().bottom > 0;
   const $ = (selector) => root.querySelector(selector);
-  const canvas = $("#ocean"), skip = $("#skip"), scrollHint = $("#scroll-hint");
-  skip.hidden = false;
+  const canvas = $("#ocean"), scrollHint = $("#scroll-hint");
   let viewportHeight = innerHeight, viewportWidth = innerWidth;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const state = {
     ready: false,
     failed: false,
-    autoplay: true,
-    introProgress: 0,
+    autoplay: scrollY < 1,
+    introProgress: scrollY < 1 ? 0 : 1,
     progress: 0,
     target: 0,
     last: performance.now(),
@@ -43,7 +42,6 @@ export function mountOceanHero(root) {
   let unit = heroMetrics(innerHeight).unit,
     total = 4, // Retain the supplied normalized vessel path without chapter UI.
     scene;
-  root.classList.add("loading");
   const aboutLayout = paper.querySelector('.about-fuel_layout');
   let documentTop = scrollY + root.getBoundingClientRect().top;
   let sectionHeight = root.offsetHeight;
@@ -58,7 +56,7 @@ export function mountOceanHero(root) {
   const layoutObserver = new ResizeObserver(measureAboutLayout);
   layoutObserver.observe(aboutLayout);
   measureAboutLayout();
-  headingEntrance.play();
+  if (!state.autoplay) headingEntrance.finish();
   const isOceanVisible = () => {
     const top = documentTop - smoothScrollPosition();
     return !state.failed && top + sectionHeight > 0 && top < viewportHeight
@@ -88,34 +86,21 @@ export function mountOceanHero(root) {
     scrollPageTo(scrollY + root.getBoundingClientRect().top + state.target * unit);
   }
   function finishIntro() {
-    if (!state.ready) return;
+    if (!state.autoplay) return;
     state.autoplay = false;
     state.introProgress = 1;
-    state.progress = state.target = 0;
-    state.velocity = 0;
-    root.classList.remove("intro-playing");
+    headingEntrance.finish();
     readScroll();
-    skip.hidden = true;
     root.dispatchEvent(new CustomEvent('ocean:arrived', {bubbles:true}));
   }
-  on(skip, "click", finishIntro);
   on($("#retry"), "click", () => location.reload());
   function readScroll() {
     const top = documentTop - smoothScrollPosition();
-    if (!state.ready && state.autoplay && top < -1) {
-      state.autoplay = false;
-      state.introProgress = 1;
-      headingEntrance.finish();
-    }
-    if (!state.autoplay) state.target = heroProgress(top, unit, total);
+    if (state.autoplay && top < -1) finishIntro();
+    state.target = heroProgress(top, unit, total);
     syncAudioVisibility();
   }
   on(window, 'scroll', readScroll, {passive:true});
-  const lockScroll = (e) => {
-    if (visible && state.ready && state.autoplay && !state.failed) finishIntro();
-  };
-  on(root, "wheel", lockScroll, { passive: false });
-  on(root, "touchmove", lockScroll, { passive: false });
   on(root,
     "pointermove",
     (e) => {
@@ -128,7 +113,7 @@ export function mountOceanHero(root) {
   );
   let drag = null;
   on(root, "pointerdown", (e) => {
-    if (state.autoplay || e.target.closest("button,a"))
+    if (e.target.closest("button,a"))
       return;
     drag = {
       x: e.clientX,
@@ -154,14 +139,6 @@ export function mountOceanHero(root) {
   on(window, "pointercancel", endDrag);
   on(window, "keydown", (e) => {
     if (!state.ready || state.failed || !visible || root.getBoundingClientRect().bottom < innerHeight || e.target.closest("button,a,input")) return;
-    if (state.autoplay) {
-      if (e.key === "Escape") {
-        finishIntro();
-        e.preventDefault();
-      }
-      if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes(e.key)) finishIntro();
-      return;
-    }
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       const next = heroArrowTarget(state.target, e.key === 'ArrowDown' ? 1 : -1, total);
       if(next !== null){ setScroll(next); e.preventDefault(); }
@@ -179,7 +156,7 @@ export function mountOceanHero(root) {
     state.last = performance.now();
     ambientClock.reset();
   });
-  let paperTransform, paperInert, veilOpacity, hintOpacity;
+  let paperTransform, paperInert, hintOpacity, veilOpacity, posterOpacity;
   function renderUI() {
     const p = state.progress;
     const composition = heroComposition(p, viewportWidth < 1024, scene?.shipVisualOffset);
@@ -195,9 +172,10 @@ export function mountOceanHero(root) {
       root.dataset.headingExit = composition.headingExit.toFixed(4);
       root.dataset.shipCenter = composition.center.toFixed(4);
     }
-    const veil = introVeilOpacity(state.introProgress);
-    const nextVeilOpacity = state.ready ? veil : 1;
+    const nextVeilOpacity = introVeilOpacity(state.introProgress);
     if (nextVeilOpacity !== veilOpacity) { root.style.setProperty("--hero-ocean-veil-opacity", nextVeilOpacity); veilOpacity = nextVeilOpacity; }
+    const nextPosterOpacity = Math.max(0, Math.min(1, (state.introProgress - .65) / .35));
+    if (nextPosterOpacity !== posterOpacity) { root.style.setProperty("--hero-ocean-poster-opacity", nextPosterOpacity); posterOpacity = nextPosterOpacity; }
     const nextHintOpacity = state.ready && !state.autoplay ? Math.max(0, 1 - p * 3) : 0;
     if (nextHintOpacity !== hintOpacity) { scrollHint.style.opacity = nextHintOpacity; hintOpacity = nextHintOpacity; }
     if (import.meta.env.DEV) {
@@ -220,7 +198,7 @@ export function mountOceanHero(root) {
     const ambientDt = ambientClock.advance(now,
       !document.hidden && visible && state.ready && !state.autoplay && !reduced.matches);
     if (document.hidden || !visible) {
-      if(!state.autoplay)state.progress=state.target;
+      if (!state.autoplay) state.progress=state.target;
       return;
     }
     if (import.meta.env.DEV) {
@@ -230,6 +208,7 @@ export function mountOceanHero(root) {
     const previous = state.progress;
     if (state.autoplay) {
       state.introProgress = introTimeline.advance(elapsed, state.ready, reduced.matches);
+      if (state.introProgress >= .5 && headingElement.dataset.entrance === 'pending') headingEntrance.play();
       if (state.introProgress === 1) finishIntro();
     } else {
       readScroll();
@@ -267,14 +246,12 @@ export function mountOceanHero(root) {
     scene?.dispose();
     console.error("The ocean scene could not initialize.", error);
     $("#fallback").hidden = false;
-    root.classList.remove("loading", "intro-playing");
     root.classList.add("fallback");
     paper.inert = false;
     aboutReading.render(4, true);
     state.failed = true;
     syncAudioVisibility();
     root.dispatchEvent(new CustomEvent('ocean:arrived', {bubbles:true}));
-    state.autoplay = false;
   }
   let startupFrame = requestAnimationFrame(() => {
     startupFrame = requestAnimationFrame(startScene);
@@ -290,11 +267,8 @@ export function mountOceanHero(root) {
       state.ready = true;
       if (!state.autoplay) {
         state.progress = state.target;
-        skip.hidden = true;
         root.dispatchEvent(new CustomEvent('ocean:arrived', {bubbles:true}));
       }
-      root.classList.remove("loading");
-      root.classList.toggle("intro-playing", state.autoplay);
     } catch (error) {
       failure(error);
     }
@@ -321,9 +295,9 @@ export function mountOceanHero(root) {
     aboutReading.destroy();
     scene?.dispose();
     root.style.removeProperty("--hero-ocean-veil-opacity");
+    root.style.removeProperty("--hero-ocean-poster-opacity");
     sequence.style.removeProperty("--about-layout-height");
-    root.classList.remove("loading", "intro-playing", "fallback");
-    skip.hidden = true;
+    root.classList.remove("fallback");
     $("#fallback").hidden = true;
     delete canvas.dataset.atmosphereReady;
   }};

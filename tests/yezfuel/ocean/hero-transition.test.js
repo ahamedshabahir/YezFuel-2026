@@ -4,7 +4,7 @@ import * as T from "three";
 import { INTRO_DURATION, IntroTimeline, updateHeroCamera } from "../../../src/features/yezfuel/ocean/hero-camera.js";
 import { cloudOpacity } from "../../../src/features/yezfuel/ocean/atmosphere.js";
 
-test("camera starts during loading and hands off without resetting position or speed", () => {
+test("camera descent continues through slow loading without pausing", () => {
   for (const loadingTime of [0, .25, 1, 3, 8]) {
     const clock = new IntroTimeline();
     const camera = new T.PerspectiveCamera(10, 16 / 9, .5, 700);
@@ -13,12 +13,12 @@ test("camera starts during loading and hands off without resetting position or s
       updateHeroCamera(camera, clock.progress, new T.Vector2(), new T.Vector2(), false, false);
       assert.ok(camera.position.y < 149, "visible descent from the first loading frame");
       clock.advance(Math.max(0, loadingTime - 1 / 60), false);
-      assert.ok(clock.progress > 0 && clock.progress <= .12);
+      assert.equal(clock.progress, Math.min(loadingTime / INTRO_DURATION, 1));
     }
     const position = clock.progress, velocity = clock.rate;
     assert.equal(clock.advance(0, true), position, "readiness cannot reset the camera");
     const next = clock.advance(1e-5, true);
-    assert.ok(Math.abs((next - position) / 1e-5 - velocity) < .00001, "velocity is continuous at readiness");
+    assert.ok(Math.abs((next - position) / 1e-5 - velocity) < .00001, "readiness does not change velocity");
     let previous = next;
     for (let frame = 0; frame < 240; frame++) {
       const p = clock.advance(1 / 60, true);

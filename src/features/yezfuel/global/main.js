@@ -43,8 +43,10 @@ export function mountGlobalNetwork(root) {
   // The native sticky viewport remains responsible for the outer boundary.
   const state=globalAt(distance,width,height);
   word.style.transform=`translate3d(0,${state.titleY}px,0)`;
-  earth.style.transform=state.mobile?'translate(-50%,35%)':`translateX(-50%) translateY(${state.globeYPercent}%) scale(${state.globeScale})`;
+  earth.style.transform=state.mobile?`translate(-50%,${state.globeYPercent}%)`:`translateX(-50%) translateY(${state.globeYPercent}%) scale(${state.globeScale})`;
   cityMask.style.setProperty('--city-mask',`${state.cityMask}%`);
+  cityMask.style.opacity=state.mobile?`${state.cityMask/100}`:'';
+  word.style.opacity=state.mobile?`${Math.min(1,state.progress*4)}`:'';
   const city=destinationAt(seconds,destinations.length,state.mobile,motion.matches);
   // The middle copy has a full cycle on either side, keeping the shorter UAE
   // list seamless through the mask when its translation wraps back to zero.
