@@ -31,7 +31,7 @@ export function mountNavigation(root) {
   const header=0; // The transparent navbar leaves with native scrolling.
   if(key==='home')return 0;
   if(key==='contact'&&targets.contact)return pageTop(targets.contact);
-  if(key==='about'&&hero&&aboutPanel)return pageTop(hero)+heroMetrics(innerHeight).range;
+  if(key==='about'&&hero&&aboutPanel)return hero.hasAttribute('data-poster-only')?pageTop(aboutPanel):pageTop(hero)+heroMetrics(innerHeight).range;
   if(key==='about'&&network)return pageTop(network);
   if(key==='achieve'&&network&&fact){
    const height=network.querySelector('[data-network-stage]').clientHeight;

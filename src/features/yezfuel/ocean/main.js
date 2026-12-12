@@ -9,7 +9,6 @@ import {heroComposition} from './composition.js';
 import {createEntrance} from '../animation/entrance.js';
 import {createWordExit} from '../animation/word-exit.js';
 import {createAboutReading} from '../animation/about-reading.js';
-import {mountAboutVideo} from './about-video.js';
 export function mountOceanHero(root) {
   const headingElement = root.querySelector('[data-ocean-heading]');
   const fallbackHeading = root.querySelector('[data-ocean-fallback-heading]');
@@ -19,7 +18,6 @@ export function mountOceanHero(root) {
   const sequence = root.closest('[data-ocean-sequence]');
   const paper = sequence.querySelector('[data-ocean-about]');
   const aboutReading = createAboutReading(paper);
-  const aboutVideo = mountAboutVideo(paper.querySelector('[data-about-video]'));
   const abort = new AbortController();
   const on = (target, type, callback, options = {}) =>
     target.addEventListener(type, callback, {...options, signal: abort.signal});
@@ -308,7 +306,6 @@ export function mountOceanHero(root) {
     headingExit.destroy();
     headingEntrance.destroy();
     aboutReading.destroy();
-    aboutVideo.destroy();
     scene?.dispose();
     root.style.removeProperty("--hero-ocean-veil-opacity");
     sequence.style.removeProperty("--about-layout-height");

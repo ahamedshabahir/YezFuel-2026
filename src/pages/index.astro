@@ -68,20 +68,45 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
   <!-- Ocean and About layout -->
   <ContentWrapper data-ocean-sequence>
     <script>
-    import { mountOceanHero } from "@/features/yezfuel/ocean/main.js";
-
-    let controller: ReturnType<typeof mountOceanHero> | undefined;
+    let controller: { destroy(): void } | undefined;
+    let heroRoot: HTMLElement | undefined;
+    let heroAbort: AbortController | undefined;
+    let starting = false;
 
     function mountHero() {
       const section = document.querySelector<HTMLElement>("[data-ocean-hero]");
-      if (section) controller ??= mountOceanHero(section);
+      if (!section || section === heroRoot) return;
+      heroAbort?.abort();
+      heroRoot = section;
+      heroAbort = new AbortController();
+      const button = section.querySelector<HTMLButtonElement>("[data-ocean-start]");
+      button?.addEventListener("click", async () => {
+        if (starting || controller) return;
+        starting = true;
+        button.disabled = true;
+        try {
+          const { mountOceanHero } = await import("@/features/yezfuel/ocean/main.js");
+          if (heroAbort?.signal.aborted || !section.isConnected) return;
+          section.removeAttribute("data-poster-only");
+          controller = mountOceanHero(section);
+          button.hidden = true;
+        } catch (error) {
+          section.setAttribute("data-poster-only", "");
+          button.disabled = false;
+          console.error("The ocean view could not start.", error);
+        } finally {
+          starting = false;
+        }
+      }, { signal: heroAbort.signal });
     }
 
     mountHero();
     document.addEventListener("astro:page-load", mountHero);
     document.addEventListener("astro:before-swap", () => {
+      heroAbort?.abort();
       controller?.destroy();
       controller = undefined;
+      heroRoot = undefined;
     });
   </script>
     <!-- Ocean hero and scroll layout -->
@@ -89,6 +114,7 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
     <Section
       id="home"
       data-ocean-hero
+      data-poster-only
       aria-labelledby="hero-heading"
       theme="dark"
       paddingTop="none"
@@ -115,6 +141,7 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
           Skip descent
         </Button>
         <span id="scroll-hint" aria-hidden="true">↓</span>
+        <Button data-ocean-start type="button">Explore ocean</Button>
         <ContentWrapper id="fallback" class="min-height-screen" column1Class="gap-5" hidden>
           <Heading tag="h2" variant="h1" data-ocean-fallback-heading>Ocean view unavailable</Heading>
           <Paragraph>The ocean view couldn’t load on this device. Scroll down to explore our fuel supply network.</Paragraph>
@@ -143,6 +170,27 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
 
         &:has([data-ocean-hero].fallback) {
           display: block;
+        }
+
+        &:has([data-ocean-hero][data-poster-only]) {
+          display: block;
+
+          & [data-ocean-hero] {
+            height: 100svh;
+          }
+
+          & [data-ocean-stage] {
+            position: relative;
+            height: 100svh;
+          }
+
+          & [data-ocean-about] {
+            position: relative;
+            top: auto;
+            height: auto;
+            transform: none;
+            will-change: auto;
+          }
         }
 
         :is([data-ocean-heading], .about-fuel_statement)::before,
@@ -229,6 +277,13 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
           @media (width < 64rem) {
             bottom: 1.5rem;
           }
+        }
+
+        & [data-ocean-start] {
+          position: absolute;
+          z-index: 7;
+          right: var(--site-gutter);
+          bottom: 2rem;
         }
 
         &.loading #skip {
@@ -394,7 +449,8 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
           ratio="var(--about-video-ratio, 16 / 9)"
           transparent
           data-about-video
-          preload="metadata"
+          preload="none"
+          autoplay={false}
           width={1280}
           height={720}
           aria-label="YEZ Fuel company video"
@@ -402,6 +458,36 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
           disableRemotePlayback
         />
       </ContentWrapper>
+      <script>
+        let aboutVideoController: { destroy(): void } | undefined;
+        let aboutVideoObserver: IntersectionObserver | undefined;
+        let aboutVideoRoot: HTMLVideoElement | undefined;
+
+        function prepareAboutVideo() {
+          const video = document.querySelector<HTMLVideoElement>("[data-about-video]");
+          if (!video || video === aboutVideoRoot) return;
+          aboutVideoObserver?.disconnect();
+          aboutVideoRoot = video;
+          aboutVideoObserver = new IntersectionObserver(async ([entry]) => {
+            if (!entry.isIntersecting) return;
+            aboutVideoObserver?.disconnect();
+            video.preload = "auto";
+            video.load();
+            const { mountAboutVideo } = await import("@/features/yezfuel/ocean/about-video.js");
+            if (video.isConnected) aboutVideoController = mountAboutVideo(video);
+          });
+          aboutVideoObserver.observe(video);
+        }
+
+        prepareAboutVideo();
+        document.addEventListener("astro:page-load", prepareAboutVideo);
+        document.addEventListener("astro:before-swap", () => {
+          aboutVideoObserver?.disconnect();
+          aboutVideoController?.destroy();
+          aboutVideoRoot = undefined;
+          aboutVideoController = undefined;
+        });
+      </script>
       <!-- About Us layout and video -->
       <style is:global>
     @layer components {
@@ -671,7 +757,7 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
           width={900}
           height={900}
           alt=""
-          loading="eager"
+          loading="lazy"
         />
         <Img
           data-network-orbits
@@ -679,7 +765,7 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
           width={768}
           height={768}
           alt=""
-          loading="eager"
+          loading="lazy"
         />
         <canvas
           data-network-globe-view
@@ -705,20 +791,31 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
     ))}
     <!-- Network animation -->
     <script>
-      import { mountGlobalNetwork } from "@/features/yezfuel/global/main.js";
-
-      let network: ReturnType<typeof mountGlobalNetwork> | undefined;
+      let network: { destroy(): void } | undefined;
+      let networkRoot: HTMLElement | undefined;
+      let networkObserver: IntersectionObserver | undefined;
 
       function mountNetwork() {
         const section = document.querySelector<HTMLElement>("[data-network]");
-        if (section) network ??= mountGlobalNetwork(section);
+        if (!section || section === networkRoot) return;
+        networkRoot = section;
+        networkObserver?.disconnect();
+        networkObserver = new IntersectionObserver(async ([entry]) => {
+          if (!entry.isIntersecting) return;
+          networkObserver?.disconnect();
+          const { mountGlobalNetwork } = await import("@/features/yezfuel/global/main.js");
+          if (section.isConnected) network = mountGlobalNetwork(section);
+        }, { rootMargin: `${innerHeight}px 0px` });
+        networkObserver.observe(section);
       }
 
       mountNetwork();
       document.addEventListener("astro:page-load", mountNetwork);
       document.addEventListener("astro:before-swap", () => {
+        networkObserver?.disconnect();
         network?.destroy();
         network = undefined;
+        networkRoot = undefined;
       });
     </script>
     <!-- Network layout and globe styling -->
@@ -1163,7 +1260,7 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
                           data-services-logistics-card
                           image={`${import.meta.env.BASE_URL}services/${service.image}`}
                           imageAlt={service.alt}
-                          imageLoading="eager"
+                          imageLoading="lazy"
                           heading={sentenceCase(service.name)}
                           text={service.description}
                         />
@@ -1196,22 +1293,30 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
         </noscript>
 
 <script>
-  import { mountServices } from "@/features/yezfuel/services/main.js";
-
   let servicesRoot: HTMLElement | undefined;
-  let servicesController: ReturnType<typeof mountServices> | undefined;
+  let servicesController: { destroy(): void } | undefined;
+  let servicesObserver: IntersectionObserver | undefined;
 
   function mountServicesSection() {
     const section = document.querySelector<HTMLElement>("[data-journey-services]");
     if (!section || section === servicesRoot) return;
     servicesController?.destroy();
     servicesRoot = section;
-    servicesController = mountServices(section);
+    servicesObserver?.disconnect();
+    const journey = section.closest<HTMLElement>("[data-journey-logistics]") ?? section;
+    servicesObserver = new IntersectionObserver(async ([entry]) => {
+      if (!entry.isIntersecting) return;
+      servicesObserver?.disconnect();
+      const { mountServices } = await import("@/features/yezfuel/services/main.js");
+      if (section.isConnected) servicesController = mountServices(section);
+    }, { rootMargin: `${innerHeight * 4}px 0px` });
+    servicesObserver.observe(journey);
   }
 
   mountServicesSection();
   document.addEventListener("astro:page-load", mountServicesSection);
   document.addEventListener("astro:before-swap", () => {
+    servicesObserver?.disconnect();
     servicesController?.destroy();
     servicesController = undefined;
     servicesRoot = undefined;
@@ -1669,10 +1774,9 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
         </ContentWrapper>
 
 <script>
-  import { mountDubaiLogistics } from "@/features/yezfuel/experience/main.js";
-
   let desertRoot: HTMLElement | undefined;
-  let desertController: ReturnType<typeof mountDubaiLogistics> | undefined;
+  let desertController: { destroy(): void } | undefined;
+  let desertObserver: IntersectionObserver | undefined;
 
   function mountDesertSection() {
     const section = document.querySelector<HTMLElement>("[data-journey-desert]");
@@ -1680,7 +1784,9 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
     desertController?.destroy();
     desertRoot = section;
 
-    const start = () => {
+    const start = async () => {
+      const { mountDubaiLogistics } = await import("@/features/yezfuel/experience/main.js");
+      if (!section.isConnected) return;
       const quality = section.dataset.quality;
       desertController = mountDubaiLogistics(section, {
         assetBase: section.dataset.assetBase,
@@ -1693,12 +1799,20 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
         },
       });
     };
-    start();
+    desertObserver?.disconnect();
+    const journey = section.closest<HTMLElement>("[data-journey-logistics]") ?? section;
+    desertObserver = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      desertObserver?.disconnect();
+      void start();
+    }, { rootMargin: `${innerHeight * 4}px 0px` });
+    desertObserver.observe(journey);
   }
 
   mountDesertSection();
   document.addEventListener("astro:page-load", mountDesertSection);
   document.addEventListener("astro:before-swap", () => {
+    desertObserver?.disconnect();
     desertController?.destroy();
     desertController = undefined;
     desertRoot = undefined;
@@ -2031,22 +2145,30 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
         </ContentWrapper>
 
 <script>
-  import { mountTrustReveal } from "@/features/yezfuel/trust/reveal.js";
-
   let trustRoot: HTMLElement | undefined;
-  let disposeTrust: ReturnType<typeof mountTrustReveal> | undefined;
+  let disposeTrust: (() => void) | undefined;
+  let trustObserver: IntersectionObserver | undefined;
 
   function mountTrustSection() {
     const section = document.querySelector<HTMLElement>("[data-partners-trust]");
     if (!section || section === trustRoot) return;
     disposeTrust?.();
     trustRoot = section;
-    disposeTrust = mountTrustReveal(section);
+    trustObserver?.disconnect();
+    const journey = section.closest<HTMLElement>("[data-journey-logistics]") ?? section;
+    trustObserver = new IntersectionObserver(async ([entry]) => {
+      if (!entry.isIntersecting) return;
+      trustObserver?.disconnect();
+      const { mountTrustReveal } = await import("@/features/yezfuel/trust/reveal.js");
+      if (section.isConnected) disposeTrust = mountTrustReveal(section);
+    }, { rootMargin: `${innerHeight * 4}px 0px` });
+    trustObserver.observe(journey);
   }
 
   mountTrustSection();
   document.addEventListener("astro:page-load", mountTrustSection);
   document.addEventListener("astro:before-swap", () => {
+    trustObserver?.disconnect();
     disposeTrust?.();
     disposeTrust = undefined;
     trustRoot = undefined;
@@ -2136,7 +2258,7 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
       letter-spacing: 0;
     }
     [data-partners-trust-sector] {
-      color: color-mix(in srgb, var(--brand-400) 50%, transparent);
+      color: color-mix(in srgb, var(--brand-400) 80%, transparent);
     }
     [data-partners-trust-line] {
       display: block;
@@ -2379,22 +2501,29 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
       </ContentWrapper>
     </ContentWrapper>
     <script>
-      import { mountContact } from "@/features/yezfuel/contact/main.js";
-
       let contactRoot: HTMLElement | undefined;
-      let disposeContact: ReturnType<typeof mountContact> | undefined;
+      let disposeContact: (() => void) | undefined;
+      let contactObserver: IntersectionObserver | undefined;
 
       function mountContactSection() {
         const section = document.querySelector<HTMLElement>("[data-contact-main]");
         if (!section || section === contactRoot) return;
         disposeContact?.();
         contactRoot = section;
-        disposeContact = mountContact(section);
+        contactObserver?.disconnect();
+        contactObserver = new IntersectionObserver(async ([entry]) => {
+          if (!entry.isIntersecting) return;
+          contactObserver?.disconnect();
+          const { mountContact } = await import("@/features/yezfuel/contact/main.js");
+          if (section.isConnected) disposeContact = mountContact(section);
+        }, { rootMargin: `${innerHeight}px 0px` });
+        contactObserver.observe(section);
       }
 
       mountContactSection();
       document.addEventListener("astro:page-load", mountContactSection);
       document.addEventListener("astro:before-swap", () => {
+        contactObserver?.disconnect();
         disposeContact?.();
         disposeContact = undefined;
         contactRoot = undefined;

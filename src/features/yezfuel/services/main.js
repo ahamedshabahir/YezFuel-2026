@@ -59,7 +59,9 @@ export function mountServices(root) {
   if(import.meta.env.DEV){root.dataset.progress=p.toFixed(6);root.dataset.truckX=state.truckLeft.toFixed(2);root.dataset.truckScale=state.truckScale.toFixed(4);root.dataset.truckBaseline=state.baseline.toFixed(2);root.dataset.railX=state.ribbonX.toFixed(2);root.dataset.railY=state.ribbonY.toFixed(2);root.dataset.mobileTruckX=state.truckX?.toFixed(2)??"";root.dataset.mobileTruckY=state.truckY?.toFixed(2)??""}
  };
  resize();
- const imagesReady=Promise.all([...root.querySelectorAll('[data-services-logistics-card] img')].map(image=>image.decode().catch(()=>{})));
+ const images=[...root.querySelectorAll('[data-services-logistics-card] img')];
+ for(const image of images)image.loading='eager';
+ const imagesReady=Promise.all(images.map(image=>image.decode().catch(()=>{})));
  const ready=Promise.all([createServicesScene(canvas,assets,mobile),document.fonts.load('400 48px "Switzer"'),imagesReady]).then(([created])=>{
   if(disposed){created.destroy();return}scene=created;resize();if(scroll.subscribe)scroll.subscribe(draw);else frame=requestAnimationFrame(draw);
  }).catch(error=>{
