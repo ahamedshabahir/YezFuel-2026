@@ -9,13 +9,13 @@ export function mountNavigation(root) {
  const toggle=root.querySelector('.nav_toggle');
  const links=root.querySelector('.nav_menu');
  const disposeMotion=mountNavigationMotion(root);
- const mobile=matchMedia('(max-width:899px)'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
+ const mobile=matchMedia('(max-width:899px)');
  const hero=document.querySelector('[data-ocean-hero]'),network=document.querySelector('[data-network]');
  const journey=document.querySelector('[data-journey-logistics]'),services=document.querySelector('[data-journey-services]');
  const aboutPanel=hero?.parentElement?.querySelector('[data-ocean-about]');
  const about=aboutPanel||network?.querySelector('[data-network-destinations]'),fact=network?.querySelector('[data-network-fact]');
  const why=journey?.querySelector('[data-journey-desert-intro]');
- const targets={home:hero,about,achieve:fact,services:services?.querySelector('[data-services-logistics-intro]'),why,contact:document.querySelector('contact-section')};
+ const targets={home:hero,about,achieve:fact,services:services?.querySelector('[data-services-logistics-intro]'),why,contact:document.querySelector('#contact')};
  const ids={home:'home',about:'about-us',achieve:'achieve',services:'our-services',why:'why-us',contact:'contact'};
  for(const [key,element] of Object.entries(targets))if(element&&!element.id)element.id=ids[key];
  const pageTop=element=>scrollY+element.getBoundingClientRect().top;
@@ -54,7 +54,7 @@ export function mountNavigation(root) {
  const go=key=>{
   close();
   const top=Math.max(0,position(key));
-  scrollPageTo(top, {immediate:reduced.matches});
+  scrollPageTo(top, {immediate:true});
   history.pushState(null,'',`#${ids[key]}`);
   if(key==='contact')targets.contact?.focus({preventScroll:true});
   for(const link of root.querySelectorAll('[data-nav]')){

@@ -11,8 +11,10 @@ const results=[];
 for(const source of sources){
  const output=source.replace(/\.(png|jpe?g|webp)$/i,'.avif');
  const metadata=await sharp(source).metadata();
- const lossless=metadata.hasAlpha||source.includes('/sprites/')||source.includes('/map-');
- await sharp(source).rotate().avif({quality:72,lossless,effort:6,chromaSubsampling:'4:4:4',bitdepth:8}).toFile(output);
+ const logo=source.endsWith('/trust/icv-logo.png');
+ const serviceCover=/\/services\/[^/]+-0\.jpg$/.test(source);
+ const lossless=!logo&&(metadata.hasAlpha||source.includes('/sprites/')||source.includes('/map-'));
+ await sharp(source).rotate().avif({quality:logo?85:serviceCover?62:72,lossless,effort:6,chromaSubsampling:'4:4:4',bitdepth:8}).toFile(output);
  const check=await sharp(output).metadata();
  assert.equal(check.width,metadata.autoOrient.width);assert.equal(check.height,metadata.autoOrient.height);
  if(lossless){

@@ -18,7 +18,7 @@
       "height": 1620,
       "originalBytes": 3543187,
       "previousWebP": null,
-      "bytes": 478904
+      "bytes": 306305
     },
     {
       "source": "public/services/bunkering-1.jpg",
@@ -58,7 +58,7 @@
       "height": 1620,
       "originalBytes": 3124505,
       "previousWebP": null,
-      "bytes": 407782
+      "bytes": 271098
     },
     {
       "source": "public/services/import-and-export-1.jpg",
@@ -108,7 +108,7 @@
       "height": 1620,
       "originalBytes": 1702343,
       "previousWebP": null,
-      "bytes": 191912
+      "bytes": 131761
     },
     {
       "source": "public/services/retail-sales-1.jpg",
@@ -148,7 +148,7 @@
       "height": 1620,
       "originalBytes": 1965987,
       "previousWebP": null,
-      "bytes": 193744
+      "bytes": 135658
     },
     {
       "source": "public/services/transportation-1.jpg",
@@ -619,10 +619,20 @@
       "originalBytes": 16005,
       "previousWebP": 7134,
       "bytes": 13333
+    },
+    {
+      "source": "public/trust/icv-logo.png",
+      "output": "public/trust/icv-logo.avif",
+      "lossless": false,
+      "width": 750,
+      "height": 750,
+      "originalBytes": 49758,
+      "previousWebP": null,
+      "bytes": 21378
     }
   ],
-  "sourceBytes": 100194624,
-  "avifBytes": 33074493,
+  "sourceBytes": 100244382,
+  "avifBytes": 32668351,
   "retainedFormats": {
     "svg": "Vector logos/icons remain scalable",
     "icons": "PNG/ICO retained for browser and webclip compatibility",
