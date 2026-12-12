@@ -1,0 +1,504 @@
+---
+import { sentenceCase } from "@/utils/sentence-case";
+import type { ComponentProps, HTMLAttributes } from "astro/types";
+import type SectionPropsSource from "@/components/wrapper/Section.astro";
+
+import Card from "@/components/item/Card.astro";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+
+import { services } from "@/features/yezfuel/services/content.js";
+interface Props
+  extends
+    HTMLAttributes<"div">,
+    Pick<ComponentProps<typeof SectionPropsSource>, "render"> {
+  /** Asset directory URL. Defaults to the bundled assets. */
+  assetBase?: string;
+  /** Rendering quality. `auto` adapts to the device. */
+  quality?: "auto" | "desktop" | "mobile";
+}
+
+const {
+  render = true,
+  assetBase = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/dubai-logistics/`,
+  quality = "auto",
+  class: className,
+  ...rest
+} = Astro.props;
+---
+
+{
+  render && (
+    <>
+      <logistics-services-3d
+        class:list={["services-logistics_wrap", className]}
+        {...rest}
+        data-asset-base={assetBase}
+        data-quality={quality}
+        role="region"
+        aria-labelledby="services-heading"
+      >
+        <div class="services-logistics_scroll-track">
+          <div class="services-logistics_viewport">
+            <div class="services-logistics_stage">
+              <div class="services-logistics_paper">
+                <div class="services-logistics_word" aria-hidden="true">
+                  Our Services
+                </div>
+              </div>
+              <canvas
+                data-services-canvas
+                aria-label="The silver logistics tanker travelling through the services journey"
+              />
+            </div>
+            <div class="services-logistics_editorial">
+              <div class="services-logistics_ribbon">
+                <ContentWrapper
+                  tag="header"
+                  id="our-services"
+                  variant="columns"
+                  class="services-logistics_intro"
+                >
+                  <Eyebrow class="services-logistics_eyebrow">
+                    OUR SERVICES
+                  </Eyebrow>
+                  <Heading tag="h2" variant="h3" id="services-heading">
+                    Fuel for your
+                    <br />
+                    next move
+                    <>
+                      <br />
+                      <span>across the uae</span>
+                    </>
+                  </Heading>
+                  <ContentWrapper
+                    slot="column2"
+                    class="services-logistics_summary"
+                  >
+                    <Paragraph>
+                      Marine bunkering, petroleum trading, retail fuel and
+                      transportation — coordinated by one UAE-based team.
+                    </Paragraph>
+                    <Paragraph>
+                      From a vessel’s berth window to a fleet’s next delivery,
+                      we plan supply around your product, quantity and schedule.
+                    </Paragraph>
+                  </ContentWrapper>
+                </ContentWrapper>
+                <div
+                  class="services-logistics_metrics"
+                  id="logistics-service-metrics"
+                >
+                  <ol class="services-logistics_list" aria-label="Our services">
+                    {services.map((service) => (
+                      <li class="services-logistics_item" data-service-primary>
+                        <Card
+                          variant="stacked"
+                          class="services-logistics_card"
+                          image={`${import.meta.env.BASE_URL}services/${service.image}`}
+                          imageAlt={service.alt}
+                          imageLoading="eager"
+                          heading={sentenceCase(service.name)}
+                          text={service.description}
+                        />
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <noscript>
+          <div class="services-logistics_nojs">
+            <>
+              <Heading tag="h2" variant="h3">
+                Fuel for your next move across the uae
+              </Heading>
+              <ul>
+                {services.map((service) => (
+                  <li>
+                    <Heading tag="h3" variant="h3">
+                      {sentenceCase(service.name)}
+                    </Heading>
+                    <Paragraph>{service.description}</Paragraph>
+                  </li>
+                ))}
+              </ul>
+            </>
+          </div>
+        </noscript>
+      </logistics-services-3d>
+    </>
+  )
+}
+<script>
+  import "@/features/yezfuel/services/element.js";
+</script>
+
+<style is:global>
+  @layer components {
+    .services-logistics_wrap {
+      --services-background: var(--brand-500);
+      --services-white: var(--light-100);
+      --services-note: #ffffff3d;
+      --services-copy: #ffffffb3;
+      display: block;
+      position: relative;
+      width: 100%;
+      color: var(--services-white);
+      background: var(--services-background);
+      font-family: var(--font-site);
+      font-weight: var(--primary-regular);
+      color-scheme: light;
+    }
+    .services-logistics_wrap,
+    .services-logistics_wrap * {
+      box-sizing: border-box;
+    }
+    .services-logistics_wrap :is(h2, h3, p, ol) {
+      margin: 0;
+      padding: 0;
+      font-family: inherit;
+    }
+    .services-logistics_wrap .services-logistics_scroll-track {
+      position: relative;
+      height: 1800svh;
+    }
+    .services-logistics_wrap .services-logistics_viewport {
+      --stage-height: 88svh;
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      width: 100%;
+      overflow-x: clip;
+      overflow-y: visible;
+      isolation: isolate;
+    }
+    .services-logistics_wrap .services-logistics_stage {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .services-logistics_wrap .services-logistics_paper {
+      position: absolute;
+      inset: 0 0 auto;
+      height: var(--stage-height);
+      background: var(--services-white);
+      overflow-x: clip;
+      overflow-y: visible;
+    }
+    .services-logistics_wrap .services-logistics_word {
+      position: absolute;
+      bottom: -0.05em;
+      left: 8.3333%;
+      font-family: var(--font-site);
+      font-size: min(35vmin, calc(var(--stage-height) * 0.9));
+      font-weight: var(--primary-bold);
+      text-transform: uppercase;
+      line-height: var(--services-word-line-height);
+      letter-spacing: var(--letter-spacing-normal);
+      white-space: nowrap;
+      color: #11111114;
+      transform: translateX(110vw);
+      will-change: transform;
+    }
+    .services-logistics_wrap [data-services-canvas] {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      width: 100%;
+      height: 100%;
+      display: block;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .services-logistics_wrap[data-state="ready"] [data-services-canvas] {
+      visibility: visible;
+    }
+    .services-logistics_wrap .services-logistics_editorial {
+      position: absolute;
+      z-index: 2;
+      left: 0;
+      right: 0;
+      top: var(--stage-height);
+      bottom: 0;
+      background: var(--services-background);
+      overflow-x: clip;
+      overflow-y: visible;
+    }
+    .services-logistics_wrap .services-logistics_ribbon {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: max-content;
+      height: auto;
+      display: flex;
+      align-items: center;
+      gap: 16.6667vw;
+      padding: 0;
+      transform: translateX(110vw);
+      will-change: transform;
+    }
+    .services-logistics_wrap .services-logistics_intro {
+      display: grid;
+      grid-template-columns: 47.5vw 23.3333vw;
+      column-gap: 12.5vw;
+      align-items: end;
+      width: 83.3333vw;
+      flex: none;
+    }
+    .services-logistics_wrap .services-logistics_eyebrow {
+      font-size: var(--ocean-hero-size);
+      line-height: var(--line-height-large);
+      font-weight: var(--primary-regular);
+      letter-spacing: var(--services-eyebrow-letter-spacing);
+      margin: 0 0 1.125rem;
+      color: var(--services-white);
+    }
+    .services-logistics_wrap .services-logistics_intro h2 {
+      font-family: var(--font-site);
+      font-size: var(--services-intro-h2-size);
+      line-height: var(--services-intro-h2-line-height);
+      letter-spacing: var(--letter-spacing-normal);
+      font-weight: var(--primary-regular);
+      padding-bottom: 0.04em;
+    }
+    .services-logistics_wrap .services-logistics_intro h2 span {
+      color: var(--services-note);
+    }
+    .services-logistics_wrap .services-logistics_summary {
+      font-family: var(--font-site);
+      font-weight: var(--primary-regular);
+      color: var(--services-copy);
+      font-size: var(--services-summary-size);
+      line-height: var(--ocean-about-statement-line-height-2);
+    }
+    .services-logistics_wrap .services-logistics_summary p + p {
+      margin-top: 1.2em;
+    }
+    .services-logistics_wrap .services-logistics_metrics {
+      width: max-content;
+      flex: none;
+    }
+    .services-logistics_wrap .services-logistics_list {
+      display: flex;
+      gap: 8vw;
+      align-items: start;
+      list-style: none;
+    }
+    .services-logistics_wrap .services-logistics_item {
+      position: relative;
+      width: min(48vw, 66svh);
+      flex: none;
+      min-width: 0;
+      padding: 0;
+    }
+    .services-logistics_wrap .services-logistics_card .card_visual {
+      display: block;
+      width: 100%;
+      height: clamp(7.5rem, calc(58svh - 15rem), 18.125rem);
+      object-fit: cover;
+      border-radius: 0;
+      margin-bottom: 1.125rem;
+      background: #222;
+    }
+    .services-logistics_wrap .services-logistics_card a {
+      pointer-events: auto;
+    }
+    .services-logistics_wrap .services-logistics_item h3 {
+      font-family: var(--font-site);
+      font-size: var(--h5);
+      line-height: var(--services-item-h3-line-height);
+      font-weight: var(--primary-medium);
+      margin-bottom: 0.75rem;
+    }
+    .services-logistics_wrap .services-logistics_item p {
+      font-family: var(--font-site);
+      font-weight: var(--primary-regular);
+      max-width: 46ch;
+      font-size: var(--text-main);
+      line-height: var(--services-item-p-line-height);
+      color: #ffffff8c;
+    }
+    .services-logistics_wrap .services-logistics_item:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: calc(100% + 4vw);
+      width: 0.0625rem;
+      background: #ffffff24;
+      pointer-events: none;
+    }
+    .services-logistics_wrap .services-logistics_nojs {
+      position: relative;
+      padding: 1.5rem;
+      background: var(--services-background);
+      color: var(--services-white);
+    }
+    .services-logistics_wrap:has(.services-logistics_nojs)
+      .services-logistics_scroll-track {
+      display: none;
+    }
+    .services-logistics_wrap[data-state="error"]
+      .services-logistics_scroll-track {
+      display: none;
+    }
+    .services-logistics_wrap .services-logistics_fallback {
+      padding: 6vw;
+      background: var(--services-background);
+      color: var(--services-white);
+    }
+    .services-logistics_wrap .services-logistics_fallback li {
+      margin: 1.25rem 0;
+      max-width: 37.5rem;
+    }
+    .services-logistics_wrap {
+      @media (max-width: 47.9375rem) {
+        & {
+          background: transparent;
+        }
+        & .services-logistics_scroll-track {
+          height: 1300svh;
+        }
+        & .services-logistics_viewport {
+          z-index: 2;
+          background: var(--services-background);
+          overflow: clip;
+        }
+        & .services-logistics_paper {
+          display: none;
+        }
+        & .services-logistics_editorial {
+          top: 0;
+          background: transparent;
+          overflow: visible;
+        }
+        & .services-logistics_ribbon {
+          top: 0;
+          display: block;
+          width: 66vw;
+          padding-top: 0;
+          transform: translate(29vw, 14svh);
+        }
+        & .services-logistics_intro {
+          width: 100%;
+          display: block;
+        }
+        & .services-logistics_intro h2 {
+          font-size: var(--services-intro-h2-size-2);
+          line-height: var(--ocean-heading-line-height);
+          overflow-wrap: normal;
+        }
+        & .services-logistics_summary {
+          font-size: var(--services-summary-size-2);
+          line-height: var(--ocean-hero-line-height);
+          margin-top: 1.75rem;
+          width: 100%;
+          transform: none;
+        }
+        & .services-logistics_metrics {
+          width: 100%;
+          margin-top: 3.25rem;
+        }
+        & .services-logistics_list {
+          display: block;
+          gap: 0;
+        }
+        & .services-logistics_item {
+          width: 100%;
+          padding: 0;
+          margin-bottom: 5rem;
+        }
+        & .services-logistics_item:last-child {
+          margin-bottom: 0;
+        }
+        & .services-logistics_item:not(:last-child)::after {
+          top: auto;
+          bottom: -2.5rem;
+          left: 0;
+          right: 0;
+          width: auto;
+          height: 0.0625rem;
+        }
+        & .services-logistics_card .card_visual {
+          height: auto;
+          aspect-ratio: 3/2;
+          object-fit: cover;
+          margin-bottom: 1.125rem;
+          border-radius: 0;
+        }
+        & .services-logistics_item h3 {
+          font-size: var(--services-item-h3-size);
+          line-height: var(--ocean-about-statement-line-height-3);
+          margin-bottom: 0.75rem;
+        }
+        & .services-logistics_item p {
+          font-size: var(--services-summary-size-2);
+          line-height: var(--ocean-hero-line-height);
+        }
+      }
+    }
+    .services-logistics_wrap {
+      @media (max-height: 32.4375rem) and (min-width: 48rem) {
+        & .services-logistics_item {
+          width: min(48vw, 78svh);
+        }
+        & .services-logistics_card .card_visual {
+          height: 20svh;
+          margin-bottom: 0.75rem;
+        }
+        & .services-logistics_item h3 {
+          font-size: var(--services-item-h3-size-2);
+          margin-bottom: 0.625rem;
+        }
+        & .services-logistics_item p {
+          font-size: var(--ocean-about-label-size-2);
+          line-height: var(--line-height-large);
+        }
+        & .services-logistics_intro h2 {
+          font-size: var(--services-intro-h2-size-3);
+        }
+        & .services-logistics_summary {
+          font-size: var(--services-summary-size-3);
+        }
+      }
+    }
+  }
+</style>
+
+<style is:global>
+  @layer components {
+    .services-logistics_wrap {
+      .services-logistics_card {
+        --_padding: 0rem;
+        gap: 0;
+        background: transparent;
+        border-radius: 0;
+        overflow: visible;
+      }
+      .services-logistics_card .card_content {
+        padding: 0;
+      }
+      .services-logistics_card .card_visual {
+        aspect-ratio: 3 / 2;
+      }
+      .services-logistics_card .card_visual .image {
+        object-fit: cover;
+      }
+      .services-logistics_summary {
+        gap: 0;
+      }
+      .services-logistics_eyebrow .eyebrow_marker {
+        display: none;
+      }
+      .services-logistics_eyebrow .eyebrow_text {
+        font: inherit;
+        letter-spacing: inherit;
+      }
+    }
+  }
+</style>

@@ -1,0 +1,50 @@
+[
+  {
+    "variant": "desktop",
+    "part": "body",
+    "width": 3072,
+    "height": 999,
+    "originalBytes": 325264,
+    "compressedBytes": 103966
+  },
+  {
+    "variant": "desktop",
+    "part": "top",
+    "width": 768,
+    "height": 2910,
+    "originalBytes": 311749,
+    "compressedBytes": 97962
+  },
+  {
+    "variant": "desktop",
+    "part": "wheel",
+    "width": 384,
+    "height": 384,
+    "originalBytes": 45946,
+    "compressedBytes": 20124
+  },
+  {
+    "variant": "mobile",
+    "part": "body",
+    "width": 1536,
+    "height": 500,
+    "originalBytes": 114711,
+    "compressedBytes": 42576
+  },
+  {
+    "variant": "mobile",
+    "part": "top",
+    "width": 512,
+    "height": 1940,
+    "originalBytes": 172595,
+    "compressedBytes": 59304
+  },
+  {
+    "variant": "mobile",
+    "part": "wheel",
+    "width": 192,
+    "height": 192,
+    "originalBytes": 16005,
+    "compressedBytes": 7134
+  }
+]

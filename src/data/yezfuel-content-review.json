@@ -1,0 +1,14 @@
+{
+  "reviewed": "2026-10-03",
+  "source": "https://www.yezfuel.com/",
+  "pages": ["/", "/about-us", "/contact-us", "/services/bunkering", "/services/import-and-export", "/services/retail-sales", "/services/transportation"],
+  "decisions": [
+    "Keep the existing redesign and scroll choreography; replace generic freight copy with petroleum services.",
+    "Use original service images stored locally; asset URLs and source pages are recorded in yezfuel-source-assets.json.",
+    "Use published email, phone, Dubai office location and 2021 establishment date.",
+    "Show seven-emirate coverage instead of the conflicting storage statistic pending confirmation: homepage says 5000 MT; service pages say 2000 MT.",
+    "Omit unsupported superlatives, unqualified guarantees and the ambiguous GMT office hours.",
+    "Keep the removed homepage case-study section absent; include original island operations on the bunkering detail page.",
+    "Use the existing email draft fallback until a direct delivery endpoint is configured."
+  ]
+}

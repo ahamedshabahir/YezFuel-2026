@@ -1,0 +1,48 @@
+{
+  "textures": [
+    {
+      "map": "diff",
+      "size": 512,
+      "bytes": 59965
+    },
+    {
+      "map": "nor_gl",
+      "size": 512,
+      "bytes": 320081
+    },
+    {
+      "map": "rough",
+      "size": 512,
+      "bytes": 62053
+    },
+    {
+      "map": "disp",
+      "size": 512,
+      "bytes": 67512
+    },
+    {
+      "map": "diff",
+      "size": 1024,
+      "bytes": 182594
+    },
+    {
+      "map": "nor_gl",
+      "size": 1024,
+      "bytes": 1249190
+    },
+    {
+      "map": "rough",
+      "size": 1024,
+      "bytes": 185649
+    },
+    {
+      "map": "disp",
+      "size": 1024,
+      "bytes": 202824
+    }
+  ],
+  "model": {
+    "sourceBytes": 714988,
+    "compressedBytes": 343644
+  }
+}

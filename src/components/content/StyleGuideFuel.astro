@@ -1,0 +1,440 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Section from "@/components/wrapper/Section.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Grid from "@/components/wrapper/Grid.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Button from "@/components/Button.astro";
+import Input from "@/components/form/Input.astro";
+import inventory from "@/data/yezfuel-design-inventory.json";
+import base from "@/styles/base.css?raw";
+import scene from "@/styles/yezfuel-tokens.css?raw";
+interface Props extends HTMLAttributes<"div"> {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+const { render = true, class: className, ...rest } = Astro.props;
+const variants = [
+  "display",
+  "h1",
+  "h2",
+  "h3",
+  "h4",
+  "h5",
+  "h6",
+  "large",
+  "main",
+  "small",
+] as const;
+const colors = [
+  "light-100",
+  "light-200",
+  "light-300",
+  "dark-700",
+  "dark-800",
+  "dark-900",
+  "brand-500",
+  "brand-muted",
+  "brand-accent",
+];
+const spacing = [
+  "site-margin",
+  "site-gutter",
+  "space-1",
+  "space-2",
+  "space-3",
+  "space-4",
+  "space-5",
+  "space-6",
+  "space-7",
+  "space-8",
+  "section-space-small",
+  "section-space-medium",
+  "section-space-large",
+];
+const declarations = [
+  ...(
+    base.slice(0, base.indexOf("/* 2. Color themes */")) +
+    "\n" +
+    scene
+  ).matchAll(/(--[\w-]+):\s*([^;{}]+);/g),
+].map((match) => ({ name: match[1], value: match[2].trim() }));
+const rows = [...new Map(declarations.map((row) => [row.name, row])).values()];
+const components = [
+  [
+    "HeroOcean / AboutFuel",
+    "Section, ContentWrapper, Heading, Paragraph; ocean renderer and word animation",
+  ],
+  [
+    "NetworkGlobal",
+    "Heading, Paragraph, Img; interactive globe and fact sequence",
+  ],
+  [
+    "ServicesLogistics",
+    "ContentWrapper, Eyebrow, Heading, Paragraph, Card, Img",
+  ],
+  [
+    "JourneyDesert / PartnersTrust",
+    "Grid, ContentWrapper, Heading, Paragraph; desert scene and partner artwork",
+  ],
+  [
+    "ContactMain",
+    "Form, Fieldset, Grid, Input, Select, Textarea, Choice, Button; custom validation and delivery controller",
+  ],
+  [
+    "Nav / Footer",
+    "Grid, Button, Heading, Paragraph, Img; menu and particle wordmark",
+  ],
+];
+---
+
+{
+  render && (
+    <div class:list={["style-guide-fuel_wrap", className]} {...rest}>
+      <Section>
+        <ContentWrapper>
+          <Eyebrow>YEZFUEL · Lumos for Astro</Eyebrow>
+          <Heading tag="h1">Design variables & components</Heading>
+          <Paragraph variant="large">
+            Switzer variable, weights 100–900. The imported scenes retain their
+            viewport and short-screen adjustments. Shared Lumos tokens control
+            the standard type scale, colors and spacing.
+          </Paragraph>
+          <Button element="link" href="/">
+            View the website
+          </Button>
+        </ContentWrapper>
+      </Section>
+      <Section>
+        <ContentWrapper>
+          <>
+            <Heading>Typography</Heading>
+            <Paragraph>
+              Live sizes update with the viewport. Heading level and visual size
+              are independent. The homepage has one H1; section headings use H2
+              and card headings use H3.
+            </Paragraph>
+          </>
+        </ContentWrapper>
+        {variants.map((variant) => (
+          <div class="style-guide-fuel_sample">
+            <code>
+              {variant} · var(--
+              {["large", "main", "small"].includes(variant)
+                ? `text-${variant}`
+                : variant}
+              )
+            </code>
+            <Paragraph variant={variant} data-type-sample={variant}>
+              Reliable fuel supply
+            </Paragraph>
+            <output data-type-output={variant} />
+          </div>
+        ))}
+      </Section>
+      <Section>
+        <Heading>Colors</Heading>
+        <Grid small={2} large={3}>
+          {colors.map((color) => (
+            <div class="style-guide-fuel_swatch">
+              <div style={`background:var(--${color})`} />
+              <code>--{color}</code>
+              <output data-color={color} />
+            </div>
+          ))}
+        </Grid>
+      </Section>
+      <Section>
+        <Heading>Spacing</Heading>
+        <Grid small={2}>
+          {spacing.map((name) => (
+            <div class="style-guide-fuel_spacing">
+              <code>--{name}</code>
+              <div style={`width:var(--${name})`} />
+            </div>
+          ))}
+        </Grid>
+      </Section>
+      <Section>
+        <Heading>Component mapping</Heading>
+        <div class="style-guide-fuel_table">
+          <table>
+            <>
+              <thead>
+                <tr>
+                  <>
+                    <th>Site component</th>
+                    <th>Lumos composition</th>
+                  </>
+                </tr>
+              </thead>
+              <tbody>
+                {components.map(([name, parts]) => (
+                  <tr>
+                    <th>{name}</th>
+                    <td>{parts}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </>
+          </table>
+        </div>
+        <Paragraph>
+          The scene wrappers retain the original custom elements and animation
+          hooks. WebGL dimensions, shader uniforms and animation progress are
+          runtime values, separate from CSS design tokens. Height and width
+          breakpoints in the imported scenes preserve their camera and scroll
+          calculations; new layouts use Lumos’s 30rem, 48rem and 64rem
+          breakpoints.
+        </Paragraph>
+      </Section>
+      <Section>
+        <ContentWrapper>
+          <>
+            <Heading>Complete variable reference</Heading>
+            <Paragraph>
+              Search the current token definitions and the original archive’s
+              declarations. Source values retain their original units for
+              comparison; implemented CSS lengths use rem. Repeated source
+              declarations include their media conditions.
+            </Paragraph>
+          </>
+        </ContentWrapper>
+        <Input
+          variant="search"
+          id="design-search"
+          label="Filter variables and typography"
+          placeholder="Try heading, contact, size or spacing"
+        />
+        <details open>
+          <>
+            <summary>Current Lumos and scene tokens ({rows.length})</summary>
+            <div class="style-guide-fuel_table">
+              <table>
+                <>
+                  <thead>
+                    <tr>
+                      <>
+                        <th>Variable</th>
+                        <th>Definition</th>
+                      </>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {rows.map((row) => (
+                      <tr data-design-row>
+                        <th>
+                          <code>{row.name}</code>
+                        </th>
+                        <td>
+                          <code>{row.value}</code>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </>
+              </table>
+            </div>
+          </>
+        </details>
+        <details>
+          <>
+            <summary>
+              Archive typography ({inventory.typography.length} declarations)
+            </summary>
+            <div class="style-guide-fuel_table">
+              <table>
+                <>
+                  <thead>
+                    <tr>
+                      <>
+                        <th>Component / selector</th>
+                        <th>Property</th>
+                        <th>Original value</th>
+                        <th>Lumos mapping</th>
+                        <th>Condition</th>
+                      </>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {inventory.typography.map((row) => (
+                      <tr data-design-row>
+                        <th>
+                          {row.component}
+                          <br />
+                          <code>{row.selector}</code>
+                        </th>
+                        <td>{row.property}</td>
+                        <td>
+                          <code>{row.value}</code>
+                        </td>
+                        <td>
+                          <code>{row.mapped}</code>
+                        </td>
+                        <td>{row.context.join("; ") || "Default"}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </>
+              </table>
+            </div>
+          </>
+        </details>
+        <details>
+          <>
+            <summary>
+              Archive CSS variables ({inventory.variables.length} declarations)
+            </summary>
+            <div class="style-guide-fuel_table">
+              <table>
+                <>
+                  <thead>
+                    <tr>
+                      <>
+                        <th>Variable</th>
+                        <th>Value</th>
+                        <th>Scope</th>
+                        <th>Condition</th>
+                      </>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {inventory.variables.map((row) => (
+                      <tr data-design-row>
+                        <th>
+                          <code>{row.property}</code>
+                        </th>
+                        <td>
+                          <code>{row.value}</code>
+                        </td>
+                        <td>
+                          {row.component}
+                          <br />
+                          {row.selector}
+                        </td>
+                        <td>{row.context.join("; ") || "Default"}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </>
+              </table>
+            </div>
+          </>
+        </details>
+      </Section>
+    </div>
+  )
+}
+<script>
+  const root = document.querySelector(".style-guide-fuel_wrap");
+  if (root) {
+    const update = () => {
+      for (const sample of root.querySelectorAll<HTMLElement>(
+        "[data-type-sample]",
+      )) {
+        const style = getComputedStyle(sample),
+          output = root.querySelector(
+            `[data-type-output="${sample.dataset.typeSample}"]`,
+          );
+        if (output)
+          output.textContent = `${style.fontSize} · weight ${style.fontWeight} · line height ${style.lineHeight} · tracking ${style.letterSpacing}`;
+      }
+      for (const output of root.querySelectorAll<HTMLElement>("[data-color]"))
+        output.textContent = getComputedStyle(document.documentElement)
+          .getPropertyValue(`--${output.dataset.color}`)
+          .trim();
+    };
+    update();
+    window.addEventListener("resize", update, { passive: true });
+    root
+      .querySelector<HTMLInputElement>("#design-search")
+      ?.addEventListener("input", (event) => {
+        const query = (event.target as HTMLInputElement).value.toLowerCase();
+        for (const row of root.querySelectorAll<HTMLElement>(
+          "[data-design-row]",
+        ))
+          row.hidden = !row.textContent?.toLowerCase().includes(query);
+        if (query)
+          for (const details of root.querySelectorAll("details"))
+            details.open = true;
+      });
+  }
+</script>
+<style is:global>
+  @layer components {
+    .style-guide-fuel_wrap {
+      .style-guide-fuel_sample {
+        width: 100%;
+        padding-block: var(--space-5);
+        border-bottom: var(--border-width) solid var(--border);
+        overflow-wrap: anywhere;
+      }
+      .style-guide-fuel_sample .text {
+        margin-block: var(--space-5);
+      }
+      .style-guide-fuel_sample output {
+        font-size: var(--text-small);
+        color: var(--text-2);
+      }
+      .style-guide-fuel_swatch {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+      }
+      .style-guide-fuel_swatch > div {
+        height: 7rem;
+        border: var(--border-width) solid var(--border);
+      }
+      .style-guide-fuel_spacing > div {
+        height: var(--space-4);
+        background: var(--brand-500);
+        margin-top: var(--space-3);
+      }
+      .style-guide-fuel_table {
+        width: 100%;
+        overflow: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: var(--text-small);
+        text-align: left;
+      }
+      th,
+      td {
+        padding: var(--space-3);
+        border-bottom: var(--border-width) solid var(--border);
+        vertical-align: top;
+      }
+      th {
+        font-weight: var(--primary-medium);
+      }
+      td code {
+        overflow-wrap: anywhere;
+      }
+      code {
+        font-size: 0.875em;
+      }
+      details {
+        width: 100%;
+      }
+      summary {
+        cursor: pointer;
+        padding-block: var(--space-4);
+        font-weight: var(--primary-medium);
+      }
+      [hidden] {
+        display: none;
+      }
+      @media (width < 48rem) {
+        th,
+        td {
+          padding: var(--space-2);
+          min-width: 9rem;
+        }
+      }
+    }
+  }
+</style>

@@ -1,0 +1,287 @@
+[
+  {
+    "path": "/webgl/models/ship.glb",
+    "bytes": 8111544,
+    "source": "https://2025.oceanx.org/webgl/models/ship.glb"
+  },
+  {
+    "path": "/webgl/models/seagull.glb",
+    "bytes": 83168,
+    "source": "https://2025.oceanx.org/webgl/models/seagull.glb"
+  },
+  {
+    "path": "/webgl/models/buoy.glb",
+    "bytes": 48164,
+    "source": "https://2025.oceanx.org/webgl/models/buoy.glb"
+  },
+  {
+    "path": "/webgl/textures/water-normal.webp",
+    "bytes": 160060,
+    "source": "https://2025.oceanx.org/webgl/textures/water-normal.webp"
+  },
+  {
+    "path": "/webgl/textures/water-depth-2.ktx2",
+    "bytes": 17957,
+    "source": "https://2025.oceanx.org/webgl/textures/water-depth-2.ktx2"
+  },
+  {
+    "path": "/webgl/textures/ocean-envmap.jpg",
+    "bytes": 185175,
+    "source": "https://2025.oceanx.org/webgl/textures/ocean-envmap.jpg"
+  },
+  {
+    "path": "/webgl/textures/bouy_diffuse.ktx2",
+    "bytes": 4904,
+    "source": "https://2025.oceanx.org/webgl/textures/bouy_diffuse.ktx2"
+  },
+  {
+    "path": "/webgl/textures/seagull_diffuse.ktx2",
+    "bytes": 4473,
+    "source": "https://2025.oceanx.org/webgl/textures/seagull_diffuse.ktx2"
+  },
+  {
+    "path": "/webgl/textures/ship_Diffuse.1001.ktx2",
+    "bytes": 39240,
+    "source": "https://2025.oceanx.org/webgl/textures/ship_Diffuse.1001.ktx2"
+  },
+  {
+    "path": "/webgl/textures/ship_Diffuse.1002.ktx2",
+    "bytes": 32011,
+    "source": "https://2025.oceanx.org/webgl/textures/ship_Diffuse.1002.ktx2"
+  },
+  {
+    "path": "/webgl/textures/ship_Diffuse.1003.ktx2",
+    "bytes": 36232,
+    "source": "https://2025.oceanx.org/webgl/textures/ship_Diffuse.1003.ktx2"
+  },
+  {
+    "path": "/webgl/textures/ship_Diffuse.1004.ktx2",
+    "bytes": 27574,
+    "source": "https://2025.oceanx.org/webgl/textures/ship_Diffuse.1004.ktx2"
+  },
+  {
+    "path": "/webgl/textures/ship_Ambient_Occlusion.1001.ktx2",
+    "bytes": 49155,
+    "source": "https://2025.oceanx.org/webgl/textures/ship_Ambient_Occlusion.1001.ktx2"
+  },
+  {
+    "path": "/webgl/textures/ship_Ambient_Occlusion.1002.ktx2",
+    "bytes": 40022,
+    "source": "https://2025.oceanx.org/webgl/textures/ship_Ambient_Occlusion.1002.ktx2"
+  },
+  {
+    "path": "/webgl/textures/ship_Ambient_Occlusion.1003.ktx2",
+    "bytes": 38739,
+    "source": "https://2025.oceanx.org/webgl/textures/ship_Ambient_Occlusion.1003.ktx2"
+  },
+  {
+    "path": "/webgl/textures/ship_Ambient_Occlusion.1004.ktx2",
+    "bytes": 35454,
+    "source": "https://2025.oceanx.org/webgl/textures/ship_Ambient_Occlusion.1004.ktx2"
+  },
+  {
+    "path": "/webgl/textures/clouds/cloud0.webp",
+    "bytes": 70512,
+    "source": "https://2025.oceanx.org/webgl/textures/clouds/cloud0.webp"
+  },
+  {
+    "path": "/webgl/textures/clouds/cloud1.webp",
+    "bytes": 74476,
+    "source": "https://2025.oceanx.org/webgl/textures/clouds/cloud1.webp"
+  },
+  {
+    "path": "/webgl/textures/clouds/cloud2.webp",
+    "bytes": 79158,
+    "source": "https://2025.oceanx.org/webgl/textures/clouds/cloud2.webp"
+  },
+  {
+    "path": "/webgl/textures/clouds/cloud3.webp",
+    "bytes": 46490,
+    "source": "https://2025.oceanx.org/webgl/textures/clouds/cloud3.webp"
+  },
+  {
+    "path": "/webgl/textures/clouds/cloud4.webp",
+    "bytes": 33194,
+    "source": "https://2025.oceanx.org/webgl/textures/clouds/cloud4.webp"
+  },
+  {
+    "path": "/webgl/textures/clouds/cloud5.webp",
+    "bytes": 43798,
+    "source": "https://2025.oceanx.org/webgl/textures/clouds/cloud5.webp"
+  },
+  {
+    "path": "/webgl/textures/clouds/cloud6.webp",
+    "bytes": 26600,
+    "source": "https://2025.oceanx.org/webgl/textures/clouds/cloud6.webp"
+  },
+  {
+    "path": "/webgl/textures/clouds/cloud7.webp",
+    "bytes": 50558,
+    "source": "https://2025.oceanx.org/webgl/textures/clouds/cloud7.webp"
+  },
+  {
+    "path": "/webgl/textures/clouds/cloud8.webp",
+    "bytes": 21040,
+    "source": "https://2025.oceanx.org/webgl/textures/clouds/cloud8.webp"
+  },
+  {
+    "path": "/static/images/map-00.png",
+    "bytes": 10137324,
+    "source": "https://2025.oceanx.org/static/images/map-00.png"
+  },
+  {
+    "path": "/static/images/map-01.png",
+    "bytes": 10137324,
+    "source": "https://2025.oceanx.org/static/images/map-01.png"
+  },
+  {
+    "path": "/static/images/map-02.png",
+    "bytes": 10137324,
+    "source": "https://2025.oceanx.org/static/images/map-02.png"
+  },
+  {
+    "path": "/static/images/map-03.png",
+    "bytes": 10137324,
+    "source": "https://2025.oceanx.org/static/images/map-03.png"
+  },
+  {
+    "path": "/static/images/map-04.png",
+    "bytes": 10137324,
+    "source": "https://2025.oceanx.org/static/images/map-04.png"
+  },
+  {
+    "path": "/static/images/map-05.png",
+    "bytes": 10137324,
+    "source": "https://2025.oceanx.org/static/images/map-05.png"
+  },
+  {
+    "path": "/static/images/map-06.png",
+    "bytes": 10137324,
+    "source": "https://2025.oceanx.org/static/images/map-06.png"
+  },
+  {
+    "path": "/static/images/chapter_preview-00.jpg",
+    "bytes": 71233,
+    "source": "https://2025.oceanx.org/static/images/chapter_preview-00.jpg"
+  },
+  {
+    "path": "/static/images/chapter_preview-01.jpg",
+    "bytes": 71816,
+    "source": "https://2025.oceanx.org/static/images/chapter_preview-01.jpg"
+  },
+  {
+    "path": "/static/images/chapter_preview-02.jpg",
+    "bytes": 77027,
+    "source": "https://2025.oceanx.org/static/images/chapter_preview-02.jpg"
+  },
+  {
+    "path": "/static/images/chapter_preview-03.jpg",
+    "bytes": 106976,
+    "source": "https://2025.oceanx.org/static/images/chapter_preview-03.jpg"
+  },
+  {
+    "path": "/static/images/chapter_preview-04.jpg",
+    "bytes": 103159,
+    "source": "https://2025.oceanx.org/static/images/chapter_preview-04.jpg"
+  },
+  {
+    "path": "/static/images/chapter_preview-05.jpg",
+    "bytes": 59951,
+    "source": "https://2025.oceanx.org/static/images/chapter_preview-05.jpg"
+  },
+  {
+    "path": "/static/images/chapter_preview-06.jpg",
+    "bytes": 129266,
+    "source": "https://2025.oceanx.org/static/images/chapter_preview-06.jpg"
+  },
+  {
+    "path": "/static/images/timor-leste-01.jpg",
+    "bytes": 241961,
+    "source": "https://2025.oceanx.org/static/images/timor-leste-01.jpg"
+  },
+  {
+    "path": "/static/images/timor-leste-02.jpg",
+    "bytes": 338320,
+    "source": "https://2025.oceanx.org/static/images/timor-leste-02.jpg"
+  },
+  {
+    "path": "/static/images/timor-leste-03.jpg",
+    "bytes": 167786,
+    "source": "https://2025.oceanx.org/static/images/timor-leste-03.jpg"
+  },
+  {
+    "path": "/static/images/timor-leste-04.jpg",
+    "bytes": 201285,
+    "source": "https://2025.oceanx.org/static/images/timor-leste-04.jpg"
+  },
+  {
+    "path": "/static/images/timor-leste-05.jpg",
+    "bytes": 118403,
+    "source": "https://2025.oceanx.org/static/images/timor-leste-05.jpg"
+  },
+  {
+    "path": "/static/images/timor-leste-06.jpg",
+    "bytes": 153300,
+    "source": "https://2025.oceanx.org/static/images/timor-leste-06.jpg"
+  },
+  {
+    "path": "/static/images/timor-leste-07.jpg",
+    "bytes": 189510,
+    "source": "https://2025.oceanx.org/static/images/timor-leste-07.jpg"
+  },
+  {
+    "path": "/static/fonts/ZeistN2Web-Regular.woff2",
+    "bytes": 42376,
+    "source": "https://2025.oceanx.org/static/fonts/ZeistN2Web-Regular.woff2"
+  },
+  {
+    "path": "/static/fonts/ZeistN2Web-Medium.woff2",
+    "bytes": 43236,
+    "source": "https://2025.oceanx.org/static/fonts/ZeistN2Web-Medium.woff2"
+  },
+  {
+    "path": "/static/fonts/ZeistN2Web-SemiBold.woff2",
+    "bytes": 43560,
+    "source": "https://2025.oceanx.org/static/fonts/ZeistN2Web-SemiBold.woff2"
+  },
+  {
+    "path": "/static/fonts/ZeistT1Web-Medium.woff2",
+    "bytes": 43040,
+    "source": "https://2025.oceanx.org/static/fonts/ZeistT1Web-Medium.woff2"
+  },
+  {
+    "path": "/static/fonts/DMMono-Medium.ttf",
+    "bytes": 50360,
+    "source": "https://2025.oceanx.org/static/fonts/DMMono-Medium.ttf"
+  },
+  {
+    "path": "/audio/sfx.mp3",
+    "bytes": 586230,
+    "source": "https://2025.oceanx.org/audio/sfx.mp3"
+  },
+  {
+    "path": "/static/favicon/favicon.svg",
+    "bytes": 47127,
+    "source": "https://2025.oceanx.org/static/favicon/favicon.svg"
+  },
+  {
+    "path": "/webgl/models/cargo_ship.glb",
+    "bytes": 35318896,
+    "source": "User-supplied cargo_ship.glb",
+    "author": "hungry_drifter",
+    "originalSource": "https://sketchfab.com/3d-models/cargo-ship-b7c97df584824ca682d26daabf401f87",
+    "license": "CC-BY-4.0",
+    "modified": false
+  },
+  {
+    "path": "/audio/ship-horn.mp3",
+    "bytes": 710208,
+    "source": "https://freesound.org/people/felix.blume/sounds/162350/",
+    "download": "https://cdn.freesound.org/previews/162/162350_1661766-hq.mp3",
+    "author": "Felix Blume",
+    "title": "Boat Horn",
+    "license": "CC0-1.0",
+    "modified": false,
+    "playback": "First 7200 ms only, with runtime gain fades; a single blast."
+  }
+]

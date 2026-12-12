@@ -1,0 +1,4054 @@
+{
+  "source": "dubai-logistics-3d-optimized.zip",
+  "typography": [
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero",
+      "property": "font-family",
+      "value": "var(--font-site)",
+      "mapped": "var(--font-site)",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero",
+      "property": "font-weight",
+      "value": "500",
+      "mapped": "var(--ocean-hero-weight)",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero button",
+      "property": "font",
+      "value": "inherit",
+      "mapped": "inherit",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero h1,\n.ocean-hero h2,\n.ocean-hero h3",
+      "property": "font-weight",
+      "value": "610",
+      "mapped": "var(--ocean-hero-h3-weight)",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .mono",
+      "property": "font-family",
+      "value": "var(--font-site)",
+      "mapped": "var(--font-site)",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .mono",
+      "property": "font-size",
+      "value": "var(--mono)",
+      "mapped": "var(--mono)",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .mono",
+      "property": "font-weight",
+      "value": "500",
+      "mapped": "var(--ocean-hero-weight)",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .mono",
+      "property": "line-height",
+      "value": "1.25",
+      "mapped": "var(--mono-line-height)",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .mono",
+      "property": "letter-spacing",
+      "value": "0.02em",
+      "mapped": "var(--mono-letter-spacing)",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .mono",
+      "property": "text-transform",
+      "value": "uppercase",
+      "mapped": "uppercase",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero h1",
+      "property": "font-size",
+      "value": "var(--display)",
+      "mapped": "var(--display)",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero h1",
+      "property": "line-height",
+      "value": "0.93",
+      "mapped": "var(--ocean-hero-h1-line-height)",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero h1",
+      "property": "letter-spacing",
+      "value": "-0.035em",
+      "mapped": "var(--ocean-hero-h1-letter-spacing)",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .pill > span",
+      "property": "font",
+      "value": "700 10px/1 var(--font-site)",
+      "mapped": "700 10px/1 var(--font-site)",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .pill > span",
+      "property": "text-transform",
+      "value": "uppercase",
+      "mapped": "uppercase",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .pill > span",
+      "property": "letter-spacing",
+      "value": "0.055em",
+      "mapped": "var(--pill-span-letter-spacing)",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .pill i",
+      "property": "font-family",
+      "value": "var(--font-site)",
+      "mapped": "var(--font-site)",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero #skip",
+      "property": "font-size",
+      "value": "11px",
+      "mapped": "var(--ocean-hero-size)",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero #scroll-hint",
+      "property": "font-size",
+      "value": "9px",
+      "mapped": "var(--ocean-hero-size-2)",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero #scroll-hint",
+      "property": "line-height",
+      "value": "1.4",
+      "mapped": "var(--ocean-hero-line-height)",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero #scroll-hint span",
+      "property": "font-size",
+      "value": "20px",
+      "mapped": "var(--ocean-hero-span-size)",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero #fallback h1",
+      "property": "font-size",
+      "value": "clamp(48px, 8vw, 110px)",
+      "mapped": "var(--ocean-hero-h1-size)",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero #fallback > p",
+      "property": "line-height",
+      "value": "1.5",
+      "mapped": "var(--ocean-hero-p-line-height)",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .style-guide h2",
+      "property": "font-size",
+      "value": "var(--chapter)",
+      "mapped": "var(--chapter)",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .style-guide p",
+      "property": "line-height",
+      "value": "1.5",
+      "mapped": "var(--ocean-hero-p-line-height)",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .swatches span",
+      "property": "font",
+      "value": "11px var(--font-site)",
+      "mapped": "11px var(--font-site)",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero #scroll-hint",
+      "property": "font-size",
+      "value": "9px",
+      "mapped": "var(--ocean-hero-size-2)",
+      "context": [
+        "@media (max-width: 63.9375rem)"
+      ]
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero #skip",
+      "property": "font-size",
+      "value": "10px",
+      "mapped": "var(--ocean-hero-size-3)",
+      "context": [
+        "@media (max-width: 63.9375rem)"
+      ]
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .ocean-heading",
+      "property": "font-size",
+      "value": "clamp(38px, 4.5vw, 80px)",
+      "mapped": "var(--h1)",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .ocean-heading",
+      "property": "font-weight",
+      "value": "400",
+      "mapped": "var(--ocean-heading-weight)",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .ocean-heading",
+      "property": "line-height",
+      "value": "1.08",
+      "mapped": "var(--ocean-heading-line-height)",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .ocean-heading",
+      "property": "letter-spacing",
+      "value": "-.03em",
+      "mapped": "var(--ocean-heading-letter-spacing)",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .ocean-heading",
+      "property": "font-size",
+      "value": "clamp(32px, 8.3vw, 48px)",
+      "mapped": "var(--ocean-heading-size)",
+      "context": [
+        "@media (max-width: 47.9375rem)"
+      ]
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .ocean-heading",
+      "property": "font-size",
+      "value": "36px",
+      "mapped": "var(--ocean-heading-size-2)",
+      "context": [
+        "@media (max-height: 31.25rem) and (min-width: 48rem)"
+      ]
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .ocean-about__label",
+      "property": "font-size",
+      "value": "clamp(12px,1vw,16px)",
+      "mapped": "var(--ocean-about-label-size)",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .ocean-about__label",
+      "property": "line-height",
+      "value": "1.4",
+      "mapped": "var(--ocean-hero-line-height)",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .ocean-about__label",
+      "property": "font-weight",
+      "value": "500",
+      "mapped": "var(--ocean-hero-weight)",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .ocean-about__label h2",
+      "property": "font",
+      "value": "inherit",
+      "mapped": "inherit",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .ocean-about__label h2",
+      "property": "letter-spacing",
+      "value": ".02em",
+      "mapped": "var(--ocean-about-label-h2-letter-spacing)",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .ocean-about__statement",
+      "property": "font-size",
+      "value": "clamp(36px,4vw,76px)",
+      "mapped": "var(--h2)",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .ocean-about__statement",
+      "property": "font-weight",
+      "value": "400",
+      "mapped": "var(--ocean-heading-weight)",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .ocean-about__statement",
+      "property": "line-height",
+      "value": "1.16",
+      "mapped": "var(--ocean-about-statement-line-height)",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .ocean-about__statement",
+      "property": "letter-spacing",
+      "value": "-.035em",
+      "mapped": "var(--ocean-about-statement-letter-spacing)",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .ocean-about__statement",
+      "property": "font-size",
+      "value": "clamp(26px,7vw,44px)",
+      "mapped": "var(--ocean-about-statement-size)",
+      "context": [
+        "@media (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .ocean-about__statement",
+      "property": "line-height",
+      "value": "1.2",
+      "mapped": "var(--ocean-about-statement-line-height-2)",
+      "context": [
+        "@media (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .ocean-about__label",
+      "property": "font-size",
+      "value": "12px",
+      "mapped": "var(--ocean-about-label-size-2)",
+      "context": [
+        "@media (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .ocean-about__statement",
+      "property": "font-size",
+      "value": "clamp(22px,5.4svh,34px)",
+      "mapped": "var(--ocean-about-statement-size-2)",
+      "context": [
+        "@media (max-height:40.625rem) and (min-width:48rem)"
+      ]
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .ocean-about__label",
+      "property": "font-size",
+      "value": "11px",
+      "mapped": "var(--ocean-hero-size)",
+      "context": [
+        "@media (max-height:40.625rem) and (min-width:48rem)"
+      ]
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .ocean-about__statement",
+      "property": "font-size",
+      "value": "clamp(22px,6.2vw,29px)",
+      "mapped": "var(--ocean-about-statement-size-3)",
+      "context": [
+        "@media (max-height:43.75rem) and (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .ocean-about__statement",
+      "property": "font-size",
+      "value": "20px",
+      "mapped": "var(--ocean-hero-span-size)",
+      "context": [
+        "@media (max-height:31.25rem) and (min-width:35rem) and (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .ocean-about__statement",
+      "property": "line-height",
+      "value": "1.15",
+      "mapped": "var(--ocean-about-statement-line-height-3)",
+      "context": [
+        "@media (max-height:31.25rem) and (min-width:35rem) and (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .ocean-about__label",
+      "property": "font-size",
+      "value": "11px",
+      "mapped": "var(--ocean-hero-size)",
+      "context": [
+        "@media (max-height:31.25rem) and (min-width:35rem) and (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".global-network,.network-style-guide",
+      "property": "font-family",
+      "value": "var(--font-site)",
+      "mapped": "var(--font-site)",
+      "context": []
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".global-network,.network-style-guide",
+      "property": "font-weight",
+      "value": "500",
+      "mapped": "var(--ocean-hero-weight)",
+      "context": []
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".global-network,.network-style-guide",
+      "property": "line-height",
+      "value": "1",
+      "mapped": "var(--network-style-guide-line-height)",
+      "context": []
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".global-network h1,.global-network h2,.global-network h3,.global-network p",
+      "property": "font-weight",
+      "value": "500",
+      "mapped": "var(--ocean-hero-weight)",
+      "context": []
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".network-word text",
+      "property": "font-family",
+      "value": "var(--font-site)",
+      "mapped": "var(--font-site)",
+      "context": []
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".network-word text",
+      "property": "font-size",
+      "value": "374.4295px",
+      "mapped": "var(--network-word-text-size)",
+      "context": []
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".network-word text",
+      "property": "font-weight",
+      "value": "500",
+      "mapped": "var(--ocean-hero-weight)",
+      "context": []
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".network-word text",
+      "property": "letter-spacing",
+      "value": "0",
+      "mapped": "var(--network-word-text-letter-spacing)",
+      "context": []
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".network-destinations",
+      "property": "font-size",
+      "value": "var(--network-label)",
+      "mapped": "var(--network-label)",
+      "context": []
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".network-destinations",
+      "property": "line-height",
+      "value": "1",
+      "mapped": "var(--network-style-guide-line-height)",
+      "context": []
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".network-destinations h2",
+      "property": "font-size",
+      "value": "inherit",
+      "mapped": "inherit",
+      "context": []
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".network-destinations h2",
+      "property": "line-height",
+      "value": "1.1",
+      "mapped": "var(--network-destinations-h2-line-height)",
+      "context": []
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".network-city-list",
+      "property": "text-transform",
+      "value": "uppercase",
+      "mapped": "uppercase",
+      "context": []
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".network-fact :is(h2,h3,p)",
+      "property": "font-weight",
+      "value": "400",
+      "mapped": "var(--ocean-heading-weight)",
+      "context": []
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".network-fact h2",
+      "property": "font-family",
+      "value": "var(--font-site)",
+      "mapped": "var(--font-site)",
+      "context": []
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".network-fact h2",
+      "property": "font-size",
+      "value": "4.5vw",
+      "mapped": "var(--network-fact-h2-size)",
+      "context": []
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".network-fact h2",
+      "property": "line-height",
+      "value": ".96",
+      "mapped": "var(--network-fact-h2-line-height)",
+      "context": []
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".network-fact h2",
+      "property": "letter-spacing",
+      "value": "-.055em",
+      "mapped": "var(--network-fact-h2-letter-spacing)",
+      "context": []
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".network-fact h3",
+      "property": "font-size",
+      "value": "clamp(12px,1vw,18px)",
+      "mapped": "var(--network-fact-h3-size)",
+      "context": []
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".network-fact h3",
+      "property": "line-height",
+      "value": "1.2",
+      "mapped": "var(--ocean-about-statement-line-height-2)",
+      "context": []
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".network-fact h3",
+      "property": "text-transform",
+      "value": "uppercase",
+      "mapped": "uppercase",
+      "context": []
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".network-fact p",
+      "property": "font-size",
+      "value": "clamp(13px,var(--network-copy),20px)",
+      "mapped": "clamp(13px,var(--network-copy),20px)",
+      "context": []
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".network-fact p",
+      "property": "line-height",
+      "value": "1.4",
+      "mapped": "var(--ocean-hero-line-height)",
+      "context": []
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".network-fact h2",
+      "property": "font-size",
+      "value": "min(4.5vw,9svh)",
+      "mapped": "var(--network-fact-h2-size-2)",
+      "context": [
+        "@media (min-width:62rem) and (max-height:40.625rem)"
+      ]
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".network-fact h2",
+      "property": "font-size",
+      "value": "calc(12.9*var(--network-card-unit))",
+      "mapped": "calc(12.9*var(--network-card-unit))",
+      "context": [
+        "@media (max-width:61.9375rem)"
+      ]
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".network-fact h3",
+      "property": "font-size",
+      "value": "max(12px,2.688172*var(--network-card-unit))",
+      "mapped": "max(12px,2.688172*var(--network-card-unit))",
+      "context": [
+        "@media (max-width:61.9375rem)"
+      ]
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".network-fact p",
+      "property": "font-size",
+      "value": "max(14px,3.763*var(--network-card-unit))",
+      "mapped": "max(14px,3.763*var(--network-card-unit))",
+      "context": [
+        "@media (max-width:61.9375rem)"
+      ]
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d",
+      "property": "font-family",
+      "value": "var(--font-site)",
+      "mapped": "var(--font-site)",
+      "context": []
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d",
+      "property": "font-weight",
+      "value": "400",
+      "mapped": "var(--ocean-heading-weight)",
+      "context": []
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d :is(h2,h3,p,ol)",
+      "property": "font-family",
+      "value": "inherit",
+      "mapped": "inherit",
+      "context": []
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d .services-word",
+      "property": "font-family",
+      "value": "var(--font-site)",
+      "mapped": "var(--font-site)",
+      "context": []
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d .services-word",
+      "property": "font-size",
+      "value": "min(35vmin,calc(var(--stage-height)*.9))",
+      "mapped": "min(35vmin,calc(var(--stage-height)*.9))",
+      "context": []
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d .services-word",
+      "property": "font-weight",
+      "value": "700",
+      "mapped": "var(--services-word-weight)",
+      "context": []
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d .services-word",
+      "property": "text-transform",
+      "value": "uppercase",
+      "mapped": "uppercase",
+      "context": []
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d .services-word",
+      "property": "line-height",
+      "value": ".8",
+      "mapped": "var(--services-word-line-height)",
+      "context": []
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d .services-word",
+      "property": "letter-spacing",
+      "value": "0",
+      "mapped": "var(--network-word-text-letter-spacing)",
+      "context": []
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d .services-eyebrow",
+      "property": "font-size",
+      "value": "11px",
+      "mapped": "var(--ocean-hero-size)",
+      "context": []
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d .services-eyebrow",
+      "property": "line-height",
+      "value": "1.3",
+      "mapped": "var(--services-eyebrow-line-height)",
+      "context": []
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d .services-eyebrow",
+      "property": "font-weight",
+      "value": "400",
+      "mapped": "var(--ocean-heading-weight)",
+      "context": []
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d .services-eyebrow",
+      "property": "letter-spacing",
+      "value": ".12em",
+      "mapped": "var(--services-eyebrow-letter-spacing)",
+      "context": []
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d .services-intro h2",
+      "property": "font-family",
+      "value": "var(--font-site)",
+      "mapped": "var(--font-site)",
+      "context": []
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d .services-intro h2",
+      "property": "font-size",
+      "value": "4.166667vw",
+      "mapped": "var(--services-intro-h2-size)",
+      "context": []
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d .services-intro h2",
+      "property": "line-height",
+      "value": "1.05",
+      "mapped": "var(--services-intro-h2-line-height)",
+      "context": []
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d .services-intro h2",
+      "property": "letter-spacing",
+      "value": "0",
+      "mapped": "var(--network-word-text-letter-spacing)",
+      "context": []
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d .services-intro h2",
+      "property": "font-weight",
+      "value": "400",
+      "mapped": "var(--ocean-heading-weight)",
+      "context": []
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d .services-summary",
+      "property": "font-family",
+      "value": "var(--font-site)",
+      "mapped": "var(--font-site)",
+      "context": []
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d .services-summary",
+      "property": "font-weight",
+      "value": "400",
+      "mapped": "var(--ocean-heading-weight)",
+      "context": []
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d .services-summary",
+      "property": "font-size",
+      "value": "clamp(12px,1.041667vw,18px)",
+      "mapped": "var(--services-summary-size)",
+      "context": []
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d .services-summary",
+      "property": "line-height",
+      "value": "1.2",
+      "mapped": "var(--ocean-about-statement-line-height-2)",
+      "context": []
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d .services-item h3",
+      "property": "font-family",
+      "value": "var(--font-site)",
+      "mapped": "var(--font-site)",
+      "context": []
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d .services-item h3",
+      "property": "font-size",
+      "value": "clamp(18px,1.6vw,28px)",
+      "mapped": "var(--h5)",
+      "context": []
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d .services-item h3",
+      "property": "line-height",
+      "value": "1.12",
+      "mapped": "var(--services-item-h3-line-height)",
+      "context": []
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d .services-item h3",
+      "property": "font-weight",
+      "value": "500",
+      "mapped": "var(--ocean-hero-weight)",
+      "context": []
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d .services-item p",
+      "property": "font-family",
+      "value": "var(--font-site)",
+      "mapped": "var(--font-site)",
+      "context": []
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d .services-item p",
+      "property": "font-weight",
+      "value": "400",
+      "mapped": "var(--ocean-heading-weight)",
+      "context": []
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d .services-item p",
+      "property": "font-size",
+      "value": "clamp(14px,1.05vw,18px)",
+      "mapped": "var(--text-main)",
+      "context": []
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d .services-item p",
+      "property": "line-height",
+      "value": "1.35",
+      "mapped": "var(--services-item-p-line-height)",
+      "context": []
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d .services-intro h2",
+      "property": "font-size",
+      "value": "clamp(26px,7.6vw,44px)",
+      "mapped": "var(--services-intro-h2-size-2)",
+      "context": [
+        "@media (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d .services-intro h2",
+      "property": "line-height",
+      "value": "1.08",
+      "mapped": "var(--ocean-heading-line-height)",
+      "context": [
+        "@media (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d .services-summary",
+      "property": "font-size",
+      "value": "14px",
+      "mapped": "var(--services-summary-size-2)",
+      "context": [
+        "@media (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d .services-summary",
+      "property": "line-height",
+      "value": "1.4",
+      "mapped": "var(--ocean-hero-line-height)",
+      "context": [
+        "@media (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d .services-item h3",
+      "property": "font-size",
+      "value": "clamp(18px,4.5vw,24px)",
+      "mapped": "var(--services-item-h3-size)",
+      "context": [
+        "@media (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d .services-item h3",
+      "property": "line-height",
+      "value": "1.15",
+      "mapped": "var(--ocean-about-statement-line-height-3)",
+      "context": [
+        "@media (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d .services-item p",
+      "property": "font-size",
+      "value": "14px",
+      "mapped": "var(--services-summary-size-2)",
+      "context": [
+        "@media (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d .services-item p",
+      "property": "line-height",
+      "value": "1.4",
+      "mapped": "var(--ocean-hero-line-height)",
+      "context": [
+        "@media (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d .services-item h3",
+      "property": "font-size",
+      "value": "17px",
+      "mapped": "var(--services-item-h3-size-2)",
+      "context": [
+        "@media (max-height:32.4375rem) and (min-width:48rem)"
+      ]
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d .services-item p",
+      "property": "font-size",
+      "value": "12px",
+      "mapped": "var(--ocean-about-label-size-2)",
+      "context": [
+        "@media (max-height:32.4375rem) and (min-width:48rem)"
+      ]
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d .services-item p",
+      "property": "line-height",
+      "value": "1.3",
+      "mapped": "var(--services-eyebrow-line-height)",
+      "context": [
+        "@media (max-height:32.4375rem) and (min-width:48rem)"
+      ]
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d .services-intro h2",
+      "property": "font-size",
+      "value": "min(4.166667vw,12svh)",
+      "mapped": "var(--services-intro-h2-size-3)",
+      "context": [
+        "@media (max-height:32.4375rem) and (min-width:48rem)"
+      ]
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d .services-summary",
+      "property": "font-size",
+      "value": "max(12px,1.041667vw)",
+      "mapped": "var(--services-summary-size-3)",
+      "context": [
+        "@media (max-height:32.4375rem) and (min-width:48rem)"
+      ]
+    },
+    {
+      "component": "section/JourneyDesert",
+      "selector": ".dubai-logistics-3d",
+      "property": "font-family",
+      "value": "var(--font-site)",
+      "mapped": "var(--font-site)",
+      "context": []
+    },
+    {
+      "component": "section/JourneyDesert",
+      "selector": ".dubai-logistics-3d :is(h1,h2,p)",
+      "property": "font-family",
+      "value": "inherit",
+      "mapped": "inherit",
+      "context": []
+    },
+    {
+      "component": "section/JourneyDesert",
+      "selector": ".dubai-logistics-3d .eyebrow",
+      "property": "font-size",
+      "value": "10px",
+      "mapped": "var(--ocean-hero-size-3)",
+      "context": []
+    },
+    {
+      "component": "section/JourneyDesert",
+      "selector": ".dubai-logistics-3d .eyebrow",
+      "property": "line-height",
+      "value": "1.3",
+      "mapped": "var(--services-eyebrow-line-height)",
+      "context": []
+    },
+    {
+      "component": "section/JourneyDesert",
+      "selector": ".dubai-logistics-3d .eyebrow",
+      "property": "font-weight",
+      "value": "500",
+      "mapped": "var(--ocean-hero-weight)",
+      "context": []
+    },
+    {
+      "component": "section/JourneyDesert",
+      "selector": ".dubai-logistics-3d .eyebrow",
+      "property": "letter-spacing",
+      "value": ".18em",
+      "mapped": "var(--eyebrow-letter-spacing)",
+      "context": []
+    },
+    {
+      "component": "section/JourneyDesert",
+      "selector": ".dubai-logistics-3d .why-intro h2",
+      "property": "font-size",
+      "value": "clamp(38px,5.1vw,88px)",
+      "mapped": "var(--why-intro-h2-size)",
+      "context": []
+    },
+    {
+      "component": "section/JourneyDesert",
+      "selector": ".dubai-logistics-3d .why-intro h2",
+      "property": "font-weight",
+      "value": "500",
+      "mapped": "var(--ocean-hero-weight)",
+      "context": []
+    },
+    {
+      "component": "section/JourneyDesert",
+      "selector": ".dubai-logistics-3d .why-intro h2",
+      "property": "line-height",
+      "value": ".98",
+      "mapped": "var(--why-intro-h2-line-height)",
+      "context": []
+    },
+    {
+      "component": "section/JourneyDesert",
+      "selector": ".dubai-logistics-3d .why-intro h2",
+      "property": "letter-spacing",
+      "value": "-.045em",
+      "mapped": "var(--why-intro-h2-letter-spacing)",
+      "context": []
+    },
+    {
+      "component": "section/JourneyDesert",
+      "selector": ".dubai-logistics-3d .point-number",
+      "property": "font-family",
+      "value": "var(--font-site)",
+      "mapped": "var(--font-site)",
+      "context": []
+    },
+    {
+      "component": "section/JourneyDesert",
+      "selector": ".dubai-logistics-3d .point-number",
+      "property": "font-size",
+      "value": "10px",
+      "mapped": "var(--ocean-hero-size-3)",
+      "context": []
+    },
+    {
+      "component": "section/JourneyDesert",
+      "selector": ".dubai-logistics-3d .point-number",
+      "property": "letter-spacing",
+      "value": ".1em",
+      "mapped": "var(--point-number-letter-spacing)",
+      "context": []
+    },
+    {
+      "component": "section/JourneyDesert",
+      "selector": ".dubai-logistics-3d .why-point h3",
+      "property": "font-size",
+      "value": "clamp(18px,1.65vw,28px)",
+      "mapped": "var(--why-point-h3-size)",
+      "context": []
+    },
+    {
+      "component": "section/JourneyDesert",
+      "selector": ".dubai-logistics-3d .why-point h3",
+      "property": "line-height",
+      "value": "1.04",
+      "mapped": "var(--why-point-h3-line-height)",
+      "context": []
+    },
+    {
+      "component": "section/JourneyDesert",
+      "selector": ".dubai-logistics-3d .why-point h3",
+      "property": "letter-spacing",
+      "value": "-.025em",
+      "mapped": "var(--why-point-h3-letter-spacing)",
+      "context": []
+    },
+    {
+      "component": "section/JourneyDesert",
+      "selector": ".dubai-logistics-3d .why-point h3",
+      "property": "font-weight",
+      "value": "500",
+      "mapped": "var(--ocean-hero-weight)",
+      "context": []
+    },
+    {
+      "component": "section/JourneyDesert",
+      "selector": ".dubai-logistics-3d .why-point p",
+      "property": "font-size",
+      "value": "clamp(12px,1.02vw,16px)",
+      "mapped": "var(--why-point-p-size)",
+      "context": []
+    },
+    {
+      "component": "section/JourneyDesert",
+      "selector": ".dubai-logistics-3d .why-point p",
+      "property": "line-height",
+      "value": "1.43",
+      "mapped": "var(--why-point-p-line-height)",
+      "context": []
+    },
+    {
+      "component": "section/JourneyDesert",
+      "selector": ".dubai-logistics-3d .why-point p",
+      "property": "letter-spacing",
+      "value": "-.005em",
+      "mapped": "var(--why-point-p-letter-spacing)",
+      "context": []
+    },
+    {
+      "component": "section/JourneyDesert",
+      "selector": ".dubai-logistics-3d .why-intro h2",
+      "property": "font-size",
+      "value": "clamp(34px,8.2vw,58px)",
+      "mapped": "var(--why-intro-h2-size-2)",
+      "context": [
+        "@media (max-width:47.5rem)"
+      ]
+    },
+    {
+      "component": "section/JourneyDesert",
+      "selector": ".dubai-logistics-3d .eyebrow",
+      "property": "font-size",
+      "value": "9px",
+      "mapped": "var(--ocean-hero-size-2)",
+      "context": [
+        "@media (max-width:47.5rem)"
+      ]
+    },
+    {
+      "component": "section/JourneyDesert",
+      "selector": ".dubai-logistics-3d .point-number",
+      "property": "font-size",
+      "value": "9px",
+      "mapped": "var(--ocean-hero-size-2)",
+      "context": [
+        "@media (max-width:47.5rem)"
+      ]
+    },
+    {
+      "component": "section/JourneyDesert",
+      "selector": ".dubai-logistics-3d .why-point h3",
+      "property": "font-size",
+      "value": "clamp(15px,3.65vw,24px)",
+      "mapped": "var(--why-point-h3-size-2)",
+      "context": [
+        "@media (max-width:47.5rem)"
+      ]
+    },
+    {
+      "component": "section/JourneyDesert",
+      "selector": ".dubai-logistics-3d .why-point h3",
+      "property": "line-height",
+      "value": "1.08",
+      "mapped": "var(--ocean-heading-line-height)",
+      "context": [
+        "@media (max-width:47.5rem)"
+      ]
+    },
+    {
+      "component": "section/JourneyDesert",
+      "selector": ".dubai-logistics-3d .why-point p",
+      "property": "font-size",
+      "value": "clamp(11px,2.8vw,14px)",
+      "mapped": "var(--why-point-p-size-2)",
+      "context": [
+        "@media (max-width:47.5rem)"
+      ]
+    },
+    {
+      "component": "section/JourneyDesert",
+      "selector": ".dubai-logistics-3d .why-point p",
+      "property": "line-height",
+      "value": "1.4",
+      "mapped": "var(--ocean-hero-line-height)",
+      "context": [
+        "@media (max-width:47.5rem)"
+      ]
+    },
+    {
+      "component": "section/JourneyDesert",
+      "selector": ".dubai-logistics-3d .why-intro h2",
+      "property": "font-size",
+      "value": "42px",
+      "mapped": "var(--why-intro-h2-size-3)",
+      "context": [
+        "@media (max-height:38.75rem) and (min-width:47.5625rem)"
+      ]
+    },
+    {
+      "component": "section/JourneyDesert",
+      "selector": ".dubai-logistics-3d .why-point h3",
+      "property": "font-size",
+      "value": "18px",
+      "mapped": "var(--why-point-h3-size-3)",
+      "context": [
+        "@media (max-height:38.75rem) and (min-width:47.5625rem)"
+      ]
+    },
+    {
+      "component": "section/JourneyDesert",
+      "selector": ".dubai-logistics-3d .why-point p",
+      "property": "font-size",
+      "value": "11px",
+      "mapped": "var(--ocean-hero-size)",
+      "context": [
+        "@media (max-height:38.75rem) and (min-width:47.5625rem)"
+      ]
+    },
+    {
+      "component": "section/JourneyDesert",
+      "selector": ".dubai-logistics-3d .why-point p",
+      "property": "line-height",
+      "value": "1.35",
+      "mapped": "var(--services-item-p-line-height)",
+      "context": [
+        "@media (max-height:38.75rem) and (min-width:47.5625rem)"
+      ]
+    },
+    {
+      "component": "section/PartnersTrust",
+      "selector": ".trust-section",
+      "property": "font-family",
+      "value": "var(--font-site)",
+      "mapped": "var(--font-site)",
+      "context": []
+    },
+    {
+      "component": "section/PartnersTrust",
+      "selector": ".trust-section h2",
+      "property": "font-size",
+      "value": "clamp(36px,4.5vw,76px)",
+      "mapped": "var(--h2)",
+      "context": []
+    },
+    {
+      "component": "section/PartnersTrust",
+      "selector": ".trust-section h2",
+      "property": "font-weight",
+      "value": "400",
+      "mapped": "var(--ocean-heading-weight)",
+      "context": []
+    },
+    {
+      "component": "section/PartnersTrust",
+      "selector": ".trust-section h2",
+      "property": "line-height",
+      "value": "1.08",
+      "mapped": "var(--ocean-heading-line-height)",
+      "context": []
+    },
+    {
+      "component": "section/PartnersTrust",
+      "selector": ".trust-section h2",
+      "property": "letter-spacing",
+      "value": "-.035em",
+      "mapped": "var(--ocean-about-statement-letter-spacing)",
+      "context": []
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-section",
+      "property": "font-family",
+      "value": "var(--font-site)",
+      "mapped": "var(--font-site)",
+      "context": []
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-location",
+      "property": "font-size",
+      "value": "clamp(12px,.972222vw,16px)",
+      "mapped": "var(--text-small)",
+      "context": []
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-location",
+      "property": "font-weight",
+      "value": "400",
+      "mapped": "var(--ocean-heading-weight)",
+      "context": []
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-location",
+      "property": "line-height",
+      "value": "1.25",
+      "mapped": "var(--mono-line-height)",
+      "context": []
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-location",
+      "property": "text-transform",
+      "value": "uppercase",
+      "mapped": "uppercase",
+      "context": []
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-location",
+      "property": "letter-spacing",
+      "value": ".025em",
+      "mapped": "var(--contact-location-letter-spacing)",
+      "context": []
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-eyebrow",
+      "property": "font-size",
+      "value": "clamp(13px,1.111111vw,18px)",
+      "mapped": "var(--contact-eyebrow-size)",
+      "context": []
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-eyebrow",
+      "property": "line-height",
+      "value": "1.2",
+      "mapped": "var(--ocean-about-statement-line-height-2)",
+      "context": []
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-eyebrow",
+      "property": "font-weight",
+      "value": "500",
+      "mapped": "var(--ocean-hero-weight)",
+      "context": []
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-eyebrow",
+      "property": "letter-spacing",
+      "value": ".05em",
+      "mapped": "var(--contact-eyebrow-letter-spacing)",
+      "context": []
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-eyebrow",
+      "property": "text-transform",
+      "value": "uppercase",
+      "mapped": "uppercase",
+      "context": []
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-caption h2",
+      "property": "font-size",
+      "value": "clamp(80px,8.333333vw,160px)",
+      "mapped": "var(--display)",
+      "context": []
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-caption h2",
+      "property": "font-weight",
+      "value": "400",
+      "mapped": "var(--ocean-heading-weight)",
+      "context": []
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-caption h2",
+      "property": "line-height",
+      "value": "1.1",
+      "mapped": "var(--network-destinations-h2-line-height)",
+      "context": []
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-caption h2",
+      "property": "letter-spacing",
+      "value": "-.04em",
+      "mapped": "var(--contact-caption-h2-letter-spacing)",
+      "context": []
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-details",
+      "property": "font-size",
+      "value": "clamp(12px,.972222vw,16px)",
+      "mapped": "var(--text-small)",
+      "context": []
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-details",
+      "property": "line-height",
+      "value": "1.45",
+      "mapped": "var(--contact-details-line-height)",
+      "context": []
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-details dt",
+      "property": "text-transform",
+      "value": "uppercase",
+      "mapped": "uppercase",
+      "context": []
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-details dt",
+      "property": "font-weight",
+      "value": "400",
+      "mapped": "var(--ocean-heading-weight)",
+      "context": []
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-details dt",
+      "property": "letter-spacing",
+      "value": ".02em",
+      "mapped": "var(--ocean-about-label-h2-letter-spacing)",
+      "context": []
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-prompt",
+      "property": "font-size",
+      "value": "var(--contact-type)",
+      "mapped": "var(--contact-type)",
+      "context": []
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-prompt",
+      "property": "line-height",
+      "value": "1.1",
+      "mapped": "var(--network-destinations-h2-line-height)",
+      "context": []
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-prompt",
+      "property": "letter-spacing",
+      "value": "-.04em",
+      "mapped": "var(--contact-caption-h2-letter-spacing)",
+      "context": []
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-prompt",
+      "property": "font-weight",
+      "value": "400",
+      "mapped": "var(--ocean-heading-weight)",
+      "context": []
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-field input,.contact-field textarea,.contact-field select",
+      "property": "font",
+      "value": "400 clamp(16px,1.388889vw,24px)/1.25 var(--font-site)",
+      "mapped": "400 clamp(16px,1.388889vw,24px)/1.25 var(--font-site)",
+      "context": []
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-dial-display",
+      "property": "font-size",
+      "value": "clamp(16px,1.388889vw,24px)",
+      "mapped": "var(--contact-dial-display-size)",
+      "context": []
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-field option",
+      "property": "font",
+      "value": "400 16px var(--font-site)",
+      "mapped": "400 16px var(--font-site)",
+      "context": []
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-choice span",
+      "property": "font-size",
+      "value": "clamp(10px,.833333vw,14px)",
+      "mapped": "var(--contact-choice-span-size)",
+      "context": []
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-choice span",
+      "property": "line-height",
+      "value": "1.1",
+      "mapped": "var(--network-destinations-h2-line-height)",
+      "context": []
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-choice span",
+      "property": "font-weight",
+      "value": "500",
+      "mapped": "var(--ocean-hero-weight)",
+      "context": []
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-choice span",
+      "property": "letter-spacing",
+      "value": ".025em",
+      "mapped": "var(--contact-location-letter-spacing)",
+      "context": []
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-choice span",
+      "property": "text-transform",
+      "value": "uppercase",
+      "mapped": "uppercase",
+      "context": []
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-error",
+      "property": "font-size",
+      "value": "12px",
+      "mapped": "var(--ocean-about-label-size-2)",
+      "context": []
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-error",
+      "property": "line-height",
+      "value": "1.35",
+      "mapped": "var(--services-item-p-line-height)",
+      "context": []
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-error",
+      "property": "letter-spacing",
+      "value": "0",
+      "mapped": "var(--network-word-text-letter-spacing)",
+      "context": []
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-agreement",
+      "property": "font-size",
+      "value": "clamp(12px,.972222vw,16px)",
+      "mapped": "var(--text-small)",
+      "context": []
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-agreement",
+      "property": "line-height",
+      "value": "1.5",
+      "mapped": "var(--ocean-hero-p-line-height)",
+      "context": []
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-agreement",
+      "property": "font-weight",
+      "value": "400",
+      "mapped": "var(--ocean-heading-weight)",
+      "context": []
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-submit",
+      "property": "font",
+      "value": "500 clamp(13px,1.111111vw,18px)/1.2 var(--font-site)",
+      "mapped": "500 clamp(13px,1.111111vw,18px)/1.2 var(--font-site)",
+      "context": []
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-submit",
+      "property": "text-transform",
+      "value": "uppercase",
+      "mapped": "uppercase",
+      "context": []
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-submit",
+      "property": "letter-spacing",
+      "value": ".04em",
+      "mapped": "var(--contact-submit-letter-spacing)",
+      "context": []
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-status,.contact-noscript",
+      "property": "font-size",
+      "value": "16px",
+      "mapped": "var(--contact-noscript-size)",
+      "context": []
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-status,.contact-noscript",
+      "property": "line-height",
+      "value": "1.5",
+      "mapped": "var(--ocean-hero-p-line-height)",
+      "context": []
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-prompt",
+      "property": "font-size",
+      "value": "clamp(28px,3.7vw,42px)",
+      "mapped": "var(--contact-prompt-size)",
+      "context": [
+        "@media (max-width:68.75rem) and (min-width:48rem)"
+      ]
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-location",
+      "property": "font-size",
+      "value": "13px",
+      "mapped": "var(--contact-location-size)",
+      "context": [
+        "@media (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-eyebrow",
+      "property": "font-size",
+      "value": "14px",
+      "mapped": "var(--services-summary-size-2)",
+      "context": [
+        "@media (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-caption h2",
+      "property": "font-size",
+      "value": "clamp(60px,16vw,104px)",
+      "mapped": "var(--contact-caption-h2-size)",
+      "context": [
+        "@media (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-caption h2",
+      "property": "line-height",
+      "value": "1",
+      "mapped": "var(--network-style-guide-line-height)",
+      "context": [
+        "@media (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-caption h2",
+      "property": "letter-spacing",
+      "value": "-.045em",
+      "mapped": "var(--why-intro-h2-letter-spacing)",
+      "context": [
+        "@media (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-details",
+      "property": "font-size",
+      "value": "14px",
+      "mapped": "var(--services-summary-size-2)",
+      "context": [
+        "@media (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-prompt",
+      "property": "font-size",
+      "value": "var(--contact-type)",
+      "mapped": "var(--contact-type)",
+      "context": [
+        "@media (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-prompt",
+      "property": "line-height",
+      "value": "1.12",
+      "mapped": "var(--services-item-h3-line-height)",
+      "context": [
+        "@media (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-prompt",
+      "property": "letter-spacing",
+      "value": "-.035em",
+      "mapped": "var(--ocean-about-statement-letter-spacing)",
+      "context": [
+        "@media (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-capitalize",
+      "property": "text-transform",
+      "value": "capitalize",
+      "mapped": "capitalize",
+      "context": [
+        "@media (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-field input,.contact-field textarea,.contact-field select",
+      "property": "font-size",
+      "value": "16px",
+      "mapped": "var(--contact-noscript-size)",
+      "context": [
+        "@media (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-field input,.contact-field textarea,.contact-field select",
+      "property": "line-height",
+      "value": "1.35",
+      "mapped": "var(--services-item-p-line-height)",
+      "context": [
+        "@media (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-choice span",
+      "property": "font-size",
+      "value": "11px",
+      "mapped": "var(--ocean-hero-size)",
+      "context": [
+        "@media (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-dial-display",
+      "property": "font-size",
+      "value": "16px",
+      "mapped": "var(--contact-noscript-size)",
+      "context": [
+        "@media (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-agreement",
+      "property": "font-size",
+      "value": "12px",
+      "mapped": "var(--ocean-about-label-size-2)",
+      "context": [
+        "@media (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-submit",
+      "property": "font-size",
+      "value": "14px",
+      "mapped": "var(--services-summary-size-2)",
+      "context": [
+        "@media (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "global/NavFuel",
+      "selector": ".site-navbar",
+      "property": "font-family",
+      "value": "var(--font-site)",
+      "mapped": "var(--font-site)",
+      "context": []
+    },
+    {
+      "component": "global/NavFuel",
+      "selector": ".site-navbar",
+      "property": "font-weight",
+      "value": "400",
+      "mapped": "var(--ocean-heading-weight)",
+      "context": []
+    },
+    {
+      "component": "global/NavFuel",
+      "selector": ".site-navbar__items a",
+      "property": "font-size",
+      "value": "15px",
+      "mapped": "var(--site-navbar-items-a-size)",
+      "context": []
+    },
+    {
+      "component": "global/NavFuel",
+      "selector": ".site-navbar .site-navbar__contact",
+      "property": "font",
+      "value": "400 14px/1 var(--font-site)",
+      "mapped": "400 14px/1 var(--font-site)",
+      "context": []
+    },
+    {
+      "component": "global/NavFuel",
+      "selector": ".site-navbar .site-navbar__contact",
+      "property": "font-size",
+      "value": "16px",
+      "mapped": "var(--contact-noscript-size)",
+      "context": [
+        "@media (max-width:56.1875rem)"
+      ]
+    },
+    {
+      "component": "global/NavFuel",
+      "selector": ".site-navbar__items a",
+      "property": "font-size",
+      "value": "20px",
+      "mapped": "var(--ocean-hero-span-size)",
+      "context": [
+        "@media (max-width:56.1875rem)"
+      ]
+    },
+    {
+      "component": "global/FooterFuel",
+      "selector": ".site-footer",
+      "property": "font-family",
+      "value": "var(--font-site)",
+      "mapped": "var(--font-site)",
+      "context": []
+    },
+    {
+      "component": "global/FooterFuel",
+      "selector": ".footer-label",
+      "property": "font-size",
+      "value": "11px",
+      "mapped": "var(--ocean-hero-size)",
+      "context": []
+    },
+    {
+      "component": "global/FooterFuel",
+      "selector": ".footer-label",
+      "property": "line-height",
+      "value": "1.3",
+      "mapped": "var(--services-eyebrow-line-height)",
+      "context": []
+    },
+    {
+      "component": "global/FooterFuel",
+      "selector": ".footer-label",
+      "property": "letter-spacing",
+      "value": ".25em",
+      "mapped": "var(--footer-label-letter-spacing)",
+      "context": []
+    },
+    {
+      "component": "global/FooterFuel",
+      "selector": ".footer-label",
+      "property": "font-weight",
+      "value": "500",
+      "mapped": "var(--ocean-hero-weight)",
+      "context": []
+    },
+    {
+      "component": "global/FooterFuel",
+      "selector": ".footer-label",
+      "property": "text-transform",
+      "value": "uppercase",
+      "mapped": "uppercase",
+      "context": []
+    },
+    {
+      "component": "global/FooterFuel",
+      "selector": ".footer-brand",
+      "property": "font-size",
+      "value": "clamp(20px,1.45vw,28px)",
+      "mapped": "var(--footer-brand-size)",
+      "context": []
+    },
+    {
+      "component": "global/FooterFuel",
+      "selector": ".footer-brand",
+      "property": "line-height",
+      "value": "1.45",
+      "mapped": "var(--contact-details-line-height)",
+      "context": []
+    },
+    {
+      "component": "global/FooterFuel",
+      "selector": ".footer-brand",
+      "property": "letter-spacing",
+      "value": "-.015em",
+      "mapped": "var(--footer-brand-letter-spacing)",
+      "context": []
+    },
+    {
+      "component": "global/FooterFuel",
+      "selector": ".footer-brand",
+      "property": "font-weight",
+      "value": "400",
+      "mapped": "var(--ocean-heading-weight)",
+      "context": []
+    },
+    {
+      "component": "global/FooterFuel",
+      "selector": ".footer-note",
+      "property": "font-size",
+      "value": "clamp(13px,1.05vw,17px)",
+      "mapped": "var(--footer-note-size)",
+      "context": []
+    },
+    {
+      "component": "global/FooterFuel",
+      "selector": ".footer-note",
+      "property": "line-height",
+      "value": "1.65",
+      "mapped": "var(--footer-note-line-height)",
+      "context": []
+    },
+    {
+      "component": "global/FooterFuel",
+      "selector": ".footer-note",
+      "property": "font-weight",
+      "value": "400",
+      "mapped": "var(--ocean-heading-weight)",
+      "context": []
+    },
+    {
+      "component": "global/FooterFuel",
+      "selector": ".footer-column>a",
+      "property": "font-size",
+      "value": "clamp(16px,1.15vw,21px)",
+      "mapped": "var(--footer-column-a-size)",
+      "context": []
+    },
+    {
+      "component": "global/FooterFuel",
+      "selector": ".footer-column>a",
+      "property": "line-height",
+      "value": "1.45",
+      "mapped": "var(--contact-details-line-height)",
+      "context": []
+    },
+    {
+      "component": "global/FooterFuel",
+      "selector": ".footer-legal",
+      "property": "font-size",
+      "value": "clamp(11px,.85vw,14px)",
+      "mapped": "var(--footer-legal-size)",
+      "context": []
+    },
+    {
+      "component": "global/FooterFuel",
+      "selector": ".footer-legal",
+      "property": "line-height",
+      "value": "1.7",
+      "mapped": "var(--footer-legal-line-height)",
+      "context": []
+    },
+    {
+      "component": "global/FooterFuel",
+      "selector": ".footer-legal",
+      "property": "letter-spacing",
+      "value": ".025em",
+      "mapped": "var(--contact-location-letter-spacing)",
+      "context": []
+    },
+    {
+      "component": "global/FooterFuel",
+      "selector": ".footer-external",
+      "property": "font-size",
+      "value": ".95em",
+      "mapped": "var(--footer-external-size)",
+      "context": []
+    },
+    {
+      "component": "global/FooterFuel",
+      "selector": ".footer-label",
+      "property": "font-size",
+      "value": "10px",
+      "mapped": "var(--ocean-hero-size-3)",
+      "context": [
+        "@media (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "global/FooterFuel",
+      "selector": ".footer-brand",
+      "property": "font-size",
+      "value": "20px",
+      "mapped": "var(--ocean-hero-span-size)",
+      "context": [
+        "@media (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "global/FooterFuel",
+      "selector": ".footer-note",
+      "property": "font-size",
+      "value": "13px",
+      "mapped": "var(--contact-location-size)",
+      "context": [
+        "@media (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "global/FooterFuel",
+      "selector": ".footer-column>a",
+      "property": "font-size",
+      "value": "16px",
+      "mapped": "var(--contact-noscript-size)",
+      "context": [
+        "@media (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "global/FooterFuel",
+      "selector": ".footer-legal",
+      "property": "font-size",
+      "value": "11px",
+      "mapped": "var(--ocean-hero-size)",
+      "context": [
+        "@media (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "global/FooterFuel",
+      "selector": ".footer-legal",
+      "property": "letter-spacing",
+      "value": "0",
+      "mapped": "var(--network-word-text-letter-spacing)",
+      "context": [
+        "@media (max-width:47.9375rem)"
+      ]
+    }
+  ],
+  "variables": [
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero, about-video",
+      "property": "--about-section-padding",
+      "value": "clamp(112px,14svh,168px)",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero, about-video",
+      "property": "--about-media-gap",
+      "value": "clamp(24px,2.5vw,40px)",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero, about-video",
+      "property": "--about-section-padding",
+      "value": "100px",
+      "context": [
+        "@media (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero, about-video",
+      "property": "--about-media-gap",
+      "value": "24px",
+      "context": [
+        "@media (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero, about-video",
+      "property": "--about-section-padding",
+      "value": "96px",
+      "context": [
+        "@media (max-height:40.625rem) and (min-width:48rem)"
+      ]
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero, about-video",
+      "property": "--about-section-padding",
+      "value": "88px",
+      "context": [
+        "@media (max-height:43.75rem) and (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero, about-video",
+      "property": "--about-section-padding",
+      "value": "84px",
+      "context": [
+        "@media (max-height:31.25rem) and (min-width:35rem) and (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero",
+      "property": "--ink",
+      "value": "#000d15",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero",
+      "property": "--cyan",
+      "value": "#90e0ef",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero",
+      "property": "--paper",
+      "value": "#fff",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero",
+      "property": "--orange",
+      "value": "#ec8450",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero",
+      "property": "--water-top",
+      "value": "#193653",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero",
+      "property": "--water-bottom",
+      "value": "#021436",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero",
+      "property": "--water-material",
+      "value": "#204462",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero",
+      "property": "--cloud",
+      "value": "#a2bad9",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero",
+      "property": "--space",
+      "value": "clamp(18px, 1.37vw, 32px)",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero",
+      "property": "--display",
+      "value": "clamp(68px, 10.94vw, 180px)",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero",
+      "property": "--chapter",
+      "value": "50.4px",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero",
+      "property": "--eyebrow",
+      "value": "18.2px",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero",
+      "property": "--body",
+      "value": "14px",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero",
+      "property": "--mono",
+      "value": "12px",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero",
+      "property": "--ease",
+      "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero",
+      "property": "--chapter",
+      "value": "57.6px",
+      "context": [
+        "@media (min-width: 89.9375rem)"
+      ]
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero",
+      "property": "--eyebrow",
+      "value": "20.8px",
+      "context": [
+        "@media (min-width: 89.9375rem)"
+      ]
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero",
+      "property": "--chapter",
+      "value": "86.4px",
+      "context": [
+        "@media (min-width: 160rem)"
+      ]
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero",
+      "property": "--eyebrow",
+      "value": "31.2px",
+      "context": [
+        "@media (min-width: 160rem)"
+      ]
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero",
+      "property": "--body",
+      "value": "19.2px",
+      "context": [
+        "@media (min-width: 160rem)"
+      ]
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero",
+      "property": "--chapter",
+      "value": "clamp(32px, 7.7vw, 60px)",
+      "context": [
+        "@media (max-width: 63.9375rem)"
+      ]
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero",
+      "property": "--eyebrow",
+      "value": "16px",
+      "context": [
+        "@media (max-width: 63.9375rem)"
+      ]
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero",
+      "property": "--space",
+      "value": "22px",
+      "context": [
+        "@media (max-width: 63.9375rem)"
+      ]
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero",
+      "property": "--display",
+      "value": "clamp(58px, 13.5vw, 116px)",
+      "context": [
+        "@media (max-width: 63.9375rem)"
+      ]
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .ocean-about__inner",
+      "property": "--about-content-gap",
+      "value": "clamp(24px,4svh,40px)",
+      "context": []
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .ocean-about__inner",
+      "property": "--about-content-gap",
+      "value": "28px",
+      "context": [
+        "@media (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .ocean-about__inner",
+      "property": "--about-content-gap",
+      "value": "14px",
+      "context": [
+        "@media (max-height:40.625rem) and (min-width:48rem)"
+      ]
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .ocean-about__inner",
+      "property": "--about-content-gap",
+      "value": "20px",
+      "context": [
+        "@media (max-height:43.75rem) and (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .ocean-about__inner",
+      "property": "--about-content-gap",
+      "value": "12px",
+      "context": [
+        "@media (max-height:31.25rem) and (min-width:35rem) and (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".global-network,.network-style-guide",
+      "property": "--network-ink",
+      "value": "#000",
+      "context": []
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".global-network,.network-style-guide",
+      "property": "--network-blue",
+      "value": "#001d4b",
+      "context": []
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".global-network,.network-style-guide",
+      "property": "--network-blue-light",
+      "value": "#627490",
+      "context": []
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".global-network,.network-style-guide",
+      "property": "--network-ocean",
+      "value": "#0b2a50",
+      "context": []
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".global-network,.network-style-guide",
+      "property": "--network-card",
+      "value": "#fff",
+      "context": []
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".global-network,.network-style-guide",
+      "property": "--network-white",
+      "value": "#fff",
+      "context": []
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".global-network,.network-style-guide",
+      "property": "--network-muted",
+      "value": "#627490",
+      "context": []
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".global-network,.network-style-guide",
+      "property": "--network-gutter",
+      "value": "6.666667vw",
+      "context": []
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".global-network,.network-style-guide",
+      "property": "--network-label",
+      "value": "1.666667vw",
+      "context": []
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".global-network,.network-style-guide",
+      "property": "--network-copy",
+      "value": "1.111111vw",
+      "context": []
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".global-network,.network-style-guide",
+      "property": "--network-gradient",
+      "value": "linear-gradient(var(--network-blue) 0%,#082451 11.79%,#102b56 21.38%,#18325c 29.12%,#203962 35.34%,#284167 40.37%,#32496e 44.56%,#3a5074 48.24%,#425879 51.76%,#4a5f7f 55.44%,#506483 59.63%,#566988 64.66%,#5c6f8c 70.88%,#5e708d 78.62%,var(--network-blue-light) 88.21%)",
+      "context": []
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".global-network",
+      "property": "--network-section-space",
+      "value": "clamp(32px,8svh,88px)",
+      "context": []
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".global-network",
+      "property": "--network-card-height",
+      "value": "min(28vw,50svh)",
+      "context": []
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".global-network",
+      "property": "--network-card-width",
+      "value": "26.666667vw",
+      "context": []
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".global-network",
+      "property": "--network-card-step",
+      "value": "calc(100svh + var(--network-card-height) + var(--network-section-space))",
+      "context": []
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".global-network,.network-style-guide",
+      "property": "--network-gutter",
+      "value": "6.451613vw",
+      "context": [
+        "@media (max-width:61.9375rem)"
+      ]
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".global-network,.network-style-guide",
+      "property": "--network-label",
+      "value": "5.376vw",
+      "context": [
+        "@media (max-width:61.9375rem)"
+      ]
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".global-network,.network-style-guide",
+      "property": "--network-copy",
+      "value": "3.763vw",
+      "context": [
+        "@media (max-width:61.9375rem)"
+      ]
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".global-network,.network-style-guide",
+      "property": "--network-card-unit",
+      "value": "min(1vw,.55svh)",
+      "context": [
+        "@media (max-width:61.9375rem)"
+      ]
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".global-network",
+      "property": "--network-card-width",
+      "value": "min(74.2vw,58svh)",
+      "context": [
+        "@media (max-width:61.9375rem)"
+      ]
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".global-network",
+      "property": "--network-card-height",
+      "value": "min(88vw,52svh)",
+      "context": [
+        "@media (max-width:61.9375rem)"
+      ]
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d",
+      "property": "--services-background",
+      "value": "#001d4b",
+      "context": []
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d",
+      "property": "--services-white",
+      "value": "#fff",
+      "context": []
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d",
+      "property": "--services-note",
+      "value": "#ffffff3d",
+      "context": []
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d",
+      "property": "--services-copy",
+      "value": "#ffffffb3",
+      "context": []
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d .services-viewport",
+      "property": "--stage-height",
+      "value": "88svh",
+      "context": []
+    },
+    {
+      "component": "section/JourneyDesert",
+      "selector": ".dubai-logistics-3d .why-us",
+      "property": "--readability",
+      "value": "0",
+      "context": []
+    },
+    {
+      "component": "section/PartnersTrust",
+      "selector": ".trust-tank",
+      "property": "--tank-line",
+      "value": "#001d4b27",
+      "context": []
+    },
+    {
+      "component": "section/PartnersTrust",
+      "selector": ".trust-tank:focus-visible,.trust-tank:active",
+      "property": "--tank-line",
+      "value": "#001d4b65",
+      "context": []
+    },
+    {
+      "component": "section/PartnersTrust",
+      "selector": ".trust-tank:hover",
+      "property": "--tank-line",
+      "value": "#001d4b65",
+      "context": [
+        "@media (hover:hover)"
+      ]
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ":root",
+      "property": "--contact-footer-background",
+      "value": "#070f1d",
+      "context": []
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-section",
+      "property": "--contact-white",
+      "value": "#fdfeff",
+      "context": []
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-section",
+      "property": "--contact-gutter",
+      "value": "clamp(28px,2.777778vw,80px)",
+      "context": []
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-section",
+      "property": "--contact-type",
+      "value": "clamp(32px,4.166667vw,72px)",
+      "context": []
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-section",
+      "property": "--contact-gutter",
+      "value": "clamp(20px,5.333333vw,32px)",
+      "context": [
+        "@media (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-section",
+      "property": "--contact-type",
+      "value": "clamp(27px,7.466667vw,38px)",
+      "context": [
+        "@media (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "global/FooterFuel",
+      "selector": ".site-footer",
+      "property": "--footer-ink",
+      "value": "#f6f7f8",
+      "context": []
+    },
+    {
+      "component": "global/FooterFuel",
+      "selector": ".site-footer",
+      "property": "--footer-muted",
+      "value": "#a0afc5",
+      "context": []
+    },
+    {
+      "component": "content/VideoAbout",
+      "selector": ".ocean-hero, about-video",
+      "property": "--about-section-padding",
+      "value": "clamp(112px,14svh,168px)",
+      "context": []
+    },
+    {
+      "component": "content/VideoAbout",
+      "selector": ".ocean-hero, about-video",
+      "property": "--about-media-gap",
+      "value": "clamp(24px,2.5vw,40px)",
+      "context": []
+    },
+    {
+      "component": "content/VideoAbout",
+      "selector": ".ocean-hero, about-video",
+      "property": "--about-section-padding",
+      "value": "100px",
+      "context": [
+        "@media (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "content/VideoAbout",
+      "selector": ".ocean-hero, about-video",
+      "property": "--about-media-gap",
+      "value": "24px",
+      "context": [
+        "@media (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "content/VideoAbout",
+      "selector": ".ocean-hero, about-video",
+      "property": "--about-section-padding",
+      "value": "96px",
+      "context": [
+        "@media (max-height:40.625rem) and (min-width:48rem)"
+      ]
+    },
+    {
+      "component": "content/VideoAbout",
+      "selector": ".ocean-hero, about-video",
+      "property": "--about-section-padding",
+      "value": "88px",
+      "context": [
+        "@media (max-height:43.75rem) and (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "content/VideoAbout",
+      "selector": ".ocean-hero, about-video",
+      "property": "--about-section-padding",
+      "value": "84px",
+      "context": [
+        "@media (max-height:31.25rem) and (min-width:35rem) and (max-width:47.9375rem)"
+      ]
+    },
+    {
+      "component": "content/VideoAbout",
+      "selector": ".ocean-hero",
+      "property": "--ink",
+      "value": "#000d15",
+      "context": []
+    },
+    {
+      "component": "content/VideoAbout",
+      "selector": ".ocean-hero",
+      "property": "--cyan",
+      "value": "#90e0ef",
+      "context": []
+    },
+    {
+      "component": "content/VideoAbout",
+      "selector": ".ocean-hero",
+      "property": "--paper",
+      "value": "#fff",
+      "context": []
+    },
+    {
+      "component": "content/VideoAbout",
+      "selector": ".ocean-hero",
+      "property": "--orange",
+      "value": "#ec8450",
+      "context": []
+    },
+    {
+      "component": "content/VideoAbout",
+      "selector": ".ocean-hero",
+      "property": "--water-top",
+      "value": "#193653",
+      "context": []
+    },
+    {
+      "component": "content/VideoAbout",
+      "selector": ".ocean-hero",
+      "property": "--water-bottom",
+      "value": "#021436",
+      "context": []
+    },
+    {
+      "component": "content/VideoAbout",
+      "selector": ".ocean-hero",
+      "property": "--water-material",
+      "value": "#204462",
+      "context": []
+    },
+    {
+      "component": "content/VideoAbout",
+      "selector": ".ocean-hero",
+      "property": "--cloud",
+      "value": "#a2bad9",
+      "context": []
+    },
+    {
+      "component": "content/VideoAbout",
+      "selector": ".ocean-hero",
+      "property": "--space",
+      "value": "clamp(18px, 1.37vw, 32px)",
+      "context": []
+    },
+    {
+      "component": "content/VideoAbout",
+      "selector": ".ocean-hero",
+      "property": "--display",
+      "value": "clamp(68px, 10.94vw, 180px)",
+      "context": []
+    },
+    {
+      "component": "content/VideoAbout",
+      "selector": ".ocean-hero",
+      "property": "--chapter",
+      "value": "50.4px",
+      "context": []
+    },
+    {
+      "component": "content/VideoAbout",
+      "selector": ".ocean-hero",
+      "property": "--eyebrow",
+      "value": "18.2px",
+      "context": []
+    },
+    {
+      "component": "content/VideoAbout",
+      "selector": ".ocean-hero",
+      "property": "--body",
+      "value": "14px",
+      "context": []
+    },
+    {
+      "component": "content/VideoAbout",
+      "selector": ".ocean-hero",
+      "property": "--mono",
+      "value": "12px",
+      "context": []
+    },
+    {
+      "component": "content/VideoAbout",
+      "selector": ".ocean-hero",
+      "property": "--ease",
+      "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "context": []
+    },
+    {
+      "component": "content/VideoAbout",
+      "selector": ".ocean-hero",
+      "property": "--chapter",
+      "value": "57.6px",
+      "context": [
+        "@media (min-width: 89.9375rem)"
+      ]
+    },
+    {
+      "component": "content/VideoAbout",
+      "selector": ".ocean-hero",
+      "property": "--eyebrow",
+      "value": "20.8px",
+      "context": [
+        "@media (min-width: 89.9375rem)"
+      ]
+    },
+    {
+      "component": "content/VideoAbout",
+      "selector": ".ocean-hero",
+      "property": "--chapter",
+      "value": "86.4px",
+      "context": [
+        "@media (min-width: 160rem)"
+      ]
+    },
+    {
+      "component": "content/VideoAbout",
+      "selector": ".ocean-hero",
+      "property": "--eyebrow",
+      "value": "31.2px",
+      "context": [
+        "@media (min-width: 160rem)"
+      ]
+    },
+    {
+      "component": "content/VideoAbout",
+      "selector": ".ocean-hero",
+      "property": "--body",
+      "value": "19.2px",
+      "context": [
+        "@media (min-width: 160rem)"
+      ]
+    },
+    {
+      "component": "content/VideoAbout",
+      "selector": ".ocean-hero",
+      "property": "--chapter",
+      "value": "clamp(32px, 7.7vw, 60px)",
+      "context": [
+        "@media (max-width: 63.9375rem)"
+      ]
+    },
+    {
+      "component": "content/VideoAbout",
+      "selector": ".ocean-hero",
+      "property": "--eyebrow",
+      "value": "16px",
+      "context": [
+        "@media (max-width: 63.9375rem)"
+      ]
+    },
+    {
+      "component": "content/VideoAbout",
+      "selector": ".ocean-hero",
+      "property": "--space",
+      "value": "22px",
+      "context": [
+        "@media (max-width: 63.9375rem)"
+      ]
+    },
+    {
+      "component": "content/VideoAbout",
+      "selector": ".ocean-hero",
+      "property": "--display",
+      "value": "clamp(58px, 13.5vw, 116px)",
+      "context": [
+        "@media (max-width: 63.9375rem)"
+      ]
+    }
+  ],
+  "colors": [
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero",
+      "property": "--ink",
+      "value": "#000d15"
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero",
+      "property": "--cyan",
+      "value": "#90e0ef"
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero",
+      "property": "--paper",
+      "value": "#fff"
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero",
+      "property": "--orange",
+      "value": "#ec8450"
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero",
+      "property": "--water-top",
+      "value": "#193653"
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero",
+      "property": "--water-bottom",
+      "value": "#021436"
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero",
+      "property": "--water-material",
+      "value": "#204462"
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero",
+      "property": "--cloud",
+      "value": "#a2bad9"
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero",
+      "property": "color",
+      "value": "#fff"
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .vignette",
+      "property": "background",
+      "value": "#000c1a44"
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .vignette",
+      "property": "background",
+      "value": "#00091188"
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .pill",
+      "property": "background",
+      "value": "#fff"
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .pill",
+      "property": "color",
+      "value": "#0b151a"
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero #skip",
+      "property": "color",
+      "value": "#fff9"
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero #skip:hover",
+      "property": "color",
+      "value": "#fff"
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero #loading",
+      "property": "background",
+      "value": "#ffffffb3"
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero #loading",
+      "property": "background",
+      "value": "#f8fcff73"
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .load-track",
+      "property": "background",
+      "value": "#ffffff38"
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .load-track i",
+      "property": "background",
+      "value": "#fff"
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero #fallback",
+      "property": "background",
+      "value": "#07192d"
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .swatches > div",
+      "property": "border",
+      "value": "#ffffff44"
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .swatches span",
+      "property": "background",
+      "value": "#001523aa"
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .vignette",
+      "property": "background",
+      "value": "#000c1933"
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .vignette",
+      "property": "background",
+      "value": "#000c19d9"
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero #skip.skip-on-focus:focus-visible",
+      "property": "background",
+      "value": "#153a4e"
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero",
+      "property": "background",
+      "value": "#07192d"
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .ocean-about",
+      "property": "background",
+      "value": "#fff"
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .ocean-about",
+      "property": "color",
+      "value": "#111"
+    },
+    {
+      "component": "section/HeroOcean",
+      "selector": ".ocean-hero .ocean-about__label",
+      "property": "border-bottom",
+      "value": "#1112"
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".global-network,.network-style-guide",
+      "property": "--network-ink",
+      "value": "#000"
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".global-network,.network-style-guide",
+      "property": "--network-blue",
+      "value": "#001d4b"
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".global-network,.network-style-guide",
+      "property": "--network-blue-light",
+      "value": "#627490"
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".global-network,.network-style-guide",
+      "property": "--network-ocean",
+      "value": "#0b2a50"
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".global-network,.network-style-guide",
+      "property": "--network-card",
+      "value": "#fff"
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".global-network,.network-style-guide",
+      "property": "--network-white",
+      "value": "#fff"
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".global-network,.network-style-guide",
+      "property": "--network-muted",
+      "value": "#627490"
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".global-network,.network-style-guide",
+      "property": "--network-gradient",
+      "value": "#082451"
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".global-network,.network-style-guide",
+      "property": "--network-gradient",
+      "value": "#102b56"
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".global-network,.network-style-guide",
+      "property": "--network-gradient",
+      "value": "#18325c"
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".global-network,.network-style-guide",
+      "property": "--network-gradient",
+      "value": "#203962"
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".global-network,.network-style-guide",
+      "property": "--network-gradient",
+      "value": "#284167"
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".global-network,.network-style-guide",
+      "property": "--network-gradient",
+      "value": "#32496e"
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".global-network,.network-style-guide",
+      "property": "--network-gradient",
+      "value": "#3a5074"
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".global-network,.network-style-guide",
+      "property": "--network-gradient",
+      "value": "#425879"
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".global-network,.network-style-guide",
+      "property": "--network-gradient",
+      "value": "#4a5f7f"
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".global-network,.network-style-guide",
+      "property": "--network-gradient",
+      "value": "#506483"
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".global-network,.network-style-guide",
+      "property": "--network-gradient",
+      "value": "#566988"
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".global-network,.network-style-guide",
+      "property": "--network-gradient",
+      "value": "#5c6f8c"
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".global-network,.network-style-guide",
+      "property": "--network-gradient",
+      "value": "#5e708d"
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".network-route-diagram::before,.network-route-diagram::after",
+      "property": "background",
+      "value": "#fff0"
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".network-route-diagram::before,.network-route-diagram::after",
+      "property": "background",
+      "value": "#ffffff40"
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".network-city-list li",
+      "property": "color",
+      "value": "#ffffff26"
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".network-city-list li.is-current",
+      "property": "color",
+      "value": "#fff"
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "selector": ".network-globe-view:focus-visible",
+      "property": "outline",
+      "value": "#ffffff60"
+    },
+    {
+      "component": "section/JourneyLogistics",
+      "selector": ".logistics-journey",
+      "property": "background",
+      "value": "#001d4b"
+    },
+    {
+      "component": "section/JourneyLogistics",
+      "selector": ".logistics-journey[data-journey-ready] .journey-stage",
+      "property": "background",
+      "value": "#001d4b"
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d",
+      "property": "--services-background",
+      "value": "#001d4b"
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d",
+      "property": "--services-white",
+      "value": "#fff"
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d",
+      "property": "--services-note",
+      "value": "#ffffff3d"
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d",
+      "property": "--services-copy",
+      "value": "#ffffffb3"
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d .services-word",
+      "property": "color",
+      "value": "#11111114"
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d .services-image",
+      "property": "background",
+      "value": "#222"
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d .services-item p",
+      "property": "color",
+      "value": "#ffffff8c"
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "selector": ".logistics-services-3d .services-item:not(:last-child)::after",
+      "property": "background",
+      "value": "#ffffff24"
+    },
+    {
+      "component": "section/JourneyDesert",
+      "selector": ".dubai-logistics-3d",
+      "property": "background",
+      "value": "#fff"
+    },
+    {
+      "component": "section/JourneyDesert",
+      "selector": ".dubai-logistics-3d",
+      "property": "color",
+      "value": "#fffdf7"
+    },
+    {
+      "component": "section/JourneyDesert",
+      "selector": ".dubai-logistics-3d .viewport",
+      "property": "background",
+      "value": "#fff"
+    },
+    {
+      "component": "section/JourneyDesert",
+      "selector": ".dubai-logistics-3d .why-us::before",
+      "property": "background",
+      "value": "#201e1a"
+    },
+    {
+      "component": "section/JourneyDesert",
+      "selector": ".dubai-logistics-3d .why-intro h2",
+      "property": "text-shadow",
+      "value": "#29251e22"
+    },
+    {
+      "component": "section/JourneyDesert",
+      "selector": ".dubai-logistics-3d .why-point",
+      "property": "text-shadow",
+      "value": "#30241945"
+    },
+    {
+      "component": "section/JourneyDesert",
+      "selector": ".dubai-logistics-3d .point-number",
+      "property": "color",
+      "value": "#fffcf2bb"
+    },
+    {
+      "component": "section/JourneyDesert",
+      "selector": ".dubai-logistics-3d .why-point p",
+      "property": "color",
+      "value": "#fffcf2e6"
+    },
+    {
+      "component": "section/PartnersTrust",
+      "selector": ".trust-section",
+      "property": "background",
+      "value": "#fff"
+    },
+    {
+      "component": "section/PartnersTrust",
+      "selector": ".trust-section",
+      "property": "color",
+      "value": "#111"
+    },
+    {
+      "component": "section/PartnersTrust",
+      "selector": ".trust-section[data-ready] .trust-stage",
+      "property": "background",
+      "value": "#fff"
+    },
+    {
+      "component": "section/PartnersTrust",
+      "selector": ".trust-section[data-ready] .trust-stage",
+      "property": "mask-image",
+      "value": "#000"
+    },
+    {
+      "component": "section/PartnersTrust",
+      "selector": ".trust-tank",
+      "property": "--tank-line",
+      "value": "#001d4b27"
+    },
+    {
+      "component": "section/PartnersTrust",
+      "selector": ".trust-tank:focus-visible",
+      "property": "outline",
+      "value": "#001d4b"
+    },
+    {
+      "component": "section/PartnersTrust",
+      "selector": ".trust-tank:focus-visible,.trust-tank:active",
+      "property": "--tank-line",
+      "value": "#001d4b65"
+    },
+    {
+      "component": "section/PartnersTrust",
+      "selector": ".trust-tank:hover",
+      "property": "--tank-line",
+      "value": "#001d4b65"
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ":root",
+      "property": "--contact-footer-background",
+      "value": "#070f1d"
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-section",
+      "property": "--contact-white",
+      "value": "#fdfeff"
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-section",
+      "property": "background",
+      "value": "#06172d"
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-background",
+      "property": "background",
+      "value": "#071c33"
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-location",
+      "property": "color",
+      "value": "#ffffff96"
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-section a:focus-visible",
+      "property": "outline",
+      "value": "#fff"
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-chart",
+      "property": "color",
+      "value": "#ffffff3b"
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-chart>span",
+      "property": "border-left",
+      "value": "#ffffff1c"
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-form-panel",
+      "property": "border-top",
+      "value": "#ffffff09"
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-field input,.contact-field textarea,.contact-field select",
+      "property": "border-bottom",
+      "value": "#ffffff38"
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-field input,.contact-field textarea,.contact-field select",
+      "property": "color",
+      "value": "#fdfeff"
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-field input::placeholder,.contact-field textarea::placeholder",
+      "property": "color",
+      "value": "#ffffff80"
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-field input:hover,.contact-field textarea:hover,.contact-field select:hover",
+      "property": "border-bottom-color",
+      "value": "#ffffff85"
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-field input:focus,.contact-field textarea:focus,.contact-field select:focus",
+      "property": "border-bottom-color",
+      "value": "#67cbf1"
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-field input:focus,.contact-field textarea:focus,.contact-field select:focus",
+      "property": "background",
+      "value": "#ffffff05"
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-field input:-webkit-autofill",
+      "property": "-webkit-text-fill-color",
+      "value": "#fff"
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-field input:-webkit-autofill",
+      "property": "box-shadow",
+      "value": "#11243a"
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-field input[aria-invalid=\"true\"],.contact-field textarea[aria-invalid=\"true\"],.contact-phone-field:has(input[aria-invalid=\"true\"])",
+      "property": "border-bottom-color",
+      "value": "#ffc3b5"
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-phone-field",
+      "property": "border-bottom",
+      "value": "#ffffff38"
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-phone-field:focus-within",
+      "property": "border-bottom-color",
+      "value": "#67cbf1"
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-phone-field:has(select:focus-visible) .contact-dial-display",
+      "property": "outline",
+      "value": "#67cbf1"
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-select-field select",
+      "property": "color",
+      "value": "#ffffff80"
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-select-field select[data-selected]",
+      "property": "color",
+      "value": "#fdfeff"
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-field option",
+      "property": "background",
+      "value": "#0a203a"
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-field option",
+      "property": "color",
+      "value": "#fdfeff"
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-choice span",
+      "property": "border",
+      "value": "#ffffff38"
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-choice:hover span",
+      "property": "border-color",
+      "value": "#fdfeff"
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-choice input:checked+span",
+      "property": "background",
+      "value": "#fdfeff"
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-choice input:checked+span",
+      "property": "color",
+      "value": "#001d4b"
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-choice input:checked+span",
+      "property": "border-color",
+      "value": "#fdfeff"
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-choice input:focus-visible+span",
+      "property": "outline",
+      "value": "#67cbf1"
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-error",
+      "property": "color",
+      "value": "#ffc3b5"
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-agreement",
+      "property": "color",
+      "value": "#ffffffb3"
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-agreement a",
+      "property": "color",
+      "value": "#fff"
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-submit",
+      "property": "border",
+      "value": "#ffffff38"
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-submit",
+      "property": "color",
+      "value": "#fdfeff"
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-submit-dot",
+      "property": "background",
+      "value": "#67cbf1"
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-submit-dot",
+      "property": "box-shadow",
+      "value": "#67cbf124"
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-submit:hover:not(:disabled)",
+      "property": "background",
+      "value": "#ffffff0d"
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-submit:hover:not(:disabled)",
+      "property": "border-color",
+      "value": "#ffffff9c"
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-submit:hover .contact-submit-dot",
+      "property": "box-shadow",
+      "value": "#67cbf124"
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-submit:focus-visible",
+      "property": "outline",
+      "value": "#67cbf1"
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-status,.contact-noscript",
+      "property": "color",
+      "value": "#fdfeff"
+    },
+    {
+      "component": "section/ContactMain",
+      "selector": ".contact-status[data-error]",
+      "property": "color",
+      "value": "#ffc3b5"
+    },
+    {
+      "component": "global/NavFuel",
+      "selector": ".site-navbar",
+      "property": "color",
+      "value": "#fff"
+    },
+    {
+      "component": "global/NavFuel",
+      "selector": ".site-navbar .site-navbar__contact",
+      "property": "border",
+      "value": "#fff"
+    },
+    {
+      "component": "global/NavFuel",
+      "selector": ".site-navbar .site-navbar__contact",
+      "property": "background",
+      "value": "#fff"
+    },
+    {
+      "component": "global/NavFuel",
+      "selector": ".site-navbar .site-navbar__contact",
+      "property": "color",
+      "value": "#001d4b"
+    },
+    {
+      "component": "global/NavFuel",
+      "selector": ".site-navbar__contact:not(:disabled):hover",
+      "property": "background",
+      "value": "#d9efff"
+    },
+    {
+      "component": "global/NavFuel",
+      "selector": ".site-navbar a:focus-visible,.site-navbar button:focus-visible",
+      "property": "outline",
+      "value": "#8ad8ff"
+    },
+    {
+      "component": "global/NavFuel",
+      "selector": ".site-navbar__toggle",
+      "property": "border",
+      "value": "#ffffff60"
+    },
+    {
+      "component": "global/NavFuel",
+      "selector": ".site-navbar::before",
+      "property": "background",
+      "value": "#07192d38"
+    },
+    {
+      "component": "global/NavFuel",
+      "selector": ".site-navbar__links",
+      "property": "border-top",
+      "value": "#ffffff24"
+    },
+    {
+      "component": "global/FooterFuel",
+      "selector": ".site-footer",
+      "property": "--footer-ink",
+      "value": "#f6f7f8"
+    },
+    {
+      "component": "global/FooterFuel",
+      "selector": ".site-footer",
+      "property": "--footer-muted",
+      "value": "#a0afc5"
+    },
+    {
+      "component": "global/FooterFuel",
+      "selector": ".site-footer",
+      "property": "background",
+      "value": "#070f1d"
+    },
+    {
+      "component": "global/FooterFuel",
+      "selector": ".site-footer a",
+      "property": "color",
+      "value": "#d2dbe8"
+    },
+    {
+      "component": "global/FooterFuel",
+      "selector": ".site-footer a:hover",
+      "property": "color",
+      "value": "#fff"
+    },
+    {
+      "component": "global/FooterFuel",
+      "selector": ".site-footer a:focus-visible",
+      "property": "outline",
+      "value": "#a5dff7"
+    },
+    {
+      "component": "global/FooterFuel",
+      "selector": ".footer-legal",
+      "property": "border-top",
+      "value": "#ffffff24"
+    },
+    {
+      "component": "global/CursorProgress",
+      "selector": "progress-cursor",
+      "property": "color",
+      "value": "#fff"
+    },
+    {
+      "component": "content/VideoAbout",
+      "selector": ".ocean-hero",
+      "property": "--ink",
+      "value": "#000d15"
+    },
+    {
+      "component": "content/VideoAbout",
+      "selector": ".ocean-hero",
+      "property": "--cyan",
+      "value": "#90e0ef"
+    },
+    {
+      "component": "content/VideoAbout",
+      "selector": ".ocean-hero",
+      "property": "--paper",
+      "value": "#fff"
+    },
+    {
+      "component": "content/VideoAbout",
+      "selector": ".ocean-hero",
+      "property": "--orange",
+      "value": "#ec8450"
+    },
+    {
+      "component": "content/VideoAbout",
+      "selector": ".ocean-hero",
+      "property": "--water-top",
+      "value": "#193653"
+    },
+    {
+      "component": "content/VideoAbout",
+      "selector": ".ocean-hero",
+      "property": "--water-bottom",
+      "value": "#021436"
+    },
+    {
+      "component": "content/VideoAbout",
+      "selector": ".ocean-hero",
+      "property": "--water-material",
+      "value": "#204462"
+    },
+    {
+      "component": "content/VideoAbout",
+      "selector": ".ocean-hero",
+      "property": "--cloud",
+      "value": "#a2bad9"
+    },
+    {
+      "component": "content/VideoAbout",
+      "selector": "about-video",
+      "property": "color",
+      "value": "#111"
+    },
+    {
+      "component": "content/VideoAbout",
+      "selector": "video",
+      "property": "background",
+      "value": "#001d4b"
+    }
+  ],
+  "breakpoints": [
+    {
+      "component": "section/HeroOcean",
+      "query": "(max-width:767px)"
+    },
+    {
+      "component": "section/HeroOcean",
+      "query": "(max-height:650px) and (min-width:768px)"
+    },
+    {
+      "component": "section/HeroOcean",
+      "query": "(max-height:700px) and (max-width:767px)"
+    },
+    {
+      "component": "section/HeroOcean",
+      "query": "(max-height:500px) and (min-width:560px) and (max-width:767px)"
+    },
+    {
+      "component": "section/HeroOcean",
+      "query": "(min-width: 1439px)"
+    },
+    {
+      "component": "section/HeroOcean",
+      "query": "(min-width: 2560px)"
+    },
+    {
+      "component": "section/HeroOcean",
+      "query": "(max-width: 1023px)"
+    },
+    {
+      "component": "section/HeroOcean",
+      "query": "(max-width: 1023px)"
+    },
+    {
+      "component": "section/HeroOcean",
+      "query": "(prefers-reduced-motion: reduce)"
+    },
+    {
+      "component": "section/HeroOcean",
+      "query": "(min-width: 768px) and (max-width: 1199px)"
+    },
+    {
+      "component": "section/HeroOcean",
+      "query": "(max-width: 767px)"
+    },
+    {
+      "component": "section/HeroOcean",
+      "query": "(max-height: 500px) and (min-width: 768px)"
+    },
+    {
+      "component": "section/HeroOcean",
+      "query": "(max-width:767px)"
+    },
+    {
+      "component": "section/HeroOcean",
+      "query": "(max-height:650px) and (min-width:768px)"
+    },
+    {
+      "component": "section/HeroOcean",
+      "query": "(max-height:700px) and (max-width:767px)"
+    },
+    {
+      "component": "section/HeroOcean",
+      "query": "(max-height:500px) and (min-width:560px) and (max-width:767px)"
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "query": "(min-width:992px) and (max-height:650px)"
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "query": "(max-width:991px)"
+    },
+    {
+      "component": "section/NetworkGlobal",
+      "query": "(prefers-reduced-motion:reduce)"
+    },
+    {
+      "component": "section/JourneyLogistics",
+      "query": "(max-width:767px)"
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "query": "(max-width:767px)"
+    },
+    {
+      "component": "section/ServicesLogistics",
+      "query": "(max-height:519px) and (min-width:768px)"
+    },
+    {
+      "component": "section/JourneyDesert",
+      "query": "(max-width:760px)"
+    },
+    {
+      "component": "section/JourneyDesert",
+      "query": "(max-height:620px) and (min-width:761px)"
+    },
+    {
+      "component": "section/JourneyDesert",
+      "query": "(prefers-reduced-motion:reduce)"
+    },
+    {
+      "component": "section/PartnersTrust",
+      "query": "(hover:hover)"
+    },
+    {
+      "component": "section/PartnersTrust",
+      "query": "(max-width:767px)"
+    },
+    {
+      "component": "section/PartnersTrust",
+      "query": "(prefers-reduced-motion:reduce)"
+    },
+    {
+      "component": "section/ContactMain",
+      "query": "(max-width:1100px) and (min-width:768px)"
+    },
+    {
+      "component": "section/ContactMain",
+      "query": "(max-width:767px)"
+    },
+    {
+      "component": "section/ContactMain",
+      "query": "(hover:hover) and (pointer:fine)"
+    },
+    {
+      "component": "section/ContactMain",
+      "query": "(prefers-reduced-motion:reduce)"
+    },
+    {
+      "component": "global/NavFuel",
+      "query": "(max-width:899px)"
+    },
+    {
+      "component": "global/NavFuel",
+      "query": "(max-width:359px)"
+    },
+    {
+      "component": "global/NavFuel",
+      "query": "(prefers-reduced-motion:reduce)"
+    },
+    {
+      "component": "global/FooterFuel",
+      "query": "(max-width:767px)"
+    },
+    {
+      "component": "global/FooterFuel",
+      "query": "(prefers-reduced-motion:reduce)"
+    },
+    {
+      "component": "global/FooterFuel",
+      "query": "(forced-colors:active)"
+    },
+    {
+      "component": "global/CursorProgress",
+      "query": "(hover:hover) and (pointer:fine) and (forced-colors:none)"
+    },
+    {
+      "component": "global/CursorProgress",
+      "query": "(hover:none),(pointer:coarse),(forced-colors:active)"
+    },
+    {
+      "component": "global/CursorProgress",
+      "query": "(prefers-reduced-motion:reduce)"
+    },
+    {
+      "component": "content/VideoAbout",
+      "query": "(max-width:767px)"
+    },
+    {
+      "component": "content/VideoAbout",
+      "query": "(max-height:650px) and (min-width:768px)"
+    },
+    {
+      "component": "content/VideoAbout",
+      "query": "(max-height:700px) and (max-width:767px)"
+    },
+    {
+      "component": "content/VideoAbout",
+      "query": "(max-height:500px) and (min-width:560px) and (max-width:767px)"
+    },
+    {
+      "component": "content/VideoAbout",
+      "query": "(min-width: 1439px)"
+    },
+    {
+      "component": "content/VideoAbout",
+      "query": "(min-width: 2560px)"
+    },
+    {
+      "component": "content/VideoAbout",
+      "query": "(max-width: 1023px)"
+    },
+    {
+      "component": "content/VideoAbout",
+      "query": "(max-width:767px)"
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+UPDATE: The About Us, Contact Us, Journey, /three-d and all service routes were removed at the user’s request. The homepage retains its sections; links and the sitemap now target the homepage. The inventory below records the earlier audit. Run scripts/audit-seo.py for the current route audit.
+
+YEZ FUEL — SEO AND ANSWER CONTENT AUDIT
+Date: 3 October 2026
+Scope: eight public pages in the local redesign. No deployment performed.
+
+IMPLEMENTED
+- Unique service-specific page titles; matching social titles and descriptions.
+- Organization, WebSite and page schema on indexable pages; AboutPage,
+  ContactPage, CollectionPage, BreadcrumbList and Service where applicable.
+- A square 512px brand icon for the organization logo, with contact information
+  drawn from the same configuration used by the contact form.
+- JSON-LD escaped for safe embedding and excluded from internal/demo pages.
+- Explicit indexing and large image preview directives for public pages.
+- Clearer services and company H1s; existing homepage lowercase "uae" retained.
+- Crawlable service heading links on the homepage, visible service breadcrumbs,
+  related-service links and two visible questions and answers per service.
+- Homepage heading and about content remain readable without JavaScript.
+
+VERIFIED
+- All eight pages have one H1, ordered heading levels, one main landmark,
+  English language declaration, unique titles/descriptions and HTTPS canonicals.
+- Social metadata, icons, webclip, image assets and alt attributes are present.
+  Decorative images retain empty alt; they do not need keyword descriptions.
+- Internal links, fragment destinations and ARIA ID references resolve.
+- JSON-LD parses and required site/service entities and distinct IDs are present.
+- The sitemap contains exactly the eight public routes. Robots advertises it.
+- 404, style guide, examples and 3D demos remain noindex and outside the sitemap.
+- Mobile and desktop service answers display without horizontal overflow.
+- Build, Astro check and 69 existing tests pass. Astro reports 33 existing hints.
+
+REPEATABLE CHECK
+npm run build
+python3 scripts/audit-seo.py
+npm run check
+npm test
+
+LAUNCH CHECKS STILL REQUIRED
+- Publish the redesign to the canonical origin https://www.yezfuel.com.
+- Verify HTTP/non-www redirects and real 404 status codes on the chosen host.
+  Existing service/about/contact route names were retained.
+- Verify the domain in Google Search Console and submit /sitemap-index.xml.
+- Inspect representative live URLs and run Google's Rich Results Test.
+  Local schema checks do not equal Google eligibility or indexing approval.
+- Monitor Search Console indexing, queries and Core Web Vitals after launch.
+  No field performance or ranking data was available in this audit.
+- The contact form currently needs a configured submission endpoint for direct
+  delivery; its email fallback and public contact details remain available.
+- Confirm operational facts and update visible content and schema together.
+  No ratings, opening hours, accreditation or new service guarantees were invented.
+
+ANSWER ENGINE APPROACH
+Answers describe services, UAE coverage and enquiry requirements using existing
+site content. There is no special AI schema requirement. Useful visible content,
+crawlable links and accurate business information support search understanding;
+these changes cannot guarantee rankings, rich results or AI citations.
+
+REUSABLE CONTENT PROMPT
+"Update this YEZ Fuel page using only verified company information. Give it a
+unique, clear title and description that identify the service and relevant UAE
+coverage. Use one descriptive H1 and logically ordered H2/H3 sections. Answer
+customer questions directly about products, locations and enquiry requirements.
+Keep meaningful image alt text factual and decorative alt text empty. Link to
+relevant services and contact information. Keep structured data consistent with
+visible text. Do not invent reviews, prices, certifications, capabilities or
+ranking promises. Validate the generated HTML, schema, links and mobile layout."
+
+PRIMARY REFERENCES
+https://developers.google.com/search/docs/appearance/structured-data/organization
+https://developers.google.com/search/docs/appearance/title-link
+https://developers.google.com/search/docs/appearance/snippet
+https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+
+PAGE INVENTORY AND AUTOMATED CHECK RESULT
+[
+  {
+    "route": "/",
+    "title": "Fuel Supply & Marine Bunkering in the UAE | YEZ Fuel",
+    "description": "Reliable fuel supply across the UAE, with marine bunkering, petroleum import and export, retail diesel and fuel transportation.",
+    "schema": [
+      "Organization",
+      "WebSite",
+      "WebPage"
+    ],
+    "images": 9
+  },
+  {
+    "route": "/services/",
+    "title": "Petroleum and fuel services in the UAE | YEZ Fuel",
+    "description": "Explore YEZ Fuel\u2019s marine bunkering, petroleum import and export, retail diesel and tanker transportation services across the UAE.",
+    "schema": [
+      "Organization",
+      "WebSite",
+      "CollectionPage",
+      "BreadcrumbList",
+      "ItemList"
+    ],
+    "images": 7
+  },
+  {
+    "route": "/services/bunkering/",
+    "title": "Marine Bunkering in the UAE | YEZ Fuel",
+    "description": "Marine fuel supply planned around your vessel, berth window and operating schedule across UAE ports.",
+    "schema": [
+      "Organization",
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "Service"
+    ],
+    "images": 9
+  },
+  {
+    "route": "/services/import-and-export/",
+    "title": "Petroleum Import & Export in the UAE | YEZ Fuel",
+    "description": "Petroleum sourcing, storage and trade coordination through the UAE, with clear quotes and delivery planning.",
+    "schema": [
+      "Organization",
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "Service"
+    ],
+    "images": 7
+  },
+  {
+    "route": "/services/retail-sales/",
+    "title": "Retail Diesel & Lubricants in the UAE | YEZ Fuel",
+    "description": "Automotive diesel and lubricants for drivers, private vehicles and transport fleets across the UAE.",
+    "schema": [
+      "Organization",
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "Service"
+    ],
+    "images": 7
+  },
+  {
+    "route": "/services/transportation/",
+    "title": "Fuel Tanker Transportation in the UAE | YEZ Fuel",
+    "description": "Petroleum transport by tanker, supported by trained drivers, storage terminals and coordinated delivery schedules.",
+    "schema": [
+      "Organization",
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "Service"
+    ],
+    "images": 7
+  },
+  {
+    "route": "/about-us/",
+    "title": "About YEZ Fuel Trading | YEZ Fuel",
+    "description": "Established in 2021, YEZ Fuel Trading is a UAE-based petroleum supply company serving marine, retail and transport customers.",
+    "schema": [
+      "Organization",
+      "WebSite",
+      "AboutPage",
+      "BreadcrumbList"
+    ],
+    "images": 4
+  },
+  {
+    "route": "/contact-us/",
+    "title": "Contact YEZ Fuel Trading \u2014 Dubai, UAE | YEZ Fuel",
+    "description": "Contact YEZ Fuel Trading in Barsha Heights, Dubai for bunkering, petroleum trading, retail fuel and transportation. Call +971 56 800 0530.",
+    "schema": [
+      "Organization",
+      "WebSite",
+      "ContactPage",
+      "BreadcrumbList"
+    ],
+    "images": 3
+  }
+]
+PASS: 8 public pages; metadata, schema, headings, alt attributes, links, ARIA references, icons, robots and sitemap.

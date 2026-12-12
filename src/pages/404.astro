@@ -1,0 +1,10 @@
+---
+import Layout from "@/layouts/BaseLayout.astro";
+import NotFoundFuel from "@/components/section/NotFoundFuel.astro";
+import CursorProgress from "@/components/global/CursorProgress.astro";
+---
+
+<Layout title="Page not found" description="This page could not be found. Return to YEZ Fuel to explore fuel supply and marine bunkering across the UAE." variant="fuel" theme="dark" noindex>
+  <NotFoundFuel />
+  <CursorProgress slot="overlay" />
+</Layout>

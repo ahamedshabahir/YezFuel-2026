@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "ignored": [],
+  "ignoredPages": [
+    {
+      "file": "src/pages/example-components.astro"
+    }
+  ]
+}

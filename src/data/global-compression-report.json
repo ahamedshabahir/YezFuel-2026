@@ -1,0 +1,21 @@
+{
+  "scope": "Global network globe and card scrolling",
+  "geometry": "Procedural spheres and route lines; no downloaded model, so Draco would add overhead without reducing model transfer.",
+  "textures": {
+    "format": "KTX2 UASTC with Zstandard and mipmaps",
+    "sourceBytes": 483224,
+    "variants": {
+      "1024": 105848,
+      "2048": 252021,
+      "4096": 572174
+    },
+    "selection": "1024 mobile, 2048 standard desktop, 4096 at viewport widths >=1920",
+    "rebuild": "KTX_BIN=/path/to/ktx/bin node scripts/compress-global.mjs"
+  },
+  "scrollFix": "Cards moved outside the sticky stage into native document flow; removed per-frame card transform.",
+  "startupFix": "Offscreen desert height and normal computation moved to a transferable-buffer Web Worker to avoid blocking network cards.",
+  "validation": {
+    "tests": 65,
+    "desktopAndMobile": "All three cards checked forwards and backwards; KTX2 loaded; terrain worker completed; no browser errors."
+  }
+}
