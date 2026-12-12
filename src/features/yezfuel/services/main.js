@@ -9,13 +9,13 @@ export function mountServices(root) {
  let disposed=false,frame=0,last=0,scene,visible=true,layout,width,height,previous=-1;
  const canvas=root.querySelector('[data-services-canvas]');
  const mobile=root.dataset.quality==='mobile'||(root.dataset.quality!=='desktop'&&(innerWidth<700||navigator.hardwareConcurrency<5));
- const assets=createAssets(root.dataset.assetBase,mobile),scroll=createJourneyScroll(root,'services',()=>createScroll(root.querySelector('.services-logistics_scroll-track')));
- const viewport=root.querySelector('.services-logistics_viewport'),ribbon=root.querySelector('.services-logistics_ribbon');
- const ghost=root.querySelector('.services-logistics_word');
- const metrics=root.querySelector('.services-logistics_metrics');
- const journey=root.closest('.journey-logistics_wrap'),desert=journey?.querySelector('dubai-logistics-3d');
+ const assets=createAssets(root.dataset.assetBase,mobile),scroll=createJourneyScroll(root,'services',()=>createScroll(root.querySelector('[data-services-logistics-scroll-track]')));
+ const viewport=root.querySelector('[data-services-logistics-viewport]'),ribbon=root.querySelector('[data-services-logistics-ribbon]');
+ const ghost=root.querySelector('[data-services-logistics-word]');
+ const metrics=root.querySelector('[data-services-logistics-metrics]');
+ const journey=root.closest('[data-journey-logistics]'),desert=journey?.querySelector('[data-journey-desert]');
  const onDesertReady=()=>{previous=-1};desert?.addEventListener('dubai:ready',onDesertReady);
- const items=[...root.querySelectorAll('.services-logistics_item')];
+ const items=[...root.querySelectorAll('[data-services-logistics-item]')];
  root.dataset.state='loading';root.setAttribute('aria-busy','true');
  const resize=()=>{
   width=root.clientWidth;height=viewport.clientHeight;
@@ -59,13 +59,13 @@ export function mountServices(root) {
   if(import.meta.env.DEV){root.dataset.progress=p.toFixed(6);root.dataset.truckX=state.truckLeft.toFixed(2);root.dataset.truckScale=state.truckScale.toFixed(4);root.dataset.truckBaseline=state.baseline.toFixed(2);root.dataset.railX=state.ribbonX.toFixed(2);root.dataset.railY=state.ribbonY.toFixed(2);root.dataset.mobileTruckX=state.truckX?.toFixed(2)??"";root.dataset.mobileTruckY=state.truckY?.toFixed(2)??""}
  };
  resize();
- const imagesReady=Promise.all([...root.querySelectorAll('.services-logistics_card img')].map(image=>image.decode().catch(()=>{})));
+ const imagesReady=Promise.all([...root.querySelectorAll('[data-services-logistics-card] img')].map(image=>image.decode().catch(()=>{})));
  const ready=Promise.all([createServicesScene(canvas,assets,mobile),document.fonts.load('400 48px "Switzer"'),imagesReady]).then(([created])=>{
   if(disposed){created.destroy();return}scene=created;resize();if(scroll.subscribe)scroll.subscribe(draw);else frame=requestAnimationFrame(draw);
  }).catch(error=>{
   if(disposed)return;
   scroll.disable?.();root.dataset.state='error';root.removeAttribute('aria-busy');
-  const fallback=document.createElement('div');fallback.className='services-logistics_fallback';
+  const fallback=document.createElement('div');fallback.setAttribute('data-services-logistics-fallback','');
   const heading=document.createElement('h2');heading.textContent='Fuel for your next move across the uae';fallback.append(heading);
   const list=document.createElement('ol');for(const item of items){const li=document.createElement('li');li.textContent=item.querySelector('h3').textContent+' — '+item.querySelector('p').textContent;list.append(li)}fallback.append(list);root.append(fallback);
   root.dispatchEvent(new CustomEvent('services:error',{detail:error,bubbles:true}));
@@ -73,6 +73,6 @@ export function mountServices(root) {
  });
  return {ready,destroy(){
   if(disposed)return;disposed=true;cancelAnimationFrame(frame);assets.dispose();scroll.dispose();observer.disconnect();intersection.disconnect();
-  scene?.destroy();root.querySelector('.services-logistics_fallback')?.remove();desert?.removeEventListener('dubai:ready',onDesertReady);journey?.style.removeProperty('--desert-entry-y');
+  scene?.destroy();root.querySelector('[data-services-logistics-fallback]')?.remove();desert?.removeEventListener('dubai:ready',onDesertReady);journey?.style.removeProperty('--desert-entry-y');
  }};
 }

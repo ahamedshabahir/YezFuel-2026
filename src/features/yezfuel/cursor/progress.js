@@ -10,11 +10,11 @@ export function mountProgressCursor(root) {
  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
  const colors = matchMedia('(forced-colors: active)');
  const interactive = 'a[href],button:not(:disabled),[data-cursor-interactive],summary';
- const hero = document.querySelector('ocean-hero');
+ const hero = document.querySelector('[data-ocean-hero]');
  const updateHint = () => {
   const hit = visible ? document.elementFromPoint(targetX,targetY) : null;
   const waiting = hero && !['paused','unavailable'].includes(hero.dataset.playback);
-  root.toggleAttribute('data-tap-hint', !!(waiting && hit?.closest('.hero-ocean_visuals') && !hit.closest(interactive)));
+  root.toggleAttribute('data-tap-hint', !!(waiting && hit?.closest('[data-ocean-visuals]') && !hit.closest(interactive)));
  };
  let x=0,y=0,targetX=0,targetY=0,progress=0,targetProgress=0,frame=0,last=0,visible=false,disposed=false;
  const enabled = () => pointer.matches && !colors.matches && !document.hidden;

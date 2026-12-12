@@ -1,8 +1,8 @@
 import {validateEnquiry,deliverEnquiry} from './form.js';
 
 export function mountContact(root){
- const form=root.querySelector('form'),button=root.querySelector('.contact-main_submit'),buttonLabel=root.querySelector('[data-submit-label]');
- const status=root.querySelector('.contact-main_status'),message=form.elements.namedItem('message');
+ const form=root.querySelector('form'),button=root.querySelector('[data-contact-submit]'),buttonLabel=root.querySelector('[data-submit-label]');
+ const status=root.querySelector('[data-contact-status]'),message=form.elements.namedItem('message');
  const abort=new AbortController(),options={signal:abort.signal};
  const idleLabel=buttonLabel.textContent;
  let sending=false,request,timeout=0,disposed=false;

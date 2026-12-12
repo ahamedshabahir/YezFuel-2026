@@ -2,10 +2,16 @@ import { createGradientWaveText } from "./gradient-wave.js";
 import { COMPOSITION_END } from "../ocean/composition.js";
 
 export function createAboutReading(root) {
-  const wave = createGradientWaveText(
-    root.querySelector("[data-gradient-wave-text]"),
-    { externalProgress: true },
-  );
+  const statement = root.querySelector("[data-gradient-wave-text]");
+  const content = [...statement.childNodes];
+  const accessible = statement.ownerDocument.createElement("span");
+  const visual = statement.ownerDocument.createElement("span");
+  accessible.className = "sr-only";
+  accessible.textContent = statement.textContent.trim();
+  visual.setAttribute("aria-hidden", "true");
+  visual.append(...content);
+  statement.append(accessible, visual);
+  const wave = createGradientWaveText(visual, { externalProgress: true });
   let last = -1;
   return {
     render(progress, reducedMotion) {
@@ -21,6 +27,7 @@ export function createAboutReading(root) {
     },
     destroy() {
       wave.destroy();
+      statement.replaceChildren(...content);
     },
   };
 }

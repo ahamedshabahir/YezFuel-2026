@@ -149,6 +149,10 @@
   min-height: 100svh;
 }
 
+.display-contents {
+  display: contents;
+}
+
 /* Accessibility */
 .sr-only {
   white-space: nowrap;

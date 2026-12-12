@@ -1,5 +1,4 @@
-export function mountAboutVideo(root) {
-  const video = root.querySelector('video');
+export function mountAboutVideo(video) {
   const abort = new AbortController();
   let visible = false, disposed = false;
   // The property as well as the attribute is needed for inline autoplay in Safari.

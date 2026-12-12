@@ -71,6 +71,12 @@
   --why-point-p-size-2: clamp(0.6875rem, 2.8vw, 0.875rem);
   --why-intro-h2-size-3: 2.625rem;
   --why-point-h3-size-3: 1.125rem;
-  --contact-noscript-size: 1rem;
+  --contact-field-background: #f3f5f8;
+  --contact-field-radius: 0.3125rem;
+  --contact-required: #d64747;
+  --contact-error: #b42318;
+  --contact-placeholder: color-mix(in srgb, var(--brand-400) 50%, transparent);
+  --contact-muted: color-mix(in srgb, var(--brand-400) 55%, transparent);
+  --nav-contact-size: 1rem;
   --site-navbar-items-a-size: 0.9375rem;
 }

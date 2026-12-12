@@ -10,11 +10,12 @@ export function mountNavigation(root) {
  const links=root.querySelector('.nav_menu');
  const disposeMotion=mountNavigationMotion(root);
  const mobile=matchMedia('(max-width:899px)'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
- const hero=document.querySelector('ocean-hero'),network=document.querySelector('global-network');
- const journey=document.querySelector('.journey-logistics_wrap'),services=document.querySelector('logistics-services-3d');
- const about=hero?.querySelector('.about-fuel_wrap')||network?.querySelector('.network-global_destinations'),fact=network?.querySelector('.network-global_fact');
- const why=journey?.querySelector('.journey-desert_intro');
- const targets={home:hero,about,achieve:fact,services:services?.querySelector('.services-logistics_intro'),why,contact:document.querySelector('contact-section')};
+ const hero=document.querySelector('[data-ocean-hero]'),network=document.querySelector('[data-network]');
+ const journey=document.querySelector('[data-journey-logistics]'),services=document.querySelector('[data-journey-services]');
+ const aboutPanel=hero?.parentElement?.querySelector('[data-ocean-about]');
+ const about=aboutPanel||network?.querySelector('[data-network-destinations]'),fact=network?.querySelector('[data-network-fact]');
+ const why=journey?.querySelector('[data-journey-desert-intro]');
+ const targets={home:hero,about,achieve:fact,services:services?.querySelector('[data-services-logistics-intro]'),why,contact:document.querySelector('contact-section')};
  const ids={home:'home',about:'about-us',achieve:'achieve',services:'our-services',why:'why-us',contact:'contact'};
  for(const [key,element] of Object.entries(targets))if(element&&!element.id)element.id=ids[key];
  const pageTop=element=>scrollY+element.getBoundingClientRect().top;
@@ -30,10 +31,10 @@ export function mountNavigation(root) {
   const header=0; // The transparent navbar leaves with native scrolling.
   if(key==='home')return 0;
   if(key==='contact'&&targets.contact)return pageTop(targets.contact);
-  if(key==='about'&&hero?.querySelector('.about-fuel_wrap'))return pageTop(hero)+heroMetrics(innerHeight).range;
+  if(key==='about'&&hero&&aboutPanel)return pageTop(hero)+heroMetrics(innerHeight).range;
   if(key==='about'&&network)return pageTop(network);
   if(key==='achieve'&&network&&fact){
-   const height=network.querySelector('.network-global_stage').clientHeight;
+   const height=network.querySelector('[data-network-stage]').clientHeight;
    return pageTop(network)+fact.offsetTop-(height+header-fact.offsetHeight)/2;
   }
   if(!journey||!services)return targets[key]?pageTop(targets[key]):0;

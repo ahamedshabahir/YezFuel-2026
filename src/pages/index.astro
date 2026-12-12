@@ -1,11 +1,51 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import HeroOcean from "@/components/section/HeroOcean.astro";
-import NetworkGlobal from "@/components/section/NetworkGlobal.astro";
-import JourneyLogistics from "@/components/section/JourneyLogistics.astro";
-import ContactMain from "@/components/section/ContactMain.astro";
+import Section from "@/components/wrapper/Section.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Card from "@/components/item/Card.astro";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import { sentenceCase } from "@/utils/sentence-case";
+import { services } from "@/features/yezfuel/services/content.js";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Img from "@/components/media/Img.astro";
+import Button from "@/components/Button.astro";
+import Video from "@/components/media/Video.astro";
+import { destinations, facts } from "@/features/yezfuel/global/content.js";
+import Form from "@/components/form/Form.astro";
+import Input from "@/components/form/Input.astro";
+import Select from "@/components/form/Select.astro";
+import Textarea from "@/components/form/Textarea.astro";
+import { contact, services as contactServices } from "@/features/yezfuel/contact/config.js";
 import CursorProgress from "@/components/global/CursorProgress.astro";
 import switzer from "@/assets/fonts/Switzer-Variable.woff2?url";
+
+const networkAssets = `${import.meta.env.BASE_URL}global-network`;
+const aboutVideo = `${import.meta.env.BASE_URL}about/yezfuel.mp4`;
+const poster = `${import.meta.env.BASE_URL}ocean-hero/webgl/optimized`;
+const logisticsAssets = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/dubai-logistics/`;
+const artwork = `${import.meta.env.BASE_URL}trust/partner-artwork.avif`;
+// Key only the screenshot's neutral background; the supplied marks stay intact.
+const backgroundKey = [231, 232, 238].map((channel) =>
+  Array.from({ length: 256 }, (_, value) =>
+    Math.abs(value - channel) <= 4 ? 1 : 0,
+  ).join(" "),
+);
+const partners = [
+  { name: "Emarat", sector: "Fuel & Petroleum", crop: "370 173 225 292" },
+  { name: "ADNOC", sector: "Energy", crop: "1217 147 225 345" },
+  { name: "ENOC", sector: "Energy", crop: "371 640 225 321" },
+  { name: "United Arab Emirates", sector: "Government", crop: "1217 661 225 272" },
+  {
+    name: "ICV",
+    sector: "In-Country Value",
+    crop: "95 130 595 530",
+    artwork: `${import.meta.env.BASE_URL}trust/icv-logo.png`,
+    width: 750,
+    height: 750,
+  },
+];
+const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain", "Ras Al Khaimah", "Fujairah", "Other"];
 ---
 
 <BaseLayout title="Fuel Supply & Marine Bunkering in the UAE" variant="fuel" theme="light">
@@ -17,14 +57,2449 @@ import switzer from "@/assets/fonts/Switzer-Variable.woff2?url";
       type="font/woff2"
       crossorigin="anonymous"
     />
+    <noscript><style is:inline>
+      [data-ocean-sequence] { display: block; }
+      [data-ocean-hero] { height: auto; }
+      [data-ocean-hero] [data-ocean-stage] { position: relative; height: auto; }
+      [data-ocean-hero] [data-ocean-visuals] { position: relative; height: 70svh; }
+      [data-ocean-about] { position: relative; height: auto; transform: none; }
+    </style></noscript>
   </Fragment>
-  <!-- Ocean and about -->
-  <HeroOcean />
+  <!-- Ocean and About layout -->
+  <ContentWrapper data-ocean-sequence>
+    <script>
+    import { mountOceanHero } from "@/features/yezfuel/ocean/main.js";
+
+    let controller: ReturnType<typeof mountOceanHero> | undefined;
+
+    function mountHero() {
+      const section = document.querySelector<HTMLElement>("[data-ocean-hero]");
+      if (section) controller ??= mountOceanHero(section);
+    }
+
+    mountHero();
+    document.addEventListener("astro:page-load", mountHero);
+    document.addEventListener("astro:before-swap", () => {
+      controller?.destroy();
+      controller = undefined;
+    });
+  </script>
+    <!-- Ocean hero and scroll layout -->
+    <!-- Ocean hero -->
+    <Section
+      id="home"
+      data-ocean-hero
+      aria-labelledby="hero-heading"
+      theme="dark"
+      paddingTop="none"
+      paddingBottom="none"
+      containerAttrs={{ "data-ocean-stage": true }}
+    >
+      <ContentWrapper tag="header" centered data-ocean-visuals>
+        <picture class="hero-ocean_poster" aria-hidden="true">
+          <source media="(width < 48rem)" srcset={`${poster}/ocean-poster-mobile.avif`} />
+          <Img
+            src={`${poster}/ocean-poster-desktop.avif`}
+            width={1600}
+            height={900}
+            alt=""
+            class="cover"
+            transparent
+            loading="eager"
+            fetchPriority="high"
+          />
+        </picture>
+        <canvas id="ocean" class="cover" aria-hidden="true"></canvas>
+        <progress id="loading" value={0} max={100} aria-label="Loading ocean environment" hidden></progress>
+        <Button id="skip" variant="link" hidden>
+          Skip descent
+        </Button>
+        <span id="scroll-hint" aria-hidden="true">↓</span>
+        <ContentWrapper id="fallback" class="min-height-screen" column1Class="gap-5" hidden>
+          <Heading tag="h2" variant="h1" data-ocean-fallback-heading>Ocean view unavailable</Heading>
+          <Paragraph>The ocean view couldn’t load on this device. Scroll down to explore our fuel supply network.</Paragraph>
+          <Button id="retry">Retry ocean view</Button>
+        </ContentWrapper>
+        <Heading id="hero-heading" tag="h1" data-ocean-heading>
+          Reliable bunkering solutions across the uae
+        </Heading>
+      </ContentWrapper>
+      <style is:global>
+    @layer components {
+      [data-ocean-sequence] {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        isolation: isolate;
+        overflow: clip;
+
+        & > div {
+          all: unset;
+          display: contents;
+        }
+
+        & > div > :is([data-ocean-hero], [data-ocean-about]) {
+          grid-area: 1 / 1;
+        }
+
+        &:has([data-ocean-hero].fallback) {
+          display: block;
+        }
+
+        :is([data-ocean-heading], .about-fuel_statement)::before,
+        :is([data-ocean-heading], .about-fuel_statement)::after {
+          content: none;
+        }
+      }
+
+      [data-ocean-hero] {
+        display: block;
+        isolation: isolate;
+        overflow: clip;
+        height: var(--scroll-height, calc(3.52 * max(100svh, 40.625rem) + 100svh));
+        --background: #07192d;
+
+        & [hidden] {
+          display: none !important;
+        }
+
+        & [data-ocean-stage] {
+          display: block;
+          position: sticky;
+          top: 0;
+          width: 100%;
+          max-width: none;
+          height: var(--about-layout-height, 100svh);
+        }
+
+        & [data-ocean-visuals] {
+          position: absolute;
+          inset: 0 0 auto;
+          height: 100svh;
+          overflow: hidden;
+
+          &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            opacity: var(--hero-ocean-veil-opacity, 1);
+            background: linear-gradient(180deg, #07192da6, #07192d99 45%, #07192db3);
+            pointer-events: none;
+          }
+        }
+
+        & :is(.hero-ocean_poster, #ocean) {
+          position: absolute;
+          inset: 0;
+        }
+
+        & .hero-ocean_poster {
+          pointer-events: none;
+
+          & img {
+            object-fit: cover;
+          }
+        }
+
+        & #ocean {
+          opacity: 0;
+          transition: opacity var(--hover-duration) var(--hover-ease);
+
+          &[data-atmosphere-ready] {
+            opacity: 1;
+          }
+        }
+
+        & #skip {
+          position: absolute;
+          right: var(--site-gutter);
+          bottom: 4.5rem;
+          z-index: 30;
+
+          &:not(:focus-visible) {
+            clip-path: inset(50%);
+          }
+
+          &:focus-visible {
+            padding: 0.75rem 1.125rem;
+            background: #153a4e;
+            border-radius: 1.5rem;
+          }
+
+          @media (width < 64rem) {
+            bottom: 1.5rem;
+          }
+        }
+
+        &.loading #skip {
+          visibility: hidden;
+        }
+
+        & #scroll-hint {
+          position: absolute;
+          left: 50%;
+          bottom: 2.1875rem;
+          translate: -50% -50%;
+          font-size: var(--ocean-hero-span-size);
+          line-height: var(--ocean-hero-line-height);
+          opacity: 0;
+          pointer-events: none;
+          z-index: 5;
+          animation: oceanDescend 2s infinite;
+        }
+
+        & #loading {
+          position: absolute;
+          bottom: 2.25rem;
+          left: calc(50% - 2.8125rem);
+          z-index: 4;
+          width: 5.625rem;
+          height: 0.0625rem;
+          appearance: none;
+          border: 0;
+          background: #ffffff38;
+          opacity: var(--hero-ocean-veil-opacity, 1);
+          pointer-events: none;
+          transition: opacity 0.25s ease;
+
+          &.loaded {
+            opacity: 0;
+          }
+
+          &::-webkit-progress-bar {
+            background: transparent;
+          }
+
+          &::-webkit-progress-value {
+            background: var(--light-100);
+          }
+
+          &::-moz-progress-bar {
+            background: var(--light-100);
+          }
+        }
+
+        & [data-ocean-heading] {
+          position: absolute;
+          z-index: 6;
+          left: 50%;
+          bottom: max(6rem, 10svh);
+          width: min(88%, 70rem);
+          transform: translateX(-50%);
+          --h1-font-weight: var(--primary-regular);
+          --h1-line-height: var(--ocean-heading-line-height);
+          --h1-letter-spacing: var(--ocean-heading-letter-spacing);
+          --h1-text-wrap: balance;
+          pointer-events: none;
+          will-change: opacity;
+
+          @media (48rem <= width < 75rem) {
+            width: 70%;
+          }
+
+          @media (width < 48rem) {
+            width: 90%;
+            bottom: max(6.25rem, 12svh);
+            --h1: var(--ocean-heading-size);
+          }
+
+          @media (height <= 31.25rem) and (width >= 48rem) {
+            bottom: 4.25rem;
+            --h1: var(--ocean-heading-size-2);
+          }
+
+          & [data-word-mask] {
+            display: inline-block;
+            overflow: hidden;
+            vertical-align: top;
+            padding-block: 0.08em;
+            margin-block: -0.08em;
+          }
+
+          & :is([data-reveal-word], [data-exit-word]) {
+            display: inline-block;
+          }
+        }
+
+        & #fallback {
+          position: relative;
+          z-index: 10;
+          background: var(--background);
+          padding: 9vw;
+          --_alignment: start;
+
+          & p {
+            max-width: 31.25rem;
+          }
+        }
+
+        &.fallback {
+          height: auto;
+
+          & :is([data-ocean-stage], [data-ocean-visuals]) {
+            position: relative;
+          }
+
+          & [data-ocean-stage] {
+            height: auto;
+          }
+
+          & :is(#ocean, #skip, #scroll-hint, [data-ocean-heading]),
+          & [data-ocean-visuals]::after {
+            display: none;
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          & *,
+          & *::before,
+          & *::after {
+            animation: none !important;
+            transition: none !important;
+          }
+        }
+      }
+
+      @keyframes oceanDescend {
+        50% {
+          transform: translateY(0.3125rem);
+        }
+      }
+    }
+  </style>
+    </Section>
+
+    <!-- Ocean sequence behavior -->
+
+    <!-- About Us -->
+    <Section
+      id="about-us"
+      data-ocean-about
+      aria-labelledby="ocean-about-label"
+      paddingTop="none"
+      paddingBottom="none"
+      gap="0"
+    >
+      <ContentWrapper column1Class="about-fuel_layout min-height-screen">
+        <ContentWrapper variant="auto-width" class="about-fuel_label gap-4">
+          <Heading tag="h2" variant="inherit" id="ocean-about-label">About us</Heading>
+          <span slot="column2" class="alignment-end">Based in the UAE</span>
+        </ContentWrapper>
+        <Paragraph variant="h2" class="about-fuel_statement" data-gradient-wave-text>
+          Established in 2021, YEZ Fuel Trading supplies petroleum across the UAE. From marine bunkering and oil trading to retail fuel and transportation, our team connects your business with dependable supply.
+        </Paragraph>
+        <Video
+          src={aboutVideo}
+          variant="custom"
+          ratio="var(--about-video-ratio, 16 / 9)"
+          transparent
+          data-about-video
+          preload="metadata"
+          width={1280}
+          height={720}
+          aria-label="YEZ Fuel company video"
+          disablepictureinpicture
+          disableRemotePlayback
+        />
+      </ContentWrapper>
+      <!-- About Us layout and video -->
+      <style is:global>
+    @layer components {
+      [data-ocean-about] {
+        position: sticky;
+        top: 0;
+        align-self: start;
+        z-index: 8;
+        height: var(--about-layout-height, 100svh);
+        --background: var(--light-100);
+        overflow: hidden;
+        transform: translate3d(0, 102%, 0) scale(0.76, 0.86);
+        transform-origin: 50% 0;
+        will-change: transform;
+
+        & > .container {
+          width: 100%;
+          max-width: none;
+        }
+
+        & .about-fuel_layout {
+          --_alignment: stretch;
+          --about-content-gap: clamp(1.5rem, 4svh, 2.5rem);
+          --about-section-padding: clamp(7rem, 14svh, 10.5rem);
+          --about-gutter: clamp(1.5rem, 4.1667vw, 5rem);
+          padding: var(--about-section-padding) var(--about-gutter);
+        }
+
+        & .about-fuel_label {
+          align-items: center;
+          padding-bottom: 1.5rem;
+          border-bottom: var(--border-width) solid #1112;
+          margin-bottom: var(--about-content-gap);
+          font-size: var(--ocean-about-label-size);
+          line-height: var(--ocean-hero-line-height);
+          font-weight: var(--primary-medium);
+
+          & h2 {
+            --h2-margin-top: 0;
+            font: inherit;
+            letter-spacing: var(--ocean-about-label-h2-letter-spacing);
+          }
+        }
+
+        & :is(.about-fuel_statement, [data-about-video]) {
+          width: min(72vw, 70rem);
+          margin-inline: auto;
+        }
+
+        & .about-fuel_statement {
+          --h2-line-height: var(--ocean-about-statement-line-height);
+          --h2-letter-spacing: var(--ocean-about-statement-letter-spacing);
+          --h2-text-wrap: pretty;
+          margin-block: 0;
+
+          & span {
+            display: inline-block;
+          }
+        }
+
+        & [data-about-video] {
+          margin-top: var(--about-gutter);
+          background: var(--brand-500);
+        }
+
+        @media (width < 48rem) {
+          & .about-fuel_layout {
+            --about-section-padding: 6.25rem;
+            --about-gutter: 1.5rem;
+            --about-content-gap: 1.75rem;
+          }
+
+          & .about-fuel_label {
+            font-size: var(--ocean-about-label-size-2);
+            padding-bottom: 1.25rem;
+          }
+
+          & .about-fuel_statement {
+            width: 100%;
+            --h2: var(--ocean-about-statement-size);
+            --h2-line-height: var(--ocean-about-statement-line-height-2);
+          }
+
+          & [data-about-video] {
+            --about-video-ratio: 1;
+            margin-top: 1.25rem;
+            object-fit: cover;
+          }
+        }
+
+        @media (height <= 40.625rem) and (width >= 48rem) {
+          & .about-fuel_layout {
+            --about-section-padding: 6rem;
+            --about-content-gap: 0.875rem;
+            padding-inline: 4.1667vw;
+          }
+
+          & .about-fuel_label {
+            padding-block: 0.625rem;
+            font-size: var(--ocean-hero-size);
+          }
+
+          & .about-fuel_statement {
+            --h2: var(--ocean-about-statement-size-2);
+          }
+        }
+
+        @media (height <= 43.75rem) and (width < 48rem) {
+          & .about-fuel_layout {
+            --about-section-padding: 5.5rem;
+            --about-content-gap: 1.25rem;
+          }
+
+          & .about-fuel_statement {
+            --h2: var(--ocean-about-statement-size-3);
+          }
+        }
+
+        @media (height <= 31.25rem) and (35rem <= width < 48rem) {
+          & .about-fuel_layout {
+            --about-section-padding: 5.25rem;
+            --about-content-gap: 0.75rem;
+          }
+
+          & .about-fuel_label {
+            padding-block: 0.5rem;
+            font-size: var(--ocean-hero-size);
+          }
+
+          & .about-fuel_statement {
+            --h2: var(--ocean-hero-span-size);
+            --h2-line-height: var(--ocean-about-statement-line-height-3);
+          }
+        }
+      }
+
+      [data-ocean-hero].fallback + [data-ocean-about] {
+        position: relative;
+        height: auto;
+        transform: none !important;
+      }
+    }
+  </style>
+    </Section>
+  </ContentWrapper>
+
   <!-- Global supply network -->
-  <NetworkGlobal />
+  <Section
+    id="global"
+    data-network
+    data-asset-base={networkAssets}
+    aria-labelledby="network-heading"
+    theme="dark"
+    paddingTop="none"
+    paddingBottom="none"
+    gap="0"
+    containerClass="cover"
+    style={`
+      --network-globe-mask: url('${networkAssets}/globe-mask.avif');
+      --network-city-mask: url('${networkAssets}/city-mask.avif');
+      --network-mobile-city-mask: url('${networkAssets}/mobile-city-mask.avif');
+      --network-globe-over: url('${networkAssets}/globe-over.avif');
+    `}
+  >
+    <svg
+      data-network-color-defs
+      width={0}
+      height={0}
+      aria-hidden="true"
+      focusable="false"
+    >
+      <defs>
+        <filter
+          id="network-globe-blue"
+          x="0"
+          y="0"
+          width="100%"
+          height="100%"
+          color-interpolation-filters="sRGB"
+        >
+          <feColorMatrix
+            type="matrix"
+            values="0.161262 0.542495 0.054765 0 0.043137  0.137165 0.461432 0.046582 0 0.164706  0.118629 0.399077 0.040287 0 0.313725  0 0 0 1 0"
+          />
+        </filter>
+      </defs>
+    </svg>
+    <ContentWrapper data-network-stage>
+      <ContentWrapper data-network-city-mask column1Class="cover">
+        <ContentWrapper data-network-destinations>
+          <Heading tag="h2" variant="h5" id="network-heading">
+            Fuel supply
+            <br />
+            network across
+          </Heading>
+          <ContentWrapper data-network-route-diagram aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M4 13V8h4V4h5v4h5v5M2 13h20l-3.5 6h-13L2 13ZM8 8h5M7 11h1m3 0h1m3 0h1M2 22c1.7 0 1.7-1 3.3-1s1.7 1 3.4 1 1.6-1 3.3-1 1.7 1 3.3 1 1.7-1 3.4-1 1.6 1 3.3 1" />
+            </svg>
+          </ContentWrapper>
+          <ContentWrapper data-network-city-window aria-hidden="true">
+            <ul data-looping-words-list data-network-city-list>
+              {[...destinations, ...destinations, ...destinations].map((city, index) => (
+                <li data-current={index % destinations.length === 0 ? true : undefined}>
+                  <Paragraph>{city}</Paragraph>
+                </li>
+              ))}
+            </ul>
+          </ContentWrapper>
+        </ContentWrapper>
+      </ContentWrapper>
+      <svg
+        data-network-word
+        viewBox="0 0 1440 360"
+        width={1440}
+        height={360}
+        aria-hidden="true"
+        focusable="false"
+      >
+        <defs>
+          <linearGradient
+            id="network-uae-gradient"
+            x1="706.771"
+            y1="40.8779"
+            x2="706.771"
+            y2="331.192"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop stop-color="#001d4b" />
+            <stop offset="0.117896" stop-color="#082451" />
+            <stop offset="0.213837" stop-color="#102b56" />
+            <stop offset="0.2912" stop-color="#18325c" />
+            <stop offset="0.353363" stop-color="#203962" />
+            <stop offset="0.403704" stop-color="#284167" />
+            <stop offset="0.4456" stop-color="#32496e" />
+            <stop offset="0.48243" stop-color="#3a5074" />
+            <stop offset="0.51757" stop-color="#425879" />
+            <stop offset="0.5544" stop-color="#4a5f7f" />
+            <stop offset="0.596296" stop-color="#506483" />
+            <stop offset="0.646637" stop-color="#566988" />
+            <stop offset="0.7088" stop-color="#5c6f8c" />
+            <stop offset="0.786163" stop-color="#5e708d" />
+            <stop offset="0.882104" stop-color="#627490" />
+            <stop offset="1" stop-color="#627490" />
+          </linearGradient>
+        </defs>
+        <text
+          x="720"
+          y="321.7"
+          text-anchor="middle"
+          fill="url(#network-uae-gradient)"
+        >
+          UAE
+        </text>
+      </svg>
+      <ContentWrapper data-network-earth>
+        <Img
+          data-network-earth-still class="cover"
+          src={`${networkAssets}/globe.avif`}
+          width={900}
+          height={900}
+          alt=""
+          loading="eager"
+        />
+        <Img
+          data-network-orbits
+          src={`${networkAssets}/mobile-orbits.svg`}
+          width={768}
+          height={768}
+          alt=""
+          loading="eager"
+        />
+        <canvas
+          data-network-globe-view
+          role="img"
+          tabindex="0"
+          aria-label="Globe centered on the Middle East and Gulf, with the UAE highlighted. Drag or use the left and right arrow keys to rotate."
+        />
+      </ContentWrapper>
+    </ContentWrapper>
+    {facts.map((fact, index) => (
+      <ContentWrapper
+        id={index === 0 ? "achieve" : undefined}
+        data-network-fact={fact.position} class="gap-0"
+        style={`--fact-index: ${index}`}
+      >
+        <Paragraph variant="h2" data-network-value>
+          {fact.value}
+          {fact.unit && <span>{fact.unit}</span>}
+        </Paragraph>
+        <Heading tag="h3">{fact.label}</Heading>
+        <Paragraph variant="small">{fact.description}</Paragraph>
+      </ContentWrapper>
+    ))}
+    <!-- Network animation -->
+    <script>
+      import { mountGlobalNetwork } from "@/features/yezfuel/global/main.js";
+
+      let network: ReturnType<typeof mountGlobalNetwork> | undefined;
+
+      function mountNetwork() {
+        const section = document.querySelector<HTMLElement>("[data-network]");
+        if (section) network ??= mountGlobalNetwork(section);
+      }
+
+      mountNetwork();
+      document.addEventListener("astro:page-load", mountNetwork);
+      document.addEventListener("astro:before-swap", () => {
+        network?.destroy();
+        network = undefined;
+      });
+    </script>
+    <!-- Network layout and globe styling -->
+    <style is:global>
+    @layer components {
+      [data-network] {
+        --background: var(--brand-muted);
+        --network-gutter: 6.666667vw;
+        --network-label: 1.666667vw;
+        --network-city-step: 2.5vw;
+        --network-route-gap: 0.833333vw;
+        --network-section-space: clamp(2rem, 8svh, 5.5rem);
+        --network-card-height: min(28vw, 50svh);
+        --network-card-width: 26.666667vw;
+        --network-card-padding: 2vw;
+        --network-card-step: calc(100svh + var(--network-card-height) + var(--network-section-space));
+        display: block;
+        height: calc(400svh + 3 * var(--network-card-height) + 4 * var(--network-section-space));
+        isolation: isolate;
+        overflow: clip;
+        font-weight: var(--primary-medium);
+        line-height: var(--network-style-guide-line-height);
+
+        & > .container {
+          display: block;
+          max-width: none;
+        }
+
+        & :is([data-network-destinations], [data-network-route-diagram], [data-network-fact]) > div {
+          all: unset;
+          display: contents;
+        }
+
+        & [data-network-color-defs] {
+          position: absolute;
+        }
+
+        & [data-network-stage] {
+          display: block;
+          position: sticky;
+          top: 0;
+          height: 100svh;
+          overflow: hidden;
+          background: linear-gradient(
+            var(--brand-500) 0%,
+            #082451 11.79%,
+            #102b56 21.38%,
+            #18325c 29.12%,
+            #203962 35.34%,
+            #284167 40.37%,
+            #32496e 44.56%,
+            #3a5074 48.24%,
+            #425879 51.76%,
+            #4a5f7f 55.44%,
+            #506483 59.63%,
+            #566988 64.66%,
+            #5c6f8c 70.88%,
+            #5e708d 78.62%,
+            var(--brand-muted) 88.21%
+          );
+        }
+
+        & [data-network-word] {
+          position: absolute;
+          inset: auto 0 33.333333vw;
+          width: 100%;
+          height: auto;
+          pointer-events: none;
+          transform: translateY(33.333333vw);
+          will-change: transform;
+
+          & text {
+            font-size: var(--network-word-text-size);
+          }
+        }
+
+        & [data-network-city-mask] {
+          display: block;
+          position: absolute;
+          inset: 0;
+          z-index: 2;
+          mask: var(--network-globe-mask) 50% 0 / 100% var(--city-mask, 100%) no-repeat;
+          pointer-events: none;
+        }
+
+        & [data-network-destinations] {
+          --_gap-size: var(--network-route-gap);
+          display: grid;
+          gap: var(--network-route-gap);
+          grid-template-columns: 24.166667vw 11.666667vw 24.166667vw;
+          align-items: center;
+          justify-content: center;
+          height: 60%;
+          font-size: var(--network-label);
+
+          & h2 {
+            --h5-font-weight: var(--primary-medium);
+            --h5-margin-top: 0;
+            font-size: inherit;
+            line-height: var(--line-height-medium);
+            text-align: end;
+          }
+        }
+
+        & [data-network-route-diagram] {
+          --_gap-size: var(--network-route-gap);
+          display: grid;
+          gap: var(--network-route-gap);
+          grid-template-columns: 1fr auto 1fr;
+          align-items: center;
+          height: var(--network-city-step);
+
+          &::before,
+          &::after {
+            content: "";
+            height: var(--border-width);
+            background: linear-gradient(90deg, #fff0, #ffffff40);
+          }
+
+          &::after {
+            transform: scaleX(-1);
+          }
+
+          & svg {
+            width: var(--network-label);
+            height: var(--network-label);
+          }
+        }
+
+        & [data-network-city-window] {
+          height: 25vw;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          mask-image: var(--network-city-mask);
+          mask-size: 100% 100%;
+          overflow: hidden;
+        }
+
+        & [data-network-city-list] {
+          width: 100%;
+          height: var(--network-city-step);
+          display: flex;
+          flex-direction: column;
+          text-transform: uppercase;
+          will-change: transform;
+
+          & li {
+            flex: none;
+            padding-block: 0.416667vw;
+            height: var(--network-city-step);
+            color: #ffffff26;
+            transition: color 0.2s cubic-bezier(0.77, 0, 0.175, 1);
+            white-space: nowrap;
+
+            &[data-current] {
+              color: var(--text);
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+              transition: none;
+            }
+          }
+        }
+
+        & [data-network-earth] {
+          display: block;
+          position: absolute;
+          z-index: 1;
+          bottom: 2.5vw;
+          left: 50%;
+          width: 36.666667vw;
+          aspect-ratio: 1;
+          border-radius: 50%;
+          background: #0b2a50;
+          transform: translateX(-50%) translateY(135%) scale(2);
+          will-change: transform;
+        }
+
+        & [data-network-globe-view] {
+          position: absolute;
+          inset: -29%;
+          width: 158%;
+          height: 158%;
+          max-width: none;
+          border-radius: 50%;
+          mask: var(--network-globe-over) var(--globe-mask-x, 50%) 50% / 200% 200% no-repeat;
+          cursor: grab;
+          touch-action: pan-y;
+
+          &:active {
+            cursor: grabbing;
+          }
+
+          &:focus-visible {
+            outline: 0.0625rem solid #ffffff60;
+            outline-offset: -0.5rem;
+          }
+        }
+
+        & [data-network-earth-still] {
+          position: absolute;
+          inset: 0;
+          border-radius: inherit;
+        }
+
+        & :is([data-network-earth-still], [data-network-orbits]) {
+          filter: url(#network-globe-blue);
+        }
+
+        &[data-globe-ready] [data-network-earth-still] {
+          visibility: hidden;
+        }
+
+        & [data-network-orbits] {
+          display: none;
+        }
+
+        & [data-network-fact] {
+          display: grid;
+          gap: var(--_gap-size);
+          position: absolute;
+          z-index: 3;
+          top: calc(100svh + var(--network-section-space) + var(--fact-index) * var(--network-card-step));
+          width: var(--network-card-width);
+          height: var(--network-card-height);
+          padding: var(--network-card-padding);
+          grid-template-rows: 1fr auto auto;
+          align-items: start;
+          background: var(--light-100);
+          color: #000;
+          pointer-events: none;
+
+          &[data-network-fact="left"] {
+            left: var(--network-gutter);
+          }
+
+          &[data-network-fact="center"] {
+            left: calc((100% - var(--network-card-width)) / 2);
+          }
+
+          &[data-network-fact="right"] {
+            right: var(--network-gutter);
+          }
+
+          & [data-network-value] {
+            --h2: var(--network-fact-h2-size);
+            --h2-line-height: var(--network-fact-h2-line-height);
+            --h2-letter-spacing: var(--network-fact-h2-letter-spacing);
+            --h2-margin-top: 0;
+            padding-right: 2.5vw;
+
+            & span {
+              display: block;
+            }
+          }
+
+          & h3 {
+            --h3: var(--network-fact-h3-size);
+            --h3-line-height: var(--ocean-about-statement-line-height-2);
+            --h3-text-transform: uppercase;
+            --h3-margin-top: 0;
+            --h3-margin-bottom: 1.5em;
+          }
+
+          & > p:last-child {
+            --text-small: clamp(0.8125rem, 1.111111vw, 1.25rem);
+            --text-small-line-height: var(--ocean-hero-line-height);
+          }
+        }
+
+        @media (width >= 62rem) and (height <= 40.625rem) {
+          & [data-network-fact] [data-network-value] {
+            --h2: var(--network-fact-h2-size-2);
+          }
+
+          & [data-network-fact] h3 {
+            --h3-margin-bottom: 0.8em;
+          }
+        }
+
+        @media (width < 62rem) {
+          --network-gutter: 6.451613vw;
+          --network-label: 5.376vw;
+          --network-city-step: 8.601763vw;
+          --network-route-gap: 3.225806vw;
+          --network-card-unit: min(1vw, 0.55svh);
+          --network-card-width: min(74.2vw, 58svh);
+          --network-card-height: min(88vw, 52svh);
+          --network-card-padding: calc(5 * var(--network-card-unit));
+
+          & [data-network-destinations] {
+            height: 80%;
+            display: flex;
+            flex-direction: column;
+
+            & h2 {
+              text-align: center;
+            }
+          }
+
+          & [data-network-route-diagram] {
+            width: 31.183vw;
+            height: 31.183vw;
+            transform: rotate(90deg);
+
+            & svg {
+              transform: rotate(-90deg);
+            }
+          }
+
+          & [data-network-city-window] {
+            width: calc(100% - 2 * var(--network-gutter));
+            height: var(--network-city-step);
+            flex: none;
+            mask-image: var(--network-mobile-city-mask);
+          }
+
+          & [data-network-city-list] {
+            flex-direction: row;
+            padding-left: calc(50% - 32.2580645vw);
+
+            & li {
+              width: 64.516129vw;
+              text-align: center;
+              padding-block: 1.612903vw;
+            }
+          }
+
+          & [data-network-word] {
+            bottom: 46.397849vw;
+            transform: none;
+          }
+
+          & [data-network-earth] {
+            bottom: 0;
+            width: 87.096774vw;
+            transform: translate(-50%, 35%);
+          }
+
+          &:not([data-globe-ready]) [data-network-orbits] {
+            display: block;
+            position: absolute;
+            width: 126.88172vw;
+            height: 126.88172vw;
+            max-width: none;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+          }
+
+          & [data-network-fact] {
+            & [data-network-value] {
+              --h2: calc(12.9 * var(--network-card-unit));
+              padding-right: calc(8 * var(--network-card-unit));
+            }
+
+            & h3 {
+              --h3: max(0.75rem, 2.688172 * var(--network-card-unit));
+            }
+
+            & > p:last-child {
+              --text-small: max(0.875rem, 3.763 * var(--network-card-unit));
+            }
+          }
+        }
+      }
+    }
+  </style>
+  </Section>
+
   <!-- Services, desert journey and partners -->
-  <JourneyLogistics trust />
+  <ContentWrapper data-journey-logistics>
+    <Section
+      data-journey-services
+      data-services-logistics-wrap
+      data-asset-base={logisticsAssets}
+      data-quality="auto"
+      aria-labelledby="services-heading"
+      theme="brand"
+      paddingTop="none"
+      paddingBottom="none"
+      gap="0"
+    >
+        <ContentWrapper data-scene-container data-services-logistics-scroll-track>
+          <ContentWrapper data-scene-container data-services-logistics-viewport>
+            <ContentWrapper data-scene-container data-services-logistics-stage>
+              <ContentWrapper data-scene-container data-services-logistics-paper>
+                <ContentWrapper data-scene-container data-services-logistics-word aria-hidden="true">
+                  Our Services
+                </ContentWrapper>
+              </ContentWrapper>
+              <canvas
+                data-services-canvas
+                aria-label="The silver logistics tanker travelling through the services journey"
+              />
+            </ContentWrapper>
+            <ContentWrapper data-scene-container data-services-logistics-editorial>
+              <ContentWrapper data-scene-container data-services-logistics-ribbon>
+                <ContentWrapper
+                  tag="header"
+                  id="our-services"
+                  variant="columns"
+                  data-services-logistics-intro
+                >
+                  <Eyebrow data-services-logistics-eyebrow>
+                    OUR SERVICES
+                  </Eyebrow>
+                  <Heading tag="h2" variant="h3" id="services-heading">
+                    Fuel for your
+                    <br />
+                    next move
+                    <>
+                      <br />
+                      <span>across the uae</span>
+                    </>
+                  </Heading>
+                  <ContentWrapper
+                    slot="column2"
+                    data-services-logistics-summary
+                  >
+                    <Paragraph>
+                      Marine bunkering, petroleum trading, retail fuel and
+                      transportation — coordinated by one UAE-based team.
+                    </Paragraph>
+                    <Paragraph>
+                      From a vessel’s berth window to a fleet’s next delivery,
+                      we plan supply around your product, quantity and schedule.
+                    </Paragraph>
+                  </ContentWrapper>
+                </ContentWrapper>
+                <ContentWrapper data-scene-container
+                  data-services-logistics-metrics
+                  id="logistics-service-metrics"
+                >
+                  <ol data-services-logistics-list aria-label="Our services">
+                    {services.map((service) => (
+                      <li data-services-logistics-item data-service-primary>
+                        <Card
+                          variant="stacked"
+                          data-services-logistics-card
+                          image={`${import.meta.env.BASE_URL}services/${service.image}`}
+                          imageAlt={service.alt}
+                          imageLoading="eager"
+                          heading={sentenceCase(service.name)}
+                          text={service.description}
+                        />
+                      </li>
+                    ))}
+                  </ol>
+                </ContentWrapper>
+              </ContentWrapper>
+            </ContentWrapper>
+          </ContentWrapper>
+        </ContentWrapper>
+        <noscript>
+          <ContentWrapper data-scene-container data-services-logistics-nojs>
+            <>
+              <Heading tag="h2" variant="h3">
+                Fuel for your next move across the uae
+              </Heading>
+              <ul>
+                {services.map((service) => (
+                  <li>
+                    <Heading tag="h3" variant="h3">
+                      {sentenceCase(service.name)}
+                    </Heading>
+                    <Paragraph>{service.description}</Paragraph>
+                  </li>
+                ))}
+              </ul>
+            </>
+          </ContentWrapper>
+        </noscript>
+
+<script>
+  import { mountServices } from "@/features/yezfuel/services/main.js";
+
+  let servicesRoot: HTMLElement | undefined;
+  let servicesController: ReturnType<typeof mountServices> | undefined;
+
+  function mountServicesSection() {
+    const section = document.querySelector<HTMLElement>("[data-journey-services]");
+    if (!section || section === servicesRoot) return;
+    servicesController?.destroy();
+    servicesRoot = section;
+    servicesController = mountServices(section);
+  }
+
+  mountServicesSection();
+  document.addEventListener("astro:page-load", mountServicesSection);
+  document.addEventListener("astro:before-swap", () => {
+    servicesController?.destroy();
+    servicesController = undefined;
+    servicesRoot = undefined;
+  });
+</script>
+<style is:global>
+  @layer components {
+    [data-services-logistics-wrap] {
+      --services-background: var(--brand-500);
+      --services-white: var(--light-100);
+      --services-note: #ffffff3d;
+      --services-copy: #ffffffb3;
+      display: block;
+      position: relative;
+      width: 100%;
+      color: var(--services-white);
+      background: var(--services-background);
+      font-family: var(--font-site);
+      font-weight: var(--primary-regular);
+      color-scheme: light;
+    }
+    [data-services-logistics-wrap],
+    [data-services-logistics-wrap] * {
+      box-sizing: border-box;
+    }
+    [data-services-logistics-wrap] :is(h2, h3, p, ol) {
+      margin: 0;
+      padding: 0;
+      font-family: inherit;
+    }
+    [data-services-logistics-wrap] [data-services-logistics-scroll-track] {
+      position: relative;
+      height: 1800svh;
+    }
+    [data-services-logistics-wrap] [data-services-logistics-viewport] {
+      --stage-height: 88svh;
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      width: 100%;
+      overflow-x: clip;
+      overflow-y: visible;
+      isolation: isolate;
+    }
+    [data-services-logistics-wrap] [data-services-logistics-stage] {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    [data-services-logistics-wrap] [data-services-logistics-paper] {
+      position: absolute;
+      inset: 0 0 auto;
+      height: var(--stage-height);
+      background: var(--services-white);
+      overflow-x: clip;
+      overflow-y: visible;
+    }
+    [data-services-logistics-wrap] [data-services-logistics-word] {
+      position: absolute;
+      bottom: -0.05em;
+      left: 8.3333%;
+      font-family: var(--font-site);
+      font-size: min(35vmin, calc(var(--stage-height) * 0.9));
+      font-weight: var(--primary-bold);
+      text-transform: uppercase;
+      line-height: var(--services-word-line-height);
+      letter-spacing: var(--letter-spacing-normal);
+      white-space: nowrap;
+      color: #11111114;
+      transform: translateX(110vw);
+      will-change: transform;
+    }
+    [data-services-logistics-wrap] [data-services-canvas] {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      width: 100%;
+      height: 100%;
+      display: block;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    [data-services-logistics-wrap][data-state="ready"] [data-services-canvas] {
+      visibility: visible;
+    }
+    [data-services-logistics-wrap] [data-services-logistics-editorial] {
+      position: absolute;
+      z-index: 2;
+      left: 0;
+      right: 0;
+      top: var(--stage-height);
+      bottom: 0;
+      background: var(--services-background);
+      overflow-x: clip;
+      overflow-y: visible;
+    }
+    [data-services-logistics-wrap] [data-services-logistics-ribbon] {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: max-content;
+      height: auto;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 16.6667vw;
+      padding: 0;
+      transform: translateX(110vw);
+      will-change: transform;
+    }
+    [data-services-logistics-wrap] [data-services-logistics-intro] {
+      display: grid;
+      grid-template-columns: 47.5vw 23.3333vw;
+      column-gap: 12.5vw;
+      align-items: end;
+      width: 83.3333vw;
+      flex: none;
+    }
+    [data-services-logistics-wrap] [data-services-logistics-eyebrow] {
+      font-size: var(--ocean-hero-size);
+      line-height: var(--line-height-large);
+      font-weight: var(--primary-regular);
+      letter-spacing: var(--services-eyebrow-letter-spacing);
+      margin: 0 0 1.125rem;
+      color: var(--services-white);
+    }
+    [data-services-logistics-wrap] [data-services-logistics-intro] h2 {
+      font-family: var(--font-site);
+      font-size: var(--services-intro-h2-size);
+      line-height: var(--services-intro-h2-line-height);
+      letter-spacing: var(--letter-spacing-normal);
+      font-weight: var(--primary-regular);
+      padding-bottom: 0.04em;
+    }
+    [data-services-logistics-wrap] [data-services-logistics-intro] h2 span {
+      color: var(--services-note);
+    }
+    [data-services-logistics-wrap] [data-services-logistics-summary] {
+      font-family: var(--font-site);
+      font-weight: var(--primary-regular);
+      color: var(--services-copy);
+      font-size: var(--services-summary-size);
+      line-height: var(--ocean-about-statement-line-height-2);
+    }
+    [data-services-logistics-wrap] [data-services-logistics-summary] p + p {
+      margin-top: 1.2em;
+    }
+    [data-services-logistics-wrap] [data-services-logistics-metrics] {
+      width: max-content;
+      flex: none;
+    }
+    [data-services-logistics-wrap] [data-services-logistics-list] {
+      display: flex;
+      gap: 8vw;
+      align-items: start;
+      list-style: none;
+    }
+    [data-services-logistics-wrap] [data-services-logistics-item] {
+      position: relative;
+      width: min(48vw, 66svh);
+      flex: none;
+      min-width: 0;
+      padding: 0;
+    }
+    [data-services-logistics-wrap] [data-services-logistics-card] .card_visual {
+      display: block;
+      width: 100%;
+      height: clamp(7.5rem, calc(58svh - 15rem), 18.125rem);
+      object-fit: cover;
+      border-radius: 0;
+      margin-bottom: 1.125rem;
+      background: #222;
+    }
+    [data-services-logistics-wrap] [data-services-logistics-card] a {
+      pointer-events: auto;
+    }
+    [data-services-logistics-wrap] [data-services-logistics-item] h3 {
+      font-family: var(--font-site);
+      font-size: var(--h5);
+      line-height: var(--services-item-h3-line-height);
+      font-weight: var(--primary-medium);
+      margin-bottom: 0.75rem;
+    }
+    [data-services-logistics-wrap] [data-services-logistics-item] p {
+      font-family: var(--font-site);
+      font-weight: var(--primary-regular);
+      max-width: 46ch;
+      font-size: var(--text-main);
+      line-height: var(--services-item-p-line-height);
+      color: #ffffff8c;
+    }
+    [data-services-logistics-wrap] [data-services-logistics-item]:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: calc(100% + 4vw);
+      width: 0.0625rem;
+      background: #ffffff24;
+      pointer-events: none;
+    }
+    [data-services-logistics-wrap] [data-services-logistics-nojs] {
+      position: relative;
+      padding: 1.5rem;
+      background: var(--services-background);
+      color: var(--services-white);
+    }
+    [data-services-logistics-wrap]:has([data-services-logistics-nojs])
+      [data-services-logistics-scroll-track] {
+      display: none;
+    }
+    [data-services-logistics-wrap][data-state="error"]
+      [data-services-logistics-scroll-track] {
+      display: none;
+    }
+    [data-services-logistics-wrap] [data-services-logistics-fallback] {
+      padding: 6vw;
+      background: var(--services-background);
+      color: var(--services-white);
+    }
+    [data-services-logistics-wrap] [data-services-logistics-fallback] li {
+      margin: 1.25rem 0;
+      max-width: 37.5rem;
+    }
+    [data-services-logistics-wrap] {
+      @media (max-width: 47.9375rem) {
+        & {
+          background: transparent;
+        }
+        & [data-services-logistics-scroll-track] {
+          height: 1300svh;
+        }
+        & [data-services-logistics-viewport] {
+          z-index: 2;
+          background: var(--services-background);
+          overflow: clip;
+        }
+        & [data-services-logistics-paper] {
+          display: none;
+        }
+        & [data-services-logistics-editorial] {
+          top: 0;
+          background: transparent;
+          overflow: visible;
+        }
+        & [data-services-logistics-ribbon] {
+          top: 0;
+          display: block;
+          width: 66vw;
+          padding-top: 0;
+          transform: translate(29vw, 14svh);
+        }
+        & [data-services-logistics-intro] {
+          width: 100%;
+          display: block;
+        }
+        & [data-services-logistics-intro] h2 {
+          font-size: var(--services-intro-h2-size-2);
+          line-height: var(--ocean-heading-line-height);
+          overflow-wrap: normal;
+        }
+        & [data-services-logistics-summary] {
+          font-size: var(--services-summary-size-2);
+          line-height: var(--ocean-hero-line-height);
+          margin-top: 1.75rem;
+          width: 100%;
+          transform: none;
+        }
+        & [data-services-logistics-metrics] {
+          width: 100%;
+          margin-top: 3.25rem;
+        }
+        & [data-services-logistics-list] {
+          display: block;
+          gap: 0;
+        }
+        & [data-services-logistics-item] {
+          width: 100%;
+          padding: 0;
+          margin-bottom: 5rem;
+        }
+        & [data-services-logistics-item]:last-child {
+          margin-bottom: 0;
+        }
+        & [data-services-logistics-item]:not(:last-child)::after {
+          top: auto;
+          bottom: -2.5rem;
+          left: 0;
+          right: 0;
+          width: auto;
+          height: 0.0625rem;
+        }
+        & [data-services-logistics-card] .card_visual {
+          height: auto;
+          aspect-ratio: 3/2;
+          object-fit: cover;
+          margin-bottom: 1.125rem;
+          border-radius: 0;
+        }
+        & [data-services-logistics-item] h3 {
+          font-size: var(--services-item-h3-size);
+          line-height: var(--ocean-about-statement-line-height-3);
+          margin-bottom: 0.75rem;
+        }
+        & [data-services-logistics-item] p {
+          font-size: var(--services-summary-size-2);
+          line-height: var(--ocean-hero-line-height);
+        }
+      }
+    }
+    [data-services-logistics-wrap] {
+      @media (max-height: 32.4375rem) and (min-width: 48rem) {
+        & [data-services-logistics-item] {
+          width: min(48vw, 78svh);
+        }
+        & [data-services-logistics-card] .card_visual {
+          height: 20svh;
+          margin-bottom: 0.75rem;
+        }
+        & [data-services-logistics-item] h3 {
+          font-size: var(--services-item-h3-size-2);
+          margin-bottom: 0.625rem;
+        }
+        & [data-services-logistics-item] p {
+          font-size: var(--ocean-about-label-size-2);
+          line-height: var(--line-height-large);
+        }
+        & [data-services-logistics-intro] h2 {
+          font-size: var(--services-intro-h2-size-3);
+        }
+        & [data-services-logistics-summary] {
+          font-size: var(--services-summary-size-3);
+        }
+      }
+    }
+  }
+</style>
+    </Section>
+    <Section
+      data-journey-desert
+      data-journey-desert-wrap
+      data-asset-base={logisticsAssets}
+      data-quality="auto"
+      data-debug="false"
+      data-mobile-textures="true"
+      data-scroll-entry="true"
+      aria-label="Aerial desert highway and Why Us. Scroll down to continue the journey; scroll up to reverse it."
+      theme="light"
+      paddingTop="none"
+      paddingBottom="none"
+      gap="0"
+    >
+        <ContentWrapper data-scene-container data-journey-desert-viewport data-viewport>
+          <canvas
+            data-scene
+            role="img"
+            aria-label="A silver logistics tanker on a desert highway, seen directly from above. The view continuously pulls away, then rises through clouds to white as you scroll."
+          />
+          <Section
+            data-journey-desert-us
+            paddingTop="none"
+            paddingBottom="none"
+            gap="0"
+            aria-label="Why us"
+            aria-hidden="true"
+          >
+            <ContentWrapper tag="header" data-scene-container id="why-us" data-journey-desert-intro aria-hidden="true">
+              <Paragraph data-journey-desert-eyebrow>Why us</Paragraph>
+              <Heading tag="h2" variant="h1">
+                Fuel supply that
+                <br />
+                works as hard
+                <br />
+                as you do
+              </Heading>
+            </ContentWrapper>
+            <ContentWrapper tag="article" data-scene-container
+              data-journey-desert-point data-journey-desert-point-one
+              aria-hidden="true"
+            >
+              <span data-journey-desert-point-number aria-hidden="true">
+                01
+              </span>
+              <Heading tag="h3" variant="h5">
+                One point
+                <br />
+                of contact
+              </Heading>
+              <Paragraph>
+                One team coordinates your fuel enquiry, quote, documentation
+                and delivery.
+              </Paragraph>
+            </ContentWrapper>
+            <ContentWrapper tag="article" data-scene-container
+              data-journey-desert-point data-journey-desert-point-two
+              aria-hidden="true"
+            >
+              <span data-journey-desert-point-number aria-hidden="true">
+                02
+              </span>
+              <Heading tag="h3" variant="h5">
+                Uae supply
+                <br />
+                network
+              </Heading>
+              <Paragraph>
+                Supply points in Ras Al Khaimah and Fujairah connect fuel
+                deliveries with ports and customers across the UAE.
+              </Paragraph>
+            </ContentWrapper>
+            <ContentWrapper tag="article" data-scene-container
+              data-journey-desert-point data-journey-desert-point-three
+              aria-hidden="true"
+            >
+              <span data-journey-desert-point-number aria-hidden="true">
+                03
+              </span>
+              <Heading tag="h3" variant="h5">
+                Careful handling
+                <br />
+                at every step
+              </Heading>
+              <Paragraph>
+                Trained crews, maintained equipment and delivery checks
+                support safe petroleum handling on land and at sea.
+              </Paragraph>
+            </ContentWrapper>
+            <ContentWrapper tag="article" data-scene-container
+              data-journey-desert-point data-journey-desert-point-four
+              aria-hidden="true"
+            >
+              <span data-journey-desert-point-number aria-hidden="true">
+                04
+              </span>
+              <Heading tag="h3" variant="h5">
+                Competitive,
+                <br />
+                transparent pricing
+              </Heading>
+              <Paragraph>
+                Understand the cost upfront, with straightforward rates and
+                sales support at every stage.
+              </Paragraph>
+            </ContentWrapper>
+            <ContentWrapper tag="article" data-scene-container
+              data-journey-desert-point data-journey-desert-point-five
+              aria-hidden="true"
+            >
+              <span data-journey-desert-point-number aria-hidden="true">
+                05
+              </span>
+              <Heading tag="h3" variant="h5">
+                Fast issue resolution
+              </Heading>
+              <Paragraph>
+                When plans change, the team responds quickly and takes ownership
+                of keeping your delivery on schedule.
+              </Paragraph>
+            </ContentWrapper>
+          </Section>
+        </ContentWrapper>
+
+<script>
+  import { mountDubaiLogistics } from "@/features/yezfuel/experience/main.js";
+
+  let desertRoot: HTMLElement | undefined;
+  let desertController: ReturnType<typeof mountDubaiLogistics> | undefined;
+
+  function mountDesertSection() {
+    const section = document.querySelector<HTMLElement>("[data-journey-desert]");
+    if (!section || section === desertRoot) return;
+    desertController?.destroy();
+    desertRoot = section;
+
+    const start = () => {
+      const quality = section.dataset.quality;
+      desertController = mountDubaiLogistics(section, {
+        assetBase: section.dataset.assetBase,
+        quality: quality === "desktop" || quality === "mobile" ? quality : "auto",
+        debug: section.dataset.debug === "true",
+        mobileTextures: section.dataset.mobileTextures !== "false",
+        onContextRestored: () => {
+          desertController?.destroy();
+          if (section.isConnected) start();
+        },
+      });
+    };
+    start();
+  }
+
+  mountDesertSection();
+  document.addEventListener("astro:page-load", mountDesertSection);
+  document.addEventListener("astro:before-swap", () => {
+    desertController?.destroy();
+    desertController = undefined;
+    desertRoot = undefined;
+  });
+</script>
+<style is:global>
+  @layer components {
+    [data-journey-desert-wrap] {
+      display: block;
+      position: relative;
+      width: 100%;
+      background: var(--light-100);
+      color: #fffdf7;
+      font-family: var(--font-site);
+      color-scheme: light;
+    }
+    [data-journey-desert-wrap],
+    [data-journey-desert-wrap] * {
+      box-sizing: border-box;
+    }
+    [data-journey-desert-wrap] :is(h1, h2, p) {
+      font-family: inherit;
+      color: inherit;
+    }
+    [data-journey-desert-wrap]
+      :is([data-journey-desert-us], [data-journey-desert-intro], [data-journey-desert-point]) {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+    }
+    [data-journey-desert-wrap] {
+      height: 1500svh;
+    }
+    [data-journey-desert-wrap] [data-journey-desert-viewport] {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: 100svh;
+      overflow: hidden;
+      background: var(--light-100);
+    }
+    [data-journey-desert-wrap] [data-scene] {
+      display: block;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+    }
+    [data-journey-desert-wrap] [data-scene][data-ready="true"] {
+      opacity: 1;
+    }
+    [data-journey-desert-wrap]
+      [data-scene]:not([data-ready="true"])
+      + [data-journey-desert-us] {
+      opacity: 0;
+    }
+    [data-journey-desert-wrap] [data-journey-desert-us] {
+      position: absolute;
+      inset: 0;
+      color: inherit;
+      visibility: visible;
+      pointer-events: none;
+      --readability: 0;
+    }
+    [data-journey-desert-wrap] [data-journey-desert-us] > .container {
+      display: contents;
+    }
+    [data-journey-desert-wrap] [data-journey-desert-us]::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: calc(var(--readability) * 0.17);
+      background: #201e1a;
+      pointer-events: none;
+    }
+    [data-journey-desert-wrap] [data-journey-desert-intro],
+    [data-journey-desert-wrap] [data-journey-desert-point] {
+      display: block;
+      position: absolute;
+      top: 0;
+      transform: translateY(120vh);
+      will-change: transform;
+    }
+    [data-journey-desert-wrap] [data-journey-desert-intro] {
+      left: 25%;
+      width: 50%;
+      text-align: center;
+      will-change: transform, opacity, filter;
+    }
+    [data-journey-desert-wrap] [data-journey-desert-point-number],
+    [data-journey-desert-wrap] [data-journey-desert-point] h3,
+    [data-journey-desert-wrap] [data-journey-desert-point] p {
+      will-change: transform;
+    }
+    [data-journey-desert-wrap] [data-journey-desert-eyebrow] {
+      margin: 0 0 1.125rem;
+      font-size: var(--ocean-hero-size-3);
+      line-height: var(--line-height-large);
+      font-weight: var(--primary-medium);
+      letter-spacing: var(--eyebrow-letter-spacing);
+    }
+    [data-journey-desert-wrap] [data-journey-desert-intro] h2 {
+      font-size: var(--why-intro-h2-size);
+      font-weight: var(--primary-medium);
+      line-height: var(--why-intro-h2-line-height);
+      letter-spacing: var(--why-intro-h2-letter-spacing);
+      margin: 0;
+      text-wrap: balance;
+      text-shadow: 0 0.125rem 1.375rem #29251e22;
+    }
+    [data-journey-desert-wrap] [data-journey-desert-point] {
+      width: 23%;
+      max-width: 20.625rem;
+      text-wrap: balance;
+      text-shadow: 0 0.0625rem 0.75rem #30241945;
+    }
+    [data-journey-desert-wrap] [data-journey-desert-point-one],
+    [data-journey-desert-wrap] [data-journey-desert-point-three] {
+      right: 59%;
+      text-align: right;
+    }
+    [data-journey-desert-wrap] [data-journey-desert-point-two],
+    [data-journey-desert-wrap] [data-journey-desert-point-four] {
+      left: 59%;
+      text-align: left;
+    }
+    [data-journey-desert-wrap] [data-journey-desert-point-five] {
+      left: 36%;
+      width: 28%;
+      max-width: none;
+      text-align: center;
+    }
+    [data-journey-desert-wrap] [data-journey-desert-point-number] {
+      font-family: var(--font-site);
+      font-size: var(--ocean-hero-size-3);
+      letter-spacing: var(--point-number-letter-spacing);
+      display: block;
+      margin-bottom: 0.8125rem;
+      color: #fffcf2bb;
+    }
+    [data-journey-desert-wrap] [data-journey-desert-point] h3 {
+      font-size: var(--why-point-h3-size);
+      line-height: var(--why-point-h3-line-height);
+      letter-spacing: var(--why-point-h3-letter-spacing);
+      font-weight: var(--primary-medium);
+      margin: 0 0 0.8125rem;
+    }
+    [data-journey-desert-wrap] [data-journey-desert-point] p {
+      font-size: var(--why-point-p-size);
+      line-height: var(--why-point-p-line-height);
+      letter-spacing: var(--why-point-p-letter-spacing);
+      margin: 0;
+      color: #fffcf2e6;
+    }
+    [data-journey-desert-wrap] {
+      @media (max-width: 47.5rem) {
+        & [data-journey-desert-intro] {
+          left: 8%;
+          width: 84%;
+        }
+        & [data-journey-desert-intro] h2 {
+          font-size: var(--why-intro-h2-size-2);
+        }
+        & [data-journey-desert-eyebrow] {
+          font-size: var(--ocean-hero-size-2);
+          margin-bottom: 0.875rem;
+        }
+        & [data-journey-desert-point] {
+          width: 34%;
+        }
+        & [data-journey-desert-point-one],
+        & [data-journey-desert-point-three] {
+          right: 60%;
+        }
+        & [data-journey-desert-point-two],
+        & [data-journey-desert-point-four] {
+          left: 60%;
+        }
+        & [data-journey-desert-point-five] {
+          left: 21%;
+          width: 58%;
+        }
+        & [data-journey-desert-point-number] {
+          font-size: var(--ocean-hero-size-2);
+          margin-bottom: 0.625rem;
+        }
+        & [data-journey-desert-point] h3 {
+          font-size: var(--why-point-h3-size-2);
+          line-height: var(--ocean-heading-line-height);
+          margin-bottom: 0.625rem;
+        }
+        & [data-journey-desert-point] p {
+          font-size: var(--why-point-p-size-2);
+          line-height: var(--ocean-hero-line-height);
+        }
+      }
+    }
+    [data-journey-desert-wrap] {
+      @media (max-height: 38.75rem) and (min-width: 47.5625rem) {
+        & [data-journey-desert-intro] {
+          width: 44%;
+          left: 28%;
+        }
+        & [data-journey-desert-intro] h2 {
+          font-size: var(--why-intro-h2-size-3);
+        }
+        & [data-journey-desert-point-number] {
+          margin-bottom: 0.375rem;
+        }
+        & [data-journey-desert-point] h3 {
+          font-size: var(--why-point-h3-size-3);
+          margin-bottom: 0.4375rem;
+        }
+        & [data-journey-desert-point] p {
+          font-size: var(--ocean-hero-size);
+          line-height: var(--services-item-p-line-height);
+        }
+      }
+    }
+    [data-journey-desert-wrap] [data-journey-desert-viewport] {
+      opacity: 0;
+      transition: opacity 0.18s linear;
+    }
+    [data-journey-desert-wrap][data-state="ready"] [data-journey-desert-viewport] {
+      opacity: 1;
+    }
+    [data-journey-desert-wrap] {
+      @media (prefers-reduced-motion: reduce) {
+        & [data-journey-desert-viewport] {
+          transition: none;
+        }
+      }
+    }
+  }
+</style>
+    </Section>
+    <Section
+      data-partners-trust
+      data-partners-trust-wrap
+      id="trust"
+      aria-labelledby="trust-heading"
+      theme="light"
+      paddingTop="none"
+      paddingBottom="none"
+      gap="0"
+      style="--background: var(--light-100)"
+    >
+        <svg
+          data-partners-trust-filters
+          aria-hidden="true"
+          width="0"
+          height="0"
+        >
+          <defs>
+            <filter
+              id="trust-clear-background"
+              color-interpolation-filters="sRGB"
+            >
+              <feComponentTransfer in="SourceGraphic" result="key">
+                <feFuncR type="discrete" tableValues={backgroundKey[0]} />
+                <feFuncG type="discrete" tableValues={backgroundKey[1]} />
+                <feFuncB type="discrete" tableValues={backgroundKey[2]} />
+              </feComponentTransfer>
+              <feColorMatrix
+                in="key"
+                type="matrix"
+                values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1 0 0 0 0"
+                result="red-key"
+              />
+              <feColorMatrix
+                in="key"
+                type="matrix"
+                values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 1 0 0 0"
+                result="green-key"
+              />
+              <feColorMatrix
+                in="key"
+                type="matrix"
+                values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 1 0 0"
+                result="blue-key"
+              />
+              <feComposite
+                in="red-key"
+                in2="green-key"
+                operator="in"
+                result="neutral-key"
+              />
+              <feComposite
+                in="neutral-key"
+                in2="blue-key"
+                operator="in"
+                result="background-key"
+              />
+              <feComposite
+                in="SourceGraphic"
+                in2="background-key"
+                operator="out"
+              />
+            </filter>
+          </defs>
+        </svg>
+        <ContentWrapper class="min-height-screen" data-scene-container data-partners-trust-stage>
+          <ContentWrapper data-partners-trust-content>
+            <ContentWrapper data-scene-container data-partners-trust-heading style="padding-inline: 1.25rem">
+              <Heading tag="h2" variant="h2" id="trust-heading" style="--h2: clamp(2.5rem, 4.1667vw, 5rem); --h2-font-weight: var(--primary-regular); --h2-line-height: 1; --h2-letter-spacing: -0.02em; --h2-margin-top: 0; --h2-margin-bottom: 0; color: var(--brand-400)">
+                Built on trust<br />and execution
+              </Heading>
+            </ContentWrapper>
+            <ContentWrapper data-scene-container data-partners-trust-carousel role="region" tabindex="0" aria-label="Partners and organizations. Hover or focus to pause.">
+              <ContentWrapper data-scene-container data-partners-trust-carousel-wrapper>
+                {[0, 1, 2].map((copy) => (
+                  <ul data-partners-trust-carousel-list aria-hidden={copy > 0 ? "true" : undefined}>
+                    {partners.map((partner) => (
+                      <li data-partners-trust-carousel-item>
+                        <ContentWrapper tag="article" data-scene-container data-partners-trust-card>
+                          <Paragraph data-partners-trust-name>
+                            {partner.name}<br />
+                            <span data-partners-trust-sector>{partner.sector}</span>
+                          </Paragraph>
+                          <span data-partners-trust-line aria-hidden="true" />
+                          <ContentWrapper data-scene-container data-partners-trust-image>
+                            <svg data-partners-trust-logo viewBox={partner.crop} role="img" aria-label={partner.name}>
+                              <image href={partner.artwork ?? artwork} width={partner.width ?? 1778} height={partner.height ?? 1126} />
+                            </svg>
+                          </ContentWrapper>
+                        </ContentWrapper>
+                      </li>
+                    ))}
+                  </ul>
+                ))}
+              </ContentWrapper>
+            </ContentWrapper>
+          </ContentWrapper>
+        </ContentWrapper>
+        <canvas data-partners-trust-handoff aria-hidden="true" />
+
+<script>
+  import { mountTrustReveal } from "@/features/yezfuel/trust/reveal.js";
+
+  let trustRoot: HTMLElement | undefined;
+  let disposeTrust: ReturnType<typeof mountTrustReveal> | undefined;
+
+  function mountTrustSection() {
+    const section = document.querySelector<HTMLElement>("[data-partners-trust]");
+    if (!section || section === trustRoot) return;
+    disposeTrust?.();
+    trustRoot = section;
+    disposeTrust = mountTrustReveal(section);
+  }
+
+  mountTrustSection();
+  document.addEventListener("astro:page-load", mountTrustSection);
+  document.addEventListener("astro:before-swap", () => {
+    disposeTrust?.();
+    disposeTrust = undefined;
+    trustRoot = undefined;
+  });
+</script>
+<style is:global>
+  @layer components {
+    [data-partners-trust-wrap] {
+      display: block;
+      isolation: isolate;
+    }
+    [data-partners-trust-wrap][data-ready] {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      background: transparent;
+      pointer-events: none;
+    }
+    [data-partners-trust-stage] {
+      padding: 1.25rem 0 0;
+      overflow: clip;
+      display: flex;
+      align-items: flex-start;
+    }
+    [data-partners-trust-wrap][data-ready] [data-partners-trust-stage] {
+      background: var(--light-100);
+      mask-image: linear-gradient(
+        var(--trust-wipe-direction, 90deg),
+        #000 calc(var(--trust-edge, 0) * 112% - 12%),
+        transparent calc(var(--trust-edge, 0) * 112%)
+      );
+      opacity: var(--trust-paper-opacity, 1);
+    }
+    [data-partners-trust-wrap][data-interactive] [data-partners-trust-content] {
+      pointer-events: auto;
+    }
+    [data-partners-trust-handoff] {
+      display: none;
+    }
+    [data-partners-trust-wrap][data-ready] [data-partners-trust-handoff] {
+      display: block;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100svh;
+      pointer-events: none;
+    }
+    [data-partners-trust-content] {
+      --_alignment: stretch;
+    }
+    [data-partners-trust-wrap][data-ready] [data-partners-trust-content] {
+      opacity: var(--trust-opacity, 0);
+      filter: blur(var(--trust-blur, 0.5rem));
+    }
+    [data-partners-trust-filters] {
+      position: absolute;
+      pointer-events: none;
+    }
+    [data-partners-trust-carousel] {
+      display: flex;
+      overflow: clip;
+      padding: clamp(5rem, 12.5vw, 11.25rem) 1.25rem;
+      outline-offset: -0.25rem;
+    }
+    [data-partners-trust-carousel-wrapper] {
+      display: flex;
+      flex-direction: row;
+      width: max-content;
+    }
+    [data-partners-trust-carousel-list] {
+      display: flex;
+      flex-shrink: 0;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      animation: partners-trust-loop 15s linear infinite;
+    }
+    [data-partners-trust-carousel-item] {
+      flex-shrink: 0;
+      width: clamp(17.5rem, 25vw, 36.25rem);
+      margin-right: 1.25rem;
+    }
+    [data-partners-trust-card] {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      padding: 1.25rem;
+      aspect-ratio: 360 / 420;
+      border-radius: 0.3125rem;
+      overflow: hidden;
+      background: color-mix(in srgb, var(--brand-400) 5%, transparent);
+      color: var(--brand-400);
+    }
+    [data-partners-trust-name] {
+      margin: 0 0 0.8125rem;
+      font-size: 0.8125rem;
+      line-height: 1rem;
+      letter-spacing: 0;
+    }
+    [data-partners-trust-sector] {
+      color: color-mix(in srgb, var(--brand-400) 50%, transparent);
+    }
+    [data-partners-trust-line] {
+      display: block;
+      height: 0.625rem;
+      flex-shrink: 0;
+      margin-top: 1.5625rem;
+      border: var(--border-width) solid color-mix(in srgb, var(--brand-400) 20%, transparent);
+      border-bottom: 0;
+      border-radius: 0.25rem 0.25rem 0 0;
+    }
+    [data-partners-trust-image] {
+      display: flex;
+      flex: 1;
+      align-items: center;
+      justify-content: center;
+    }
+    [data-partners-trust-logo] {
+      display: block;
+      width: 50%;
+      height: 10rem;
+      overflow: hidden;
+      filter: url(#trust-clear-background) grayscale(1);
+    }
+    [data-partners-trust-carousel]:hover [data-partners-trust-carousel-list],
+    [data-partners-trust-carousel]:focus-within [data-partners-trust-carousel-list] {
+      animation-play-state: paused;
+    }
+    [data-partners-trust-wrap] {
+      @media (width < 48rem) {
+        & [data-partners-trust-carousel] {
+          padding-block: 5rem 2.5rem;
+        }
+        & [data-partners-trust-carousel-item] {
+          width: 15rem;
+          margin-right: 0.625rem;
+        }
+        & [data-partners-trust-line] {
+          margin-top: 0.9375rem;
+        }
+        & [data-partners-trust-logo] {
+          height: 8rem;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        & [data-partners-trust-carousel] {
+          overflow-x: auto;
+        }
+        & [data-partners-trust-carousel-list] {
+          animation: none;
+        }
+        & [data-partners-trust-carousel-list][aria-hidden="true"] {
+          display: none;
+        }
+        &[data-ready] [data-partners-trust-content] {
+          filter: none;
+        }
+      }
+    }
+    @keyframes partners-trust-loop {
+      to { transform: translateX(-100%); }
+    }
+  }
+</style>
+<style is:global>
+    @layer components {
+      [data-journey-logistics] {
+        display: block;
+        position: relative;
+        background: var(--brand-500);
+      }
+      [data-journey-logistics] > div {
+        all: unset;
+        display: contents;
+      }
+      [data-journey-logistics] [data-scene-container] > div {
+        all: unset;
+        display: contents;
+      }
+      [data-journey-services] > .container,
+      [data-journey-desert] > .container,
+      [data-partners-trust] > .container {
+        display: contents;
+      }
+      [data-journey-logistics] [data-journey-desert-wrap] [data-journey-desert-viewport] {
+        transition: none;
+      }
+      [data-journey-logistics][data-journey-ready] {
+        display: grid;
+        --_gap-size: 0rem;
+        grid-template-rows: 1fr;
+        height: calc(var(--journey-screens) * 100svh + var(--journey-tail-height, 0rem));
+      }
+      [data-journey-logistics][data-journey-ready] > div > :is([data-journey-services], [data-journey-desert], [data-partners-trust]) {
+        grid-area: 1 / 1;
+        align-self: start;
+        position: sticky;
+        top: 0;
+        width: 100%;
+        height: calc(100svh + var(--journey-tail-height, 0rem)) !important;
+        overflow: hidden;
+        isolation: isolate;
+        background: transparent;
+      }
+      [data-journey-logistics][data-journey-ready] > div > [data-journey-services] {
+        z-index: 2;
+        pointer-events: none;
+      }
+      [data-journey-logistics][data-journey-ready] > div > [data-journey-desert] {
+        z-index: 1;
+      }
+      [data-journey-logistics][data-journey-ready] > div > [data-partners-trust] {
+        z-index: 3;
+        pointer-events: none;
+      }
+      [data-journey-logistics][data-journey-ready] [data-services-logistics-scroll-track] {
+        height: 100%;
+      }
+      [data-journey-logistics][data-journey-ready] [data-services-logistics-viewport],
+      [data-journey-logistics][data-journey-ready] [data-journey-desert-wrap] [data-journey-desert-viewport] {
+        position: absolute;
+        inset: 0;
+        will-change: transform;
+      }
+      [data-journey-logistics][data-journey-ready] [data-journey-desert-wrap] [data-journey-desert-viewport] {
+        transform: translate3d(0, var(--desert-entry-y, 100svh), 0);
+      }
+      @media (max-width: 47.9375rem) {
+        [data-journey-logistics][data-journey-ready] [data-journey-desert-wrap] [data-journey-desert-viewport] {
+          transform: none;
+        }
+      }
+    }
+  </style>
+    </Section>
+  </ContentWrapper>
   <!-- Enquiries -->
-  <ContactMain />
+  <Section
+    id="contact"
+    data-contact-main
+    role="region"
+    aria-labelledby="contact-heading"
+    tabindex="-1"
+    data-endpoint={contact.endpoint}
+    data-email={contact.email}
+    theme="light"
+    paddingTop="none"
+    paddingBottom="none"
+    gap="0"
+    containerClass="display-contents"
+    style="--background: var(--light-100); --text: var(--brand-400); padding: 1.25rem"
+  >
+    <ContentWrapper data-contact-content class="gap-0" column1Class="display-contents">
+      <Heading
+        tag="h2"
+        variant="h1"
+        id="contact-heading"
+        data-contact-reveal
+        style="--h1: clamp(3.25rem, 6vw, 7rem); --h1-font-weight: var(--primary-regular); --h1-line-height: 0.92; --h1-letter-spacing: -0.02em; --h1-margin-top: 0; --h1-margin-bottom: 0"
+      >Request<br />a quote</Heading>
+      <ContentWrapper variant="columns" data-contact-layout style="column-gap: 1.25rem; row-gap: 4rem">
+        <ContentWrapper data-contact-intro data-contact-reveal class="gap-0" style="min-width: 0; padding-inline-end: var(--contact-intro-inset, 2rem); font-size: 1.375rem; line-height: 1.5">
+          <Paragraph maxWidth={30}>
+            {contact.email
+              ? "For fuel enquiries, contact our team at"
+              : "Talk to our fuel experts. Tell us how we can help your business."}
+          </Paragraph>
+          {contact.email && (
+            <ContentWrapper tag="address" data-contact-details column1Class="gap-3" style="--space-3: 1rem; font-style: normal; overflow-wrap: anywhere">
+              <a href={`mailto:${contact.email}`}>{contact.email}</a>
+              <a href={`tel:${contact.phone.replace(/[^+\d]/g, "")}`}>
+                {contact.phone}
+              </a>
+              <span>Barsha Heights, Dubai, UAE</span>
+            </ContentWrapper>
+          )}
+        </ContentWrapper>
+        <Fragment slot="column2">
+          <Form
+            name="fuel-enquiry"
+            enhance={false}
+            fieldsClass="gap-0"
+            id="enquiry-form"
+            aria-label="Request a quote"
+            method="post"
+            action={contact.endpoint || undefined}
+          >
+            <Paragraph data-contact-subtitle>Request a quote</Paragraph>
+            <ContentWrapper data-contact-form-inner column1Class="display-contents">
+              {[
+                { name: "firstName", label: "First Name", variant: "first-name" as const, id: "contact-first-name" },
+                { name: "lastName", label: "Last Name", variant: "last-name" as const, id: "contact-last-name" },
+              ].map((field) => (
+                <ContentWrapper data-contact-field class="gap-0" column1Class="display-contents">
+                  <Input {...field} class="contact-main_input" placeholder=" " maxlength={60} required aria-describedby={`${field.id}-error`} />
+                  <span data-contact-error id={`${field.id}-error`} />
+                </ContentWrapper>
+              ))}
+              <ContentWrapper data-contact-field class="gap-0" column1Class="display-contents">
+                <Input class="contact-main_input" name="phone" id="contact-phone" variant="phone" label="Phone Number" placeholder="+971 50 000 0000" maxlength={26} required aria-describedby="contact-phone-error" />
+                <span data-contact-error id="contact-phone-error" />
+              </ContentWrapper>
+              <ContentWrapper data-contact-field class="gap-0" column1Class="display-contents">
+                <Input class="contact-main_input" name="email" id="contact-email" variant="email" label="E-mail" placeholder=" " maxlength={254} required aria-describedby="contact-email-error" />
+                <span data-contact-error id="contact-email-error" />
+              </ContentWrapper>
+              <ContentWrapper data-contact-field data-contact-full class="gap-0" column1Class="display-contents">
+                <Input class="contact-main_input" name="company" id="contact-company" label="Company Name" placeholder=" " autocomplete="organization" maxlength={100} required aria-describedby="contact-company-error" />
+                <span data-contact-error id="contact-company-error" />
+              </ContentWrapper>
+              <ContentWrapper data-contact-field class="gap-0" column1Class="display-contents">
+                <Select class="contact-main_input" name="location" id="contact-location" label="Region of Operations" placeholder="Select a region" options={contactRegions} />
+              </ContentWrapper>
+              <ContentWrapper data-contact-field class="gap-0" column1Class="display-contents">
+                <Select class="contact-main_input" name="service" id="contact-service" label="Service Type" placeholder="Select a service" options={contactServices} required aria-describedby="contact-service-error" />
+                <span data-contact-error id="contact-service-error" />
+              </ContentWrapper>
+              <ContentWrapper data-contact-field data-contact-full class="gap-0" column1Class="display-contents">
+                <Textarea class="contact-main_input" name="message" id="contact-message" label="Comment" placeholder="How can we help you?" minLines={4} maxlength={2000} aria-describedby="contact-message-error" />
+                <span data-contact-error id="contact-message-error" />
+              </ContentWrapper>
+            </ContentWrapper>
+            <input type="hidden" name="requestDemo" value="true" />
+            <input type="hidden" name="enquiryType" value="Request a quote" />
+            <ContentWrapper class="sr-only" aria-hidden="true">
+              <label for="contact-website">Leave this field empty</label>
+              <input id="contact-website" name="website" tabindex="-1" autocomplete="off" />
+            </ContentWrapper>
+            <ContentWrapper variant="auto-width" data-contact-footer style="column-gap: 2rem; row-gap: 2rem; align-items: center; margin-top: 3.75rem">
+              <Paragraph maxWidth={40} data-contact-agreement style="font-size: 0.8125rem; line-height: 1rem; color: var(--contact-muted); margin: 0">
+                {contact.privacyHref
+                  ? <>By clicking Submit you agree to our <a href={contact.privacyHref} style="color: var(--brand-400)">Privacy Policy</a> terms.</>
+                  : "We’ll use these details to respond to your enquiry."}
+              </Paragraph>
+              <Button slot="column2" data-contact-submit type="submit" disabled style="--button-background-hover: var(--brand-400); --button-border-hover: var(--brand-400); padding-inline: 1.5rem; flex-shrink: 0; min-height: 2.75rem; border-radius: var(--radius-round); font: var(--primary-regular) 0.875rem/var(--line-height-small) var(--font-site); white-space: nowrap"><span data-submit-label>Submit</span></Button>
+            </ContentWrapper>
+            <p data-contact-status role="status" aria-live="polite" aria-atomic="true" style="margin: 1.5rem 0 0; font-size: 0.875rem" hidden />
+            <noscript>Please enable JavaScript to use the enquiry form.</noscript>
+          </Form>
+        </Fragment>
+      </ContentWrapper>
+    </ContentWrapper>
+    <script>
+      import { mountContact } from "@/features/yezfuel/contact/main.js";
+
+      let contactRoot: HTMLElement | undefined;
+      let disposeContact: ReturnType<typeof mountContact> | undefined;
+
+      function mountContactSection() {
+        const section = document.querySelector<HTMLElement>("[data-contact-main]");
+        if (!section || section === contactRoot) return;
+        disposeContact?.();
+        contactRoot = section;
+        disposeContact = mountContact(section);
+      }
+
+      mountContactSection();
+      document.addEventListener("astro:page-load", mountContactSection);
+      document.addEventListener("astro:before-swap", () => {
+        disposeContact?.();
+        disposeContact = undefined;
+        contactRoot = undefined;
+      });
+    </script>
+    <style is:global>
+      @layer components {
+        [data-contact-main]::before {
+          content: "";
+          position: absolute;
+          inset: 0 1.25rem auto;
+          height: 0.625rem;
+          border: var(--border-width) solid color-mix(in srgb, var(--brand-400) 20%, transparent);
+          border-bottom: 0;
+          border-radius: 0.25rem 0.25rem 0 0;
+          pointer-events: none;
+        }
+        [data-contact-layout] {
+          padding-block: 11.25rem;
+        }
+        [data-contact-layout] > :first-child {
+          align-self: start;
+        }
+        [data-contact-intro] > div {
+          gap: 1.75rem;
+        }
+        [data-contact-intro] .text {
+          margin: 0;
+        }
+        [data-contact-intro] a {
+          color: inherit;
+          text-underline-offset: 0.2em;
+        }
+        [data-contact-subtitle] {
+          margin: 0 0 5rem;
+          font-size: 0.8125rem;
+          line-height: 1rem;
+        }
+        [data-contact-form-inner] {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 1.25rem;
+        }
+        [data-contact-field] {
+          min-width: 0;
+          position: relative;
+        }
+        [data-contact-full] {
+          grid-column: 1 / -1;
+        }
+        .contact-main_input {
+          display: flex;
+          flex-direction: column;
+          gap: 0;
+          position: relative;
+          background: var(--contact-field-background);
+          border-radius: var(--contact-field-radius);
+          border: var(--border-width) solid transparent;
+          padding: 0.5rem 0.875rem;
+          min-height: 3.5rem;
+        }
+        .contact-main_input:focus-within { border-color: var(--brand-400); }
+        .contact-main_input .field-label { color: var(--brand-400); font-size: 0.6875rem; line-height: 1rem; font-weight: var(--primary-regular); }
+        .contact-main_input .field-star { color: var(--contact-required); }
+        .contact-main_input .field-control { width: 100%; min-width: 0; min-height: 1.375rem; height: auto; padding: 0; background: transparent; border: 0; border-radius: 0; box-shadow: none; outline: none; color: var(--brand-400); font-family: inherit; font-size: 0.8125rem; line-height: 1.375rem; }
+        .contact-main_input .field-control::placeholder { color: var(--contact-placeholder); }
+        .contact-main_input .form-select_mark { width: 0.5rem; height: 0.5rem; color: var(--brand-400); }
+        .contact-main_input textarea.field-control { min-height: 7rem; resize: vertical; }
+        [data-contact-error] { display: block; color: var(--contact-error); font-size: 0.75rem; line-height: var(--line-height-large); }
+        [data-contact-error]:not(:empty) { margin-top: 0.375rem; }
+        .contact-main_input:has([aria-invalid="true"]) { border-color: var(--contact-error); }
+        [data-contact-submit]:disabled { cursor: wait; }
+        [data-contact-status][data-error] { color: var(--contact-error); }
+        @media (width < 64rem) {
+          [data-contact-layout] { padding-block: 5rem; }
+        }
+        @media (width < 48rem) {
+          [data-contact-intro] { --contact-intro-inset: 0; }
+          [data-contact-form-inner] { grid-template-columns: 1fr; }
+          [data-contact-subtitle] { margin-bottom: 2.5rem; }
+        }
+      }
+    </style>
+  </Section>
   <CursorProgress slot="overlay" />
 </BaseLayout>

@@ -9,36 +9,25 @@ import {heroComposition} from './composition.js';
 import {createEntrance} from '../animation/entrance.js';
 import {createWordExit} from '../animation/word-exit.js';
 import {createAboutReading} from '../animation/about-reading.js';
-const escapeHTML = (s) =>
-  String(s).replace(
-    /[&<>"']/g,
-    (c) =>
-      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
-        c
-      ],
-  );
+import {mountAboutVideo} from './about-video.js';
 export function mountOceanHero(root) {
-  const app = root.querySelector('.hero-ocean_app');
-  const headingElement = root.querySelector('.hero-ocean_heading');
-  const heading = headingElement.getAttribute('aria-label') || headingElement.textContent;
+  const headingElement = root.querySelector('[data-ocean-heading]');
+  const fallbackHeading = root.querySelector('[data-ocean-fallback-heading]');
+  if (fallbackHeading) fallbackHeading.textContent = headingElement.textContent.trim();
   const headingEntrance = createEntrance(headingElement);
   const headingExit = createWordExit(headingElement);
-  const paper = root.querySelector('.about-fuel_wrap');
+  const sequence = root.closest('[data-ocean-sequence]');
+  const paper = sequence.querySelector('[data-ocean-about]');
   const aboutReading = createAboutReading(paper);
+  const aboutVideo = mountAboutVideo(paper.querySelector('[data-about-video]'));
   const abort = new AbortController();
   const on = (target, type, callback, options = {}) =>
     target.addEventListener(type, callback, {...options, signal: abort.signal});
   let disposed = false, visible = root.getBoundingClientRect().bottom > 0;
-  app.innerHTML = `
-    <div id="stage" aria-hidden="true"><canvas id="ocean"></canvas></div>
-    <div id="loading" role="status" aria-label="Loading ocean environment"><div class="hero-ocean_progress" aria-hidden="true"><i></i></div></div>
-    <button id="skip" class="hero-ocean_skip hero-ocean_caption">Skip descent</button>
-    <div id="scroll-hint" aria-hidden="true"><span>↓</span></div>
-
-    <div id="fallback" hidden><h2 class="text-style-h1">${escapeHTML(heading)}</h2><p>The ocean view couldn’t load on this device. Scroll down to explore our fuel supply network.</p><button class="hero-ocean_action" id="retry"><span>Retry ocean view</span><i>↗</i></button></div>`;
-  const $ = (s) => root.querySelector(s),
-    canvas = $("#ocean"),
-    loading = $("#loading");
+  const $ = (selector) => root.querySelector(selector);
+  const canvas = $("#ocean"), loading = $("#loading"), skip = $("#skip");
+  loading.hidden = false;
+  skip.hidden = false;
   let viewportHeight = innerHeight, viewportWidth = innerWidth;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const state = {
@@ -64,7 +53,7 @@ export function mountOceanHero(root) {
   const measureAboutLayout = () => {
     if(disposed)return;
     const metrics = heroMetrics(viewportHeight, total, aboutLayout.offsetHeight);
-    root.style.setProperty('--about-layout-height', `${metrics.stageHeight}px`);
+    sequence.style.setProperty('--about-layout-height', `${metrics.stageHeight}px`);
     root.style.setProperty('--scroll-height', `${metrics.height}px`);
     documentTop = scrollY + root.getBoundingClientRect().top;
     sectionHeight = metrics.height;
@@ -87,7 +76,7 @@ export function mountOceanHero(root) {
   const sound = new Soundscape(null, {
     rememberPreference: false,
     statusElement: root,
-    tapTarget: root.querySelector('.hero-ocean_visuals'),
+    tapTarget: root.querySelector('[data-ocean-visuals]'),
     doc: audioDocument,
     diagnostics: new URLSearchParams(location.search).has("audio-debug"),
   });
@@ -109,11 +98,11 @@ export function mountOceanHero(root) {
     state.velocity = 0;
     root.classList.remove("intro-playing");
     readScroll();
-    $("#skip").hidden = true;
+    skip.hidden = true;
     root.dispatchEvent(new CustomEvent('ocean:arrived', {bubbles:true}));
   }
-  $("#skip").addEventListener("click", finishIntro);
-  $("#retry").addEventListener("click", () => location.reload());
+  on(skip, "click", finishIntro);
+  on($("#retry"), "click", () => location.reload());
   function readScroll() {
     const top = documentTop - smoothScrollPosition();
     if (!state.ready && state.autoplay && top < -1) {
@@ -207,7 +196,6 @@ export function mountOceanHero(root) {
     root.dataset.shipCenter = composition.center.toFixed(4);
     const veil = introVeilOpacity(state.introProgress);
     root.style.setProperty("--hero-ocean-veil-opacity", state.ready ? veil : 1);
-    loading.style.opacity = veil;
     loading.hidden = state.ready && veil === 0;
     $("#scroll-hint").style.opacity = state.ready && !state.autoplay
       ? Math.max(0, 1 - p * 3) : 0;
@@ -271,7 +259,7 @@ export function mountOceanHero(root) {
       if (disposed) return;
       scene = new OceanScene(canvas, (percent) => {
         if (disposed || state.failed) return;
-        $(".hero-ocean_progress i").style.transform = `scaleX(${percent / 100})`;
+        loading.value = percent;
       });
       await scene.init();
       if (disposed || state.failed) return;
@@ -279,7 +267,7 @@ export function mountOceanHero(root) {
       state.ready = true;
       if (!state.autoplay) {
         state.progress = state.target;
-        $("#skip").hidden = true;
+        skip.hidden = true;
         root.dispatchEvent(new CustomEvent('ocean:arrived', {bubbles:true}));
       }
       root.classList.remove("loading");
@@ -306,12 +294,19 @@ export function mountOceanHero(root) {
     disposed=true;abort.abort();visibility.disconnect();layoutObserver.disconnect();unsubscribeFrame?.();
     cancelAnimationFrame(startupFrame);
     sound.dispose();
-    headingEntrance.destroy();
     headingExit.destroy();
+    headingEntrance.destroy();
     aboutReading.destroy();
+    aboutVideo.destroy();
     scene?.dispose();
     root.style.removeProperty("--hero-ocean-veil-opacity");
-    app.replaceChildren();
+    sequence.style.removeProperty("--about-layout-height");
+    root.classList.remove("loading", "intro-playing", "fallback");
+    loading.classList.remove("loaded");
+    loading.hidden = true;
+    skip.hidden = true;
+    $("#fallback").hidden = true;
+    delete canvas.dataset.atmosphereReady;
   }};
 
 }

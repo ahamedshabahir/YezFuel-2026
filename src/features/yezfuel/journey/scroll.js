@@ -6,13 +6,13 @@ import {journeyPhases} from './continuation.js';
 // Neither layer changes its positioning mode at the internal section boundary.
 const journeys=new WeakMap();
 export function createJourneyScroll(root,phase,fallback){
- const journey=root.closest('.journey-logistics_wrap');
+ const journey=root.closest('[data-journey-logistics]');
  if(!journey)return fallback();
  let controller=journeys.get(journey);
  if(!controller){
   let disposed=false,last=0,disabled=false;
   const adapters=new Set(),subscribers=new Set();
-  const trustStage=journey.querySelector('.partners-trust_stage');
+  const trustStage=journey.querySelector('[data-partners-trust-stage]');
   let journeyWidth=journey.clientWidth;
   const size=()=>{
    journeyWidth=journey.clientWidth;
@@ -52,7 +52,7 @@ export function createJourneyScroll(root,phase,fallback){
   controller={adapters,subscribers,sync,get disabled(){return disabled},disable(){
    disabled=true;journey.removeAttribute('data-journey-ready');journey.style.removeProperty('--journey-screens');
    journey.style.removeProperty('--journey-tail-height');
-   for(const viewport of journey.querySelectorAll('.services-logistics_viewport,.journey-desert_viewport')){viewport.style.transform='';viewport.style.clipPath=''}
+   for(const viewport of journey.querySelectorAll('[data-services-logistics-viewport],[data-journey-desert-viewport]')){viewport.style.transform='';viewport.style.clipPath=''}
    journey.style.removeProperty('--desert-entry-y');
   },dispose(){
    disposed=true;unsubscribeFrame();master.dispose();pageObserver.disconnect();contentObserver?.disconnect();removeEventListener('resize',resize);

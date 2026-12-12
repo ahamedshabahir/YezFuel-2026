@@ -4,12 +4,12 @@ import {acquireTanker} from '../services/tanker-cache.js';
 import {trustTransition} from './transition.js';
 
 export function mountTrustReveal(root){
- const journey=root.closest('.journey-logistics_wrap');
+ const journey=root.closest('[data-journey-logistics]');
  if(!journey)return()=>{};
- const content=root.querySelector('.partners-trust_content');
- const canvas=root.querySelector('.partners-trust_handoff');
+ const content=root.querySelector('[data-partners-trust-content]');
+ const canvas=root.querySelector('[data-partners-trust-handoff]');
  const context=canvas.getContext('2d');
- const services=journey.querySelector('logistics-services-3d');
+ const services=journey.querySelector('[data-journey-services]');
  const mobile=services.dataset.quality==='mobile'||(services.dataset.quality!=='desktop'&&(innerWidth<700||navigator.hardwareConcurrency<5));
  const scroll=createJourneyScroll(root,'desert',()=>createScroll(root));
  let sprite,disposed=false,width=0,height=0,ratio=1,previous='',visible=true;

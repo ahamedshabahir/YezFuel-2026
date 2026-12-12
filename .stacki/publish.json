@@ -8,5 +8,13 @@
   },
   "buildScript": "build",
   "beforePublish": [],
-  "afterPublish": []
+  "afterPublish": [],
+  "publishedSite": {
+    "hosting": {
+      "provider": "netlify",
+      "siteId": "21178d58-b000-4d98-9161-5a6d3c9fbe1e"
+    },
+    "source": "discovered",
+    "url": "https://yezfuel-shabdesign.netlify.app"
+  }
 }

@@ -3,9 +3,9 @@ import {destinations} from './content.js';
 import {createScroll} from '../experience/scene/scroll.js';
 
 export function mountGlobalNetwork(root) {
- const sticky=root.querySelector('.network-global_stage'),earth=root.querySelector('.network-global_earth'),word=root.querySelector('.network-global_word');
- const cityMask=root.querySelector('.network-global_city-mask'),list=root.querySelector('.network-global_city-list'),items=[...list.children];
- const globeView=root.querySelector('.network-global_globe-view'),canvas=globeView.querySelector('canvas');
+ const sticky=root.querySelector('[data-network-stage]'),earth=root.querySelector('[data-network-earth]'),word=root.querySelector('[data-network-word]');
+ const cityMask=root.querySelector('[data-network-city-mask]'),list=root.querySelector('[data-network-city-list]'),items=[...list.children];
+ const globeView=root.querySelector('[data-network-globe-view]'),canvas=globeView;
  const scrollController=createScroll(root);
  const abort=new AbortController(),motion=matchMedia('(prefers-reduced-motion: reduce)');
  let disposed=false,scene=null,loading=false,frame=0,last=0,seconds=0,visible=true;
@@ -51,7 +51,7 @@ export function mountGlobalNetwork(root) {
   const offset=destinations.length+city.offset%destinations.length;
   const step=state.mobile?width*.64516129:width*.025;
   list.style.transform=state.mobile?`translate3d(${-offset*step}px,0,0)`:`translate3d(0,${-offset*step}px,0)`;
-  if(active!==city.index){items.forEach((item,i)=>item.classList.toggle('is-current',i%destinations.length===city.index));active=city.index}
+  if(active!==city.index){items.forEach((item,i)=>item.toggleAttribute('data-current',i%destinations.length===city.index));active=city.index}
   if(scene){
    maskX+=(maskTarget-maskX)*(1-Math.exp(-dt*2));
    const mask=maskX.toFixed(2);if(mask!==lastMask){globeView.style.setProperty('--globe-mask-x',`${mask}%`);lastMask=mask}

@@ -20,7 +20,11 @@ import {START_Z,journeyAt} from './scene/journey.js';
 import {createAssets} from './assets.js';
 import {disposeObject} from './resources.js';
 
-/** Mount once per section. Returns an immediate teardown handle, even while loading. */
+/**
+ * Mount once per section and return an immediate teardown handle.
+ * @param {HTMLElement} root
+ * @param {{assetBase?: string, quality?: 'auto' | 'desktop' | 'mobile', debug?: boolean, mobileTextures?: boolean, onContextRestored?: () => void}} [options]
+ */
 export function mountDubaiLogistics(root,{assetBase,quality='auto',debug=false,mobileTextures=true,onContextRestored}={}){
  const canvas=root.querySelector('[data-scene]');
  root.style.height=`${(SCROLL_SCREENS+1)*100}svh`;
@@ -44,8 +48,8 @@ export function mountDubaiLogistics(root,{assetBase,quality='auto',debug=false,m
    lighting?.dispose();disposeObject(scene);renderer?.dispose();
  }
  async function initialize(){
-  const approach = root.closest('.journey-logistics_wrap') || root;
-  if(document.querySelector('ocean-hero') && approach.getBoundingClientRect().top > innerHeight * .01) {
+  const approach = root.closest('[data-journey-logistics]') || root;
+  if(document.querySelector('[data-ocean-hero]') && approach.getBoundingClientRect().top > innerHeight * .01) {
    await new Promise(resolve => {
     releaseStartup = resolve;
     startupObserver = new IntersectionObserver(entries => {

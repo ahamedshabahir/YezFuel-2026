@@ -1,7 +1,7 @@
 export function createWhyUs(root){
-  const layer=root.querySelector('.journey-desert_us'),title=layer.querySelector('.journey-desert_intro');
-  const points=[...layer.querySelectorAll('.journey-desert_point')];
-  const parts=points.map(point=>[point.querySelector('.journey-desert_point-number'),point.querySelector('h3'),point.querySelector('p')]);
+  const layer=root.querySelector('[data-journey-desert-us]'),title=layer.querySelector('[data-journey-desert-intro]');
+  const points=[...layer.querySelectorAll('[data-journey-desert-point]')];
+  const parts=points.map(point=>[point.querySelector('[data-journey-desert-point-number]'),point.querySelector('h3'),point.querySelector('p')]);
   let height=1,offsetScale=1,titleHeight=0,pointHeights=[];
   const measure=()=>{
     height=layer.clientHeight;
