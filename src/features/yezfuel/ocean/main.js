@@ -113,8 +113,7 @@ export function mountOceanHero(root) {
   }
   on(window, 'scroll', readScroll, {passive:true});
   const lockScroll = (e) => {
-    if (state.failed) return;
-    if (visible && state.ready && state.autoplay) e.preventDefault();
+    if (visible && state.ready && state.autoplay && !state.failed) finishIntro();
   };
   on(root, "wheel", lockScroll, { passive: false });
   on(root, "touchmove", lockScroll, { passive: false });
@@ -161,7 +160,7 @@ export function mountOceanHero(root) {
         finishIntro();
         e.preventDefault();
       }
-      if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes(e.key)) e.preventDefault();
+      if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes(e.key)) finishIntro();
       return;
     }
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
@@ -229,13 +228,13 @@ export function mountOceanHero(root) {
     }
     const previous = state.progress;
     if (state.autoplay) {
-      state.introProgress = introTimeline.advance(dt, state.ready, reduced.matches);
+      state.introProgress = introTimeline.advance(elapsed, state.ready, reduced.matches);
       if (state.introProgress === 1) finishIntro();
     } else {
       readScroll();
       state.progress = state.target;
     }
-    state.velocity = (state.progress - previous) / Math.max(dt, 0.001);
+    state.velocity = (state.progress - previous) / Math.max(elapsed, 0.001);
     const covered = heroComposition(state.progress, viewportWidth < 1024, scene?.shipVisualOffset).complete;
     if (!covered && (state.autoplay || state.ready)) {
       scene?.update(dt, state.introProgress, state.velocity, reduced.matches, state.progress, ambientDt);

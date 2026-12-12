@@ -3,10 +3,10 @@ import {createScroll} from '../experience/scene/scroll.js';
 import {createServicesScene} from './scene.js';
 import {serviceLayout,servicesAt} from './timeline.js';
 import {createJourneyScroll} from '../journey/scroll.js';
-import {desktopContinuation} from '../journey/continuation.js';
+import {desktopContinuation,DESKTOP_DEPARTURE_START,DESKTOP_SCROLL_SCREENS} from '../journey/continuation.js';
 
 export function mountServices(root) {
- let disposed=false,frame=0,last=0,scene,visible=true,layout,width,height,previous=-1;
+ let disposed=false,frame=0,last=0,scene,visible=true,layout,width,height,previous=-1,shownProgress=0,handoffHeld=false;
  const canvas=root.querySelector('[data-services-canvas]');
  const mobile=root.dataset.quality==='mobile'||(root.dataset.quality!=='desktop'&&(innerWidth<700||navigator.hardwareConcurrency<5));
  const assets=createAssets(root.dataset.assetBase,mobile),scroll=createJourneyScroll(root,'services',()=>createScroll(root.querySelector('[data-services-logistics-scroll-track]')));
@@ -34,13 +34,22 @@ export function mountServices(root) {
  const draw=now=>{
   if(disposed)return;
   if(!scroll.subscribe)frame=requestAnimationFrame(draw);
-  const dt=last?Math.min((now-last)/1000,.05):1/60;last=now;
+  const elapsed=last?Math.max(0,(now-last)/1000):1/60;
+  const dt=Math.min(elapsed,.05);last=now;
   scroll.update(dt);
   const master=scroll.state.raw;
-  const completion=scroll.shared&&!layout.mobile?desktopContinuation(master,height):null;
-  const p=completion?.progress??Math.min(1,master);
+  const readyToReveal=desert?.dataset.state==='ready';
+  const handoffEdge=layout.mobile?.84:DESKTOP_DEPARTURE_START/DESKTOP_SCROLL_SCREENS;
+  const target=Math.min(1,master);
+  if(scroll.shared&&!readyToReveal&&target>handoffEdge)handoffHeld=true;
+  if(handoffHeld){
+   shownProgress=readyToReveal?Math.min(target,shownProgress+Math.min(elapsed,.5)*.45):Math.min(target,handoffEdge);
+   if(readyToReveal&&shownProgress>=target)handoffHeld=false;
+  }else shownProgress=target;
+  const completion=scroll.shared&&!layout.mobile?desktopContinuation(shownProgress,height):null;
+  const p=completion?.progress??shownProgress;
   if(!visible||document.hidden)return;
-  if(master===previous&&!(layout.mobile&&p>.78))return;
+  if(master===previous&&!(handoffHeld&&readyToReveal)&&!(layout.mobile&&p>.78))return;
   previous=master;
   viewport.style.transform=completion?`translate3d(0,${completion.viewportY}px,0)`:"none";
   journey?.style.setProperty("--desert-entry-y",`${completion?.desertY??0}px`);
@@ -53,7 +62,6 @@ export function mountServices(root) {
   // camera as motion starts during the final, aligned handoff. The bottom-to-top edge
   // first uncovers the lower road while the truck centers at a steady pace.
   // The edge reaches the vehicle only after the two projections match.
-  const readyToReveal=desert?.dataset.state==='ready';
   viewport.style.clipPath=layout.mobile&&scroll.shared&&readyToReveal?`inset(0 0 ${state.handoff*100}% 0)`:'none';
   if(root.dataset.state!=='ready'){root.dataset.state='ready';root.removeAttribute('aria-busy');root.dispatchEvent(new CustomEvent('services:ready',{bubbles:true}))}
   if(import.meta.env.DEV){root.dataset.progress=p.toFixed(6);root.dataset.truckX=state.truckLeft.toFixed(2);root.dataset.truckScale=state.truckScale.toFixed(4);root.dataset.truckBaseline=state.baseline.toFixed(2);root.dataset.railX=state.ribbonX.toFixed(2);root.dataset.railY=state.ribbonY.toFixed(2);root.dataset.mobileTruckX=state.truckX?.toFixed(2)??"";root.dataset.mobileTruckY=state.truckY?.toFixed(2)??""}
