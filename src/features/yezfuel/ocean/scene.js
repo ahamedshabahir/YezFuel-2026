@@ -30,6 +30,8 @@ export class OceanScene {
     this.slowMouse = new T.Vector2();
     this.time = 0;
     this.cloudTime = 0;
+    this.renderScale = 1;
+    this.fluidElapsed = 0;
     this.motion = new T.Vector2(0, 0.000001);
     this.wakeMotion = new T.Vector2();
     this.hasSailed = false;
@@ -141,7 +143,7 @@ export class OceanScene {
     light.shadow.blurSamples = 6;
     this.scene.add(light, light.target);
     this.sun = light;
-    this.fluid = new OceanFluid(this.renderer, innerWidth < 768 ? 512 : 1024);
+    this.fluid = new OceanFluid(this.renderer, innerWidth < 768 ? 512 : 768);
     this.fluid.shared.uScreenAspect.value = this.camera.aspect;
     normal.repeat.set(5, 5);
     // Extend the source plane without changing its world-space UV scale.
@@ -346,11 +348,16 @@ export class OceanScene {
     this.height = innerHeight;
     this.camera.aspect = innerWidth / innerHeight;
     this.camera.updateProjectionMatrix();
-    this.renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5, Math.sqrt(2_500_000 / (innerWidth * innerHeight))));
+    this.renderer.setPixelRatio(Math.max(.5, Math.min(devicePixelRatio || 1, 1.5, Math.sqrt(2_500_000 / (innerWidth * innerHeight))) * this.renderScale));
     this.renderer.setSize(innerWidth, innerHeight, false);
     if (this.fluid) this.fluid.shared.uScreenAspect.value = this.camera.aspect;
     this.post?.resize(this.width, this.height);
     if (!this.ready && this.atmosphere) this.renderLoading();
+  }
+  setRenderScale(scale) {
+    if (scale === this.renderScale || this.disposed) return;
+    this.renderScale = scale;
+    this.resize();
   }
   renderLoading() {
     this.renderer.setRenderTarget(null);
@@ -392,8 +399,11 @@ export class OceanScene {
     // UV +Y advection carries the visible wave pattern toward world +Z.
     // Progress supplies reversible travel; time retains the layered swell.
     this.movement.set(0, storyProgress * .16 + (reduced ? 0 : time * .004));
-    if (!reduced) {
-      this.fluid.update(dt, time, this.wakeMotion);
+    this.fluidElapsed += dt;
+    const idle = intro === 1 && Math.abs(velocity) < .01;
+    if (!reduced && (!idle || this.fluidElapsed >= 1 / 15)) {
+      this.fluid.update(this.fluidElapsed, time, this.wakeMotion);
+      this.fluidElapsed = 0;
     }
     this.waterUniforms.tFluid.value = this.fluid.texture;
     // Preserve the exact intro and pointer view, then advance the camera

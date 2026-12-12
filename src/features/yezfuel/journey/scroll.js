@@ -13,12 +13,21 @@ export function createJourneyScroll(root,phase,fallback){
   let disposed=false,last=0,disabled=false;
   const adapters=new Set(),subscribers=new Set();
   const trustStage=journey.querySelector('[data-partners-trust-stage]');
+  const trustCarousel=journey.querySelector('[data-partners-trust-carousel]');
+  const trustList=journey.querySelector('[data-partners-trust-carousel-list]');
+  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
   let journeyWidth=journey.clientWidth;
   const size=()=>{
    journeyWidth=journey.clientWidth;
    const phases=journeyPhases(0,journeyWidth);
    journey.style.setProperty('--journey-screens',String(phases.total+1));
    if(trustStage)journey.style.setProperty('--journey-tail-height',`${Math.max(0,(trustStage.offsetHeight||0)-innerHeight)}px`);
+   const carouselStyle=trustCarousel&&getComputedStyle(trustCarousel);
+   const carouselSpace=trustCarousel&&carouselStyle
+    ?trustCarousel.clientWidth-parseFloat(carouselStyle.paddingLeft)-parseFloat(carouselStyle.paddingRight):0;
+   const carouselTravel=journeyWidth<992&&!reducedMotion.matches&&trustList
+    ?Math.max(0,trustList.scrollWidth-carouselSpace):0;
+   journey.style.setProperty('--journey-carousel-tail',`${carouselTravel}px`);
   };
   size();journey.setAttribute('data-journey-ready','');
   const master=createScroll(journey);
@@ -36,6 +45,7 @@ export function createJourneyScroll(root,phase,fallback){
   };
   const resize=()=>{size();master.read();sync()};
   addEventListener('resize',resize,{passive:true});
+  reducedMotion.addEventListener('change',resize);
   // Earlier sections can finish sizing without a window scroll/resize event.
   // Refresh the document-relative start so their distance never advances us.
   const pageObserver=new ResizeObserver(()=>{master.read();sync()});
@@ -52,11 +62,13 @@ export function createJourneyScroll(root,phase,fallback){
   controller={adapters,subscribers,sync,get disabled(){return disabled},disable(){
    disabled=true;journey.removeAttribute('data-journey-ready');journey.style.removeProperty('--journey-screens');
    journey.style.removeProperty('--journey-tail-height');
+   journey.style.removeProperty('--journey-carousel-tail');
    for(const viewport of journey.querySelectorAll('[data-services-logistics-viewport],[data-journey-desert-viewport]')){viewport.style.transform='';viewport.style.clipPath=''}
    journey.style.removeProperty('--desert-entry-y');
   },dispose(){
-   disposed=true;unsubscribeFrame();master.dispose();pageObserver.disconnect();contentObserver?.disconnect();removeEventListener('resize',resize);
+   disposed=true;unsubscribeFrame();master.dispose();pageObserver.disconnect();contentObserver?.disconnect();removeEventListener('resize',resize);reducedMotion.removeEventListener('change',resize);
    journey.style.removeProperty('--journey-tail-height');
+   journey.style.removeProperty('--journey-carousel-tail');
    journey.removeAttribute('data-journey-ready');journey.style.removeProperty('--journey-screens');journeys.delete(journey);
   },read(){master.read();sync()}};
   journeys.set(journey,controller);

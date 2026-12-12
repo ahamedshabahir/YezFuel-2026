@@ -15,7 +15,7 @@ export function globalAt(distance,width,height) {
 
 export function destinationAt(seconds,count,mobile=false,reduced=false) {
  if(reduced)return {index:0,offset:0};
- const interval=mobile?1.2:.8,duration=mobile?1:.6;
+ const interval=mobile?1.6:.8,duration=mobile?.35:.6;
  const step=Math.floor(seconds/interval),fraction=clamp((seconds-step*interval)/duration);
  const eased=1-Math.pow(1-fraction,4);
  return {index:Math.round(step+eased)%count,offset:step+eased};

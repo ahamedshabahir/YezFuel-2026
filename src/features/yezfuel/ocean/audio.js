@@ -27,6 +27,7 @@ export class Soundscape {
     this.mix = { waves: .06, engine: 0 };
     this.cue = new HornCue();
     this.hornPlays = 0;
+    this.hornRequested = false;
     this.ocean = this.story = this.velocity = 0;
     this.lastGull = -Infinity;
     // One owner for activation: Howler's extra document-level unlock handler
@@ -44,7 +45,7 @@ export class Soundscape {
       },
     });
     this.horn = new HowlClass({
-      src: [asset("audio/ship-horn.mp3")], preload: true, volume: 0,
+      src: [asset("audio/ship-horn.mp3")], preload: false, volume: 0,
       sprite: { signal: [0, HORN_DURATION] },
     });
     this.onToggle = () => this.toggle();
@@ -282,6 +283,10 @@ export class Soundscape {
     this.ocean = clamp(progress, 0, 1);
     this.velocity = velocity;
     this.story = storyProgress;
+    if (storyProgress >= 1 && !this.hornRequested) {
+      this.hornRequested = true;
+      this.horn.load?.();
+    }
     this.tryHorn();
     const duck = this.hornActive ? .55 : 1;
     const targets = {

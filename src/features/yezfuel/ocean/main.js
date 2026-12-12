@@ -210,6 +210,7 @@ export function mountOceanHero(root) {
   let lastSceneRender = 0;
   let sceneRenderCost = 0;
   let pendingAmbientDt = 0;
+  let slowFrames = 0;
   function tick(now) {
     if(disposed)return;
 
@@ -238,12 +239,21 @@ export function mountOceanHero(root) {
     const covered = heroComposition(state.progress, viewportWidth < 1024, scene?.shipVisualOffset).complete;
     if (!covered && (state.autoplay || state.ready)) {
       pendingAmbientDt += ambientDt;
-      const interval = !state.ready ? 1000 / 24 : sceneRenderCost > 24 ? 1000 / 30 : 0;
+      const idle = state.ready && !state.autoplay && Math.abs(state.velocity) < .01 && !drag;
+      const interval = !state.ready ? 1000 / 24 : idle || sceneRenderCost > 24 ? 1000 / 30 : 0;
       if (scene && (!lastSceneRender || now - lastSceneRender >= interval)) {
         const renderStart = performance.now();
         scene.update(lastSceneRender ? Math.min((now - lastSceneRender) / 1000, 0.05) : dt,
           state.introProgress, state.velocity, reduced.matches, state.progress, pendingAmbientDt);
-        sceneRenderCost = sceneRenderCost ? sceneRenderCost * 0.8 + (performance.now() - renderStart) * 0.2 : performance.now() - renderStart;
+        const cost = performance.now() - renderStart;
+        sceneRenderCost = sceneRenderCost ? sceneRenderCost * 0.8 + cost * 0.2 : cost;
+        if (state.ready && state.introProgress > 0.75) {
+          slowFrames = cost > 60 || elapsed * 1000 > 50 ? slowFrames + 1 : Math.max(0, slowFrames - 1);
+          if (slowFrames >= 3 && scene.renderScale > 0.5) {
+            scene.setRenderScale(scene.renderScale === 1 ? 0.75 : 0.5);
+            slowFrames = 0;
+          }
+        }
         lastSceneRender = now;
         pendingAmbientDt = 0;
       }

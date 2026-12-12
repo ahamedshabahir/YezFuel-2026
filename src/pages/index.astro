@@ -571,7 +571,6 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
     style={`
       --network-globe-mask: url('${networkAssets}/globe-mask.avif');
       --network-city-mask: url('${networkAssets}/city-mask.avif');
-      --network-mobile-city-mask: url('${networkAssets}/mobile-city-mask.avif');
       --network-globe-over: url('${networkAssets}/globe-over.avif');
     `}
   >
@@ -622,7 +621,7 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
             <ul data-looping-words-list data-network-city-list>
               {[...destinations, ...destinations, ...destinations].map((city, index) => (
                 <li data-current={index % destinations.length === 0 ? true : undefined}>
-                  <Paragraph>{city}</Paragraph>
+                  <Paragraph style="--_margin-top: 0">{city}</Paragraph>
                 </li>
               ))}
             </ul>
@@ -765,6 +764,7 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
         & > .container {
           display: block;
           max-width: none;
+          height: 100%;
         }
 
         & :is([data-network-destinations], [data-network-route-diagram], [data-network-fact]) > div {
@@ -1054,7 +1054,7 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
             width: calc(100% - 2 * var(--network-gutter));
             height: var(--network-city-step);
             flex: none;
-            mask-image: var(--network-mobile-city-mask);
+            mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
           }
 
           & [data-network-city-list] {
@@ -2210,6 +2210,17 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
       animation-play-state: paused;
     }
     [data-partners-trust-wrap] {
+      @media (width < 62rem) {
+        & [data-partners-trust-carousel-wrapper] {
+          transform: translate3d(var(--trust-carousel-x, 0px), 0, 0);
+        }
+        & [data-partners-trust-carousel-list] {
+          animation: none;
+        }
+        & [data-partners-trust-carousel-list][aria-hidden="true"] {
+          display: none;
+        }
+      }
       @media (width < 48rem) {
         & [data-partners-trust-carousel] {
           padding-block: 5rem 2.5rem;
@@ -2272,7 +2283,7 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
         display: grid;
         --_gap-size: 0rem;
         grid-template-rows: 1fr;
-        height: calc(var(--journey-screens) * 100svh + var(--journey-tail-height, 0rem));
+        height: calc(var(--journey-screens) * 100svh + var(--journey-tail-height, 0rem) + var(--journey-carousel-tail, 0rem));
       }
       [data-journey-logistics][data-journey-ready] > div > :is([data-journey-services], [data-journey-desert], [data-partners-trust]) {
         grid-area: 1 / 1;
