@@ -23,8 +23,7 @@ export function mountOceanHero(root) {
     target.addEventListener(type, callback, {...options, signal: abort.signal});
   let disposed = false, visible = root.getBoundingClientRect().bottom > 0;
   const $ = (selector) => root.querySelector(selector);
-  const canvas = $("#ocean"), loading = $("#loading"), skip = $("#skip"), scrollHint = $("#scroll-hint");
-  loading.hidden = false;
+  const canvas = $("#ocean"), skip = $("#skip"), scrollHint = $("#scroll-hint");
   skip.hidden = false;
   let viewportHeight = innerHeight, viewportWidth = innerWidth;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -180,7 +179,7 @@ export function mountOceanHero(root) {
     state.last = performance.now();
     ambientClock.reset();
   });
-  let paperTransform, paperInert, veilOpacity, loadingHidden, hintOpacity;
+  let paperTransform, paperInert, veilOpacity, hintOpacity;
   function renderUI() {
     const p = state.progress;
     const composition = heroComposition(p, viewportWidth < 1024, scene?.shipVisualOffset);
@@ -199,8 +198,6 @@ export function mountOceanHero(root) {
     const veil = introVeilOpacity(state.introProgress);
     const nextVeilOpacity = state.ready ? veil : 1;
     if (nextVeilOpacity !== veilOpacity) { root.style.setProperty("--hero-ocean-veil-opacity", nextVeilOpacity); veilOpacity = nextVeilOpacity; }
-    const nextLoadingHidden = state.ready && veil === 0;
-    if (nextLoadingHidden !== loadingHidden) { loading.hidden = nextLoadingHidden; loadingHidden = nextLoadingHidden; }
     const nextHintOpacity = state.ready && !state.autoplay ? Math.max(0, 1 - p * 3) : 0;
     if (nextHintOpacity !== hintOpacity) { scrollHint.style.opacity = nextHintOpacity; hintOpacity = nextHintOpacity; }
     if (import.meta.env.DEV) {
@@ -210,6 +207,9 @@ export function mountOceanHero(root) {
     }
   }
   let unsubscribeFrame;
+  let lastSceneRender = 0;
+  let sceneRenderCost = 0;
+  let pendingAmbientDt = 0;
   function tick(now) {
     if(disposed)return;
 
@@ -237,7 +237,16 @@ export function mountOceanHero(root) {
     state.velocity = (state.progress - previous) / Math.max(elapsed, 0.001);
     const covered = heroComposition(state.progress, viewportWidth < 1024, scene?.shipVisualOffset).complete;
     if (!covered && (state.autoplay || state.ready)) {
-      scene?.update(dt, state.introProgress, state.velocity, reduced.matches, state.progress, ambientDt);
+      pendingAmbientDt += ambientDt;
+      const interval = !state.ready ? 1000 / 24 : sceneRenderCost > 24 ? 1000 / 30 : 0;
+      if (scene && (!lastSceneRender || now - lastSceneRender >= interval)) {
+        const renderStart = performance.now();
+        scene.update(lastSceneRender ? Math.min((now - lastSceneRender) / 1000, 0.05) : dt,
+          state.introProgress, state.velocity, reduced.matches, state.progress, pendingAmbientDt);
+        sceneRenderCost = sceneRenderCost ? sceneRenderCost * 0.8 + (performance.now() - renderStart) * 0.2 : performance.now() - renderStart;
+        lastSceneRender = now;
+        pendingAmbientDt = 0;
+      }
     }
     renderUI();
     sound.update(state.introProgress, state.velocity, state.progress, dt);
@@ -247,7 +256,6 @@ export function mountOceanHero(root) {
     unsubscribeFrame?.();
     scene?.dispose();
     console.error("The ocean scene could not initialize.", error);
-    loading.hidden = true;
     $("#fallback").hidden = false;
     root.classList.remove("loading", "intro-playing");
     root.classList.add("fallback");
@@ -265,10 +273,7 @@ export function mountOceanHero(root) {
     try {
       const { OceanScene } = await import("./scene.js");
       if (disposed) return;
-      scene = new OceanScene(canvas, (percent) => {
-        if (disposed || state.failed) return;
-        loading.value = percent;
-      });
+      scene = new OceanScene(canvas);
       await scene.init();
       if (disposed || state.failed) return;
       readScroll();
@@ -280,7 +285,6 @@ export function mountOceanHero(root) {
       }
       root.classList.remove("loading");
       root.classList.toggle("intro-playing", state.autoplay);
-      loading.classList.add("loaded");
     } catch (error) {
       failure(error);
     }
@@ -309,8 +313,6 @@ export function mountOceanHero(root) {
     root.style.removeProperty("--hero-ocean-veil-opacity");
     sequence.style.removeProperty("--about-layout-height");
     root.classList.remove("loading", "intro-playing", "fallback");
-    loading.classList.remove("loaded");
-    loading.hidden = true;
     skip.hidden = true;
     $("#fallback").hidden = true;
     delete canvas.dataset.atmosphereReady;

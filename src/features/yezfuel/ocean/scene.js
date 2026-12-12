@@ -23,13 +23,13 @@ const random = () => {
 const rand = (a, b) => lerp(a, b, random());
 
 export class OceanScene {
-  constructor(canvas, onProgress) {
+  constructor(canvas) {
     this.canvas = canvas;
-    this.onProgress = onProgress;
     this.pointer = new T.Vector2();
     this.mouse = new T.Vector2();
     this.slowMouse = new T.Vector2();
     this.time = 0;
+    this.cloudTime = 0;
     this.motion = new T.Vector2(0, 0.000001);
     this.wakeMotion = new T.Vector2();
     this.hasSailed = false;
@@ -61,9 +61,6 @@ export class OceanScene {
   }
   async init() {
     const manager = new T.LoadingManager();
-    manager.onProgress = (_, loaded, total) => {
-      if (!this.ready && !this.disposed) this.onProgress(Math.round((loaded / total) * 100));
-    };
     const texture = new T.TextureLoader(manager);
     this.ktxLease = acquireKTX2(this.renderer);
     const ktx = this.ktxLease.loader;
@@ -233,7 +230,6 @@ export class OceanScene {
     this.post.render(this.introProgress);
     this.atmosphere.render(this.camera);
     this.ready = true;
-    this.onProgress(100);
     // Start the ambient downloads after the core scene can render the descent.
     this.detailFrame = requestAnimationFrame(() => {
       const birds = Promise.all([
@@ -359,12 +355,13 @@ export class OceanScene {
   renderLoading() {
     this.renderer.setRenderTarget(null);
     this.renderer.clear();
-    this.atmosphere?.update(this.camera, this.reduced ? 0 : this.time, this.reduced);
+    this.atmosphere?.update(this.camera, this.reduced ? 0 : this.cloudTime, this.reduced);
     this.atmosphere?.render(this.camera);
     if (this.atmosphere) this.canvas.dataset.atmosphereReady = "";
   }
   update(dt, progress, velocity, reduced = false, storyProgress = 0, ambientDt = dt) {
     const time = (this.time += dt);
+    this.cloudTime += reduced ? 0 : dt * (this.ready ? 1 : 4);
     this.introProgress = progress;
     this.reduced = reduced;
     if (import.meta.env.DEV) this.canvas.dataset.sceneReady = String(this.ready);
@@ -406,7 +403,7 @@ export class OceanScene {
     // Track the shadow coverage without changing the directional sunlight.
     this.sun.position.z = -6.1 + journey.distance;
     this.sun.target.position.z = journey.distance;
-    this.atmosphere.update(this.camera, reduced ? 0 : time, reduced);
+    this.atmosphere.update(this.camera, reduced ? 0 : this.cloudTime, reduced);
     for (const [i, b] of this.buoys.entries()) {
       b.position.y = reduced ? 0 : Math.sin(time * (1 + i * 0.1) + i) * 0.01;
       b.rotation.z = reduced ? 0 : Math.sin(time + i) * 0.1;

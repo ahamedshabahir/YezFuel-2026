@@ -110,7 +110,6 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
           />
         </picture>
         <canvas id="ocean" class="cover" aria-hidden="true"></canvas>
-        <progress id="loading" value={0} max={100} aria-label="Loading ocean environment" hidden></progress>
         <Button id="skip" variant="link" hidden>
           Skip descent
         </Button>
@@ -149,6 +148,11 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
         :is([data-ocean-heading], .about-fuel_statement)::after {
           content: none;
         }
+      }
+
+      @keyframes oceanPosterDrift {
+        from { transform: scale(1.04) translateY(0); }
+        to { transform: scale(1.1) translateY(-1.5%); }
       }
 
       [data-ocean-hero] {
@@ -198,7 +202,12 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
 
           & img {
             object-fit: cover;
+            animation: oceanPosterDrift 8s ease-in-out infinite alternate;
           }
+        }
+
+        & [data-ocean-visuals]:has(#ocean[data-atmosphere-ready]) .hero-ocean_poster img {
+          animation-play-state: paused;
         }
 
         & #ocean {
@@ -246,37 +255,6 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
           pointer-events: none;
           z-index: 5;
           animation: oceanDescend 2s infinite;
-        }
-
-        & #loading {
-          position: absolute;
-          bottom: 2.25rem;
-          left: calc(50% - 2.8125rem);
-          z-index: 4;
-          width: 5.625rem;
-          height: 0.0625rem;
-          appearance: none;
-          border: 0;
-          background: #ffffff38;
-          opacity: var(--hero-ocean-veil-opacity, 1);
-          pointer-events: none;
-          transition: opacity 0.25s ease;
-
-          &.loaded {
-            opacity: 0;
-          }
-
-          &::-webkit-progress-bar {
-            background: transparent;
-          }
-
-          &::-webkit-progress-value {
-            background: var(--light-100);
-          }
-
-          &::-moz-progress-bar {
-            background: var(--light-100);
-          }
         }
 
         & [data-ocean-heading] {

@@ -16,18 +16,31 @@ export function createEntrance(root, {duration = 1.25, stagger = .055} = {}) {
     word.append(reveal);
     return reveal;
   });
-  let timeline, disposed = false, started = false;
+  let disposed = false, started = false;
   root.dataset.entrance = 'pending';
-  const context = gsap.context(() => {
-    timeline = gsap.timeline({paused:true, onComplete:() => {root.dataset.entrance = 'complete';}});
-    timeline.fromTo(words, {yPercent:115}, {
-      yPercent:0, duration, stagger, ease:'power3.out', clearProps:'transform',
-    }, .08);
-  }, root);
+  const animations = words.map((word, index) => {
+    const animation = word.animate([
+      { transform: 'translateY(115%)' },
+      { transform: 'translateY(0)' },
+    ], {
+      duration: duration * 1000,
+      delay: (0.08 + index * stagger) * 1000,
+      easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)',
+      fill: 'both',
+    });
+    animation.pause();
+    return animation;
+  });
+  if (animations.length) animations.at(-1).onfinish = () => {
+    if (!disposed) root.dataset.entrance = 'complete';
+  };
   const finish = () => {
     if (disposed) return;
     started = true;
-    timeline.progress(1).pause();
+    for (const animation of animations) {
+      animation.finish();
+      animation.cancel();
+    }
     root.dataset.entrance = 'complete';
   };
   const preferenceChanged = () => {if (reduced.matches) finish();};
@@ -39,13 +52,13 @@ export function createEntrance(root, {duration = 1.25, stagger = .055} = {}) {
       if (reduced.matches) return finish();
       started = true;
       root.dataset.entrance = 'running';
-      timeline.play();
+      for (const animation of animations) animation.play();
     },
     finish,
     destroy() {
       disposed = true;
       reduced.removeEventListener('change', preferenceChanged);
-      context.revert();
+      for (const animation of animations) animation.cancel();
       split.revert();
       delete root.dataset.entrance;
     },
