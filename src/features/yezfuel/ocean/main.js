@@ -24,6 +24,7 @@ export function mountOceanHero(root) {
   let disposed = false, visible = root.getBoundingClientRect().bottom > 0;
   const $ = (selector) => root.querySelector(selector);
   const canvas = $("#ocean"), scrollHint = $("#scroll-hint");
+  root.style.setProperty("--hero-ocean-poster-opacity", 0);
   let viewportHeight = innerHeight, viewportWidth = innerWidth;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const state = {
@@ -256,6 +257,11 @@ export function mountOceanHero(root) {
   let startupFrame = requestAnimationFrame(() => {
     startupFrame = requestAnimationFrame(startScene);
   });
+  const introTimeout = setTimeout(() => {
+    if (disposed || !state.autoplay) return;
+    finishIntro();
+    renderUI();
+  }, 5000);
   async function startScene() {
     try {
       const { OceanScene } = await import("./scene.js");
@@ -288,6 +294,7 @@ export function mountOceanHero(root) {
   return {destroy(){
     if(disposed)return;
     disposed=true;abort.abort();visibility.disconnect();layoutObserver.disconnect();unsubscribeFrame?.();
+    clearTimeout(introTimeout);
     cancelAnimationFrame(startupFrame);
     sound.dispose();
     headingExit.destroy();
