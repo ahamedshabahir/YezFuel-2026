@@ -68,45 +68,20 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
   <!-- Ocean and About layout -->
   <ContentWrapper data-ocean-sequence>
     <script>
-    let controller: { destroy(): void } | undefined;
-    let heroRoot: HTMLElement | undefined;
-    let heroAbort: AbortController | undefined;
-    let starting = false;
+    import { mountOceanHero } from "@/features/yezfuel/ocean/main.js";
+
+    let controller: ReturnType<typeof mountOceanHero> | undefined;
 
     function mountHero() {
       const section = document.querySelector<HTMLElement>("[data-ocean-hero]");
-      if (!section || section === heroRoot) return;
-      heroAbort?.abort();
-      heroRoot = section;
-      heroAbort = new AbortController();
-      const button = section.querySelector<HTMLButtonElement>("[data-ocean-start]");
-      button?.addEventListener("click", async () => {
-        if (starting || controller) return;
-        starting = true;
-        button.disabled = true;
-        try {
-          const { mountOceanHero } = await import("@/features/yezfuel/ocean/main.js");
-          if (heroAbort?.signal.aborted || !section.isConnected) return;
-          section.removeAttribute("data-poster-only");
-          controller = mountOceanHero(section);
-          button.hidden = true;
-        } catch (error) {
-          section.setAttribute("data-poster-only", "");
-          button.disabled = false;
-          console.error("The ocean view could not start.", error);
-        } finally {
-          starting = false;
-        }
-      }, { signal: heroAbort.signal });
+      if (section) controller ??= mountOceanHero(section);
     }
 
     mountHero();
     document.addEventListener("astro:page-load", mountHero);
     document.addEventListener("astro:before-swap", () => {
-      heroAbort?.abort();
       controller?.destroy();
       controller = undefined;
-      heroRoot = undefined;
     });
   </script>
     <!-- Ocean hero and scroll layout -->
@@ -114,7 +89,6 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
     <Section
       id="home"
       data-ocean-hero
-      data-poster-only
       aria-labelledby="hero-heading"
       theme="dark"
       paddingTop="none"
@@ -141,7 +115,6 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
           Skip descent
         </Button>
         <span id="scroll-hint" aria-hidden="true">↓</span>
-        <Button data-ocean-start type="button">Explore ocean</Button>
         <ContentWrapper id="fallback" class="min-height-screen" column1Class="gap-5" hidden>
           <Heading tag="h2" variant="h1" data-ocean-fallback-heading>Ocean view unavailable</Heading>
           <Paragraph>The ocean view couldn’t load on this device. Scroll down to explore our fuel supply network.</Paragraph>
@@ -170,27 +143,6 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
 
         &:has([data-ocean-hero].fallback) {
           display: block;
-        }
-
-        &:has([data-ocean-hero][data-poster-only]) {
-          display: block;
-
-          & [data-ocean-hero] {
-            height: 100svh;
-          }
-
-          & [data-ocean-stage] {
-            position: relative;
-            height: 100svh;
-          }
-
-          & [data-ocean-about] {
-            position: relative;
-            top: auto;
-            height: auto;
-            transform: none;
-            will-change: auto;
-          }
         }
 
         :is([data-ocean-heading], .about-fuel_statement)::before,
@@ -277,13 +229,6 @@ const contactRegions = ["Abu Dhabi", "Dubai", "Sharjah", "Ajman", "Umm Al Quwain
           @media (width < 64rem) {
             bottom: 1.5rem;
           }
-        }
-
-        & [data-ocean-start] {
-          position: absolute;
-          z-index: 7;
-          right: var(--site-gutter);
-          bottom: 2rem;
         }
 
         &.loading #skip {
