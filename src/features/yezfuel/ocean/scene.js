@@ -367,11 +367,11 @@ export class OceanScene {
     const time = (this.time += dt);
     this.introProgress = progress;
     this.reduced = reduced;
-    this.canvas.dataset.sceneReady = String(this.ready);
+    if (import.meta.env.DEV) this.canvas.dataset.sceneReady = String(this.ready);
     if (!this.ready) {
       updateHeroCamera(this.camera, progress, this.mouse, this.slowMouse, innerWidth < 1024, reduced);
       this.renderLoading();
-      this.canvas.dataset.cameraAltitude = this.camera.position.y.toFixed(3);
+      if (import.meta.env.DEV) this.canvas.dataset.cameraAltitude = this.camera.position.y.toFixed(3);
       return;
     }
     this.clockUniform.value = reduced ? 0 : time;
@@ -430,21 +430,23 @@ export class OceanScene {
     });
     this.post.render(intro);
     this.atmosphere.render(this.camera);
-    this.canvas.dataset.cameraAltitude = this.camera.position.y.toFixed(3);
-    this.canvas.dataset.cameraPose = this.camera.position.toArray().map(v => v.toFixed(3)).join(",");
-    this.canvas.dataset.journeyDistance = journey.distance.toFixed(3);
-    this.canvas.dataset.boatPose = `${this.ship.position.x},${this.ship.position.z},${this.ship.rotation.y.toFixed(4)}`;
-    this.canvas.dataset.waterFlow = this.movement.toArray().map(v => v.toFixed(3)).join(",");
-    if (flights) {
-      this.canvas.dataset.birdPose = this.birds[0].position.toArray().map(v => v.toFixed(3)).join(",");
-      this.canvas.dataset.birdState = flights[0].phase;
-      this.canvas.dataset.birdVisible = String(this.flock.visible);
-      this.canvas.dataset.birdPasses = flights.map(f => f.pass).join(",");
-      this.canvas.dataset.birdPoses = this.birds.map(b => b.position.toArray().map(v => v.toFixed(3)).join(",")).join(";");
-    }
-    if (cloudPoses) {
-      this.canvas.dataset.ambientTime = this.cloudDrift.elapsed.toFixed(3);
-      this.canvas.dataset.cloudPoses = cloudPoses.map(p => `${p.x.toFixed(3)},${p.z.toFixed(3)},${p.opacity.toFixed(3)}`).join(";");
+    if (import.meta.env.DEV) {
+      this.canvas.dataset.cameraAltitude = this.camera.position.y.toFixed(3);
+      this.canvas.dataset.cameraPose = this.camera.position.toArray().map(v => v.toFixed(3)).join(",");
+      this.canvas.dataset.journeyDistance = journey.distance.toFixed(3);
+      this.canvas.dataset.boatPose = `${this.ship.position.x},${this.ship.position.z},${this.ship.rotation.y.toFixed(4)}`;
+      this.canvas.dataset.waterFlow = this.movement.toArray().map(v => v.toFixed(3)).join(",");
+      if (flights) {
+        this.canvas.dataset.birdPose = this.birds[0].position.toArray().map(v => v.toFixed(3)).join(",");
+        this.canvas.dataset.birdState = flights[0].phase;
+        this.canvas.dataset.birdVisible = String(this.flock.visible);
+        this.canvas.dataset.birdPasses = flights.map(f => f.pass).join(",");
+        this.canvas.dataset.birdPoses = this.birds.map(b => b.position.toArray().map(v => v.toFixed(3)).join(",")).join(";");
+      }
+      if (cloudPoses) {
+        this.canvas.dataset.ambientTime = this.cloudDrift.elapsed.toFixed(3);
+        this.canvas.dataset.cloudPoses = cloudPoses.map(p => `${p.x.toFixed(3)},${p.z.toFixed(3)},${p.opacity.toFixed(3)}`).join(";");
+      }
     }
 
   }

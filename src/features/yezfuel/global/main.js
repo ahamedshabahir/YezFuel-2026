@@ -8,7 +8,7 @@ export function mountGlobalNetwork(root) {
  const globeView=root.querySelector('[data-network-globe-view]'),canvas=globeView;
  const scrollController=createScroll(root);
  const abort=new AbortController(),motion=matchMedia('(prefers-reduced-motion: reduce)');
- let disposed=false,scene=null,loading=false,frame=0,last=0,seconds=0,visible=true;
+ let disposed=false,scene=null,loading=false,frame=0,last=0,seconds=0,visible=false;
  let lastGlobeFrame=0,lastMask=null;
  let width=root.clientWidth,height=sticky.clientHeight,active=-1;
  let rotation=0,dragStart=null,maskX=50,maskTarget=50,sceneSize=0,previousMobile=width<992;
@@ -28,16 +28,16 @@ export function mountGlobalNetwork(root) {
   width=root.clientWidth;height=sticky.clientHeight;
   sceneSize=width*(width<992?.87096774:.36666667)*1.58;scene?.resize(sceneSize);
   const mobile=width<992;if(mobile!==previousMobile){seconds=0;active=-1;previousMobile=mobile}
-  scrollController.read();loadScene();
+  scrollController.read();if(visible)loadScene();
  };
+ const schedule=()=>{if(!frame&&visible&&!document.hidden&&!disposed)frame=requestAnimationFrame(draw)};
  const draw=now=>{
-  if(disposed)return;
-  frame=requestAnimationFrame(draw);
+  frame=0;if(disposed||!visible||document.hidden)return;
+  schedule();
   const dt=last?Math.min((now-last)/1000,.05):0;last=now;
   // All sections follow the document position already smoothed by Lenis.
   scrollController.update(dt);
   const distance=scrollController.state.raw*scrollController.state.range;
-  if(!visible||document.hidden)return;
   if(!motion.matches)seconds+=dt;
   // Cards, lettering and globe read the same smoothed distance on this frame.
   // The native sticky viewport remains responsible for the outer boundary.
@@ -59,7 +59,7 @@ export function mountGlobalNetwork(root) {
    // only 30 fps; dragging still renders every frame.
    if(dragStart||now-lastGlobeFrame>=1000/30){scene.render(seconds,rotation,motion.matches);lastGlobeFrame=now-((now-lastGlobeFrame)%(1000/30))}
   }
-  root.dataset.progress=state.progress.toFixed(4);
+  if(import.meta.env.DEV)root.dataset.progress=state.progress.toFixed(4);
  };
  const pointerDown=e=>{if(e.button!==0)return;dragStart={x:e.clientX,rotation};globeView.setPointerCapture(e.pointerId)};
  const pointerMove=e=>{maskTarget=50+75*(.5-e.clientX/width);if(dragStart)rotation=dragStart.rotation+(e.clientX-dragStart.x)*.008};
@@ -69,10 +69,15 @@ export function mountGlobalNetwork(root) {
  addEventListener('resize',resize,{...options,passive:true});
  globeView.addEventListener('pointerdown',pointerDown,options);globeView.addEventListener('pointermove',pointerMove,options);
  globeView.addEventListener('pointerup',pointerUp,options);globeView.addEventListener('pointercancel',pointerUp,options);globeView.addEventListener('keydown',key,options);
- const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;last=0;if(visible)scrollController.read()},{rootMargin:'100px'});observer.observe(root);
+ const observer=new IntersectionObserver(([entry])=>{
+  visible=entry.isIntersecting;last=0;
+  if(visible){scrollController.read();loadScene();schedule()}
+  else{cancelAnimationFrame(frame);frame=0}
+ },{rootMargin:`${innerHeight*2}px 0px`});observer.observe(root);
+ document.addEventListener('visibilitychange',schedule,options);
  const sizeObserver=new ResizeObserver(resize);sizeObserver.observe(sticky);
  document.fonts.ready.then(()=>{if(!disposed)resize()});
- resize();frame=requestAnimationFrame(draw);
+ resize();
  return {destroy(){
   disposed=true;abort.abort();cancelAnimationFrame(frame);observer.disconnect();sizeObserver.disconnect();scrollController.dispose();scene?.dispose();
   root.removeAttribute('data-globe-ready');root.removeAttribute('data-progress');

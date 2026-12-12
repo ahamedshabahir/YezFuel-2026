@@ -114,20 +114,27 @@ const year = new Date().getFullYear();
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const controller = new AbortController();
     const options = { signal: controller.signal };
-    let frame = 0;
+    let frame = 0, visible = false;
     const draw = () => {
       frame = 0;
+      if (!visible) return;
       const rect = footer.getBoundingClientRect();
       const progress = Math.max(0, Math.min(1, (innerHeight - rect.top) / (innerHeight + rect.height)));
       image.style.transform = reduced.matches ? "none" : `translateY(${-20 * progress}%)`;
     };
-    const schedule = () => { if (!frame) frame = requestAnimationFrame(draw); };
+    const schedule = () => { if (visible && !frame) frame = requestAnimationFrame(draw); };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) schedule();
+      else { cancelAnimationFrame(frame); frame = 0; }
+    }, { rootMargin: "100% 0px" });
+    observer.observe(footer);
     window.addEventListener("scroll", schedule, { ...options, passive: true });
     window.addEventListener("resize", schedule, options);
     reduced.addEventListener("change", schedule, options);
-    draw();
     dispose = () => {
       controller.abort();
+      observer.disconnect();
       cancelAnimationFrame(frame);
     };
   }

@@ -74,8 +74,8 @@
   --contact-field-radius: 0.3125rem;
   --contact-required: #d64747;
   --contact-error: #b42318;
-  --contact-placeholder: color-mix(in srgb, var(--brand-400) 50%, transparent);
-  --contact-muted: color-mix(in srgb, var(--brand-400) 55%, transparent);
+  --contact-placeholder: color-mix(in srgb, var(--brand-400) 75%, transparent);
+  --contact-muted: color-mix(in srgb, var(--brand-400) 75%, transparent);
   --nav-contact-size: 1rem;
   --site-navbar-items-a-size: 0.9375rem;
 }

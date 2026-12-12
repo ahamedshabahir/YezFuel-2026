@@ -25,8 +25,7 @@ export function mountSmoothScroll() {
   controller = new Lenis({
     lerp: 0.1,
     smoothWheel: true,
-    syncTouch: true,
-    syncTouchLerp: 0.1,
+    syncTouch: false,
     respectReducedMotion: true,
     allowNestedScroll: true,
     anchors: false,

@@ -25,7 +25,7 @@ export function mountOceanHero(root) {
     target.addEventListener(type, callback, {...options, signal: abort.signal});
   let disposed = false, visible = root.getBoundingClientRect().bottom > 0;
   const $ = (selector) => root.querySelector(selector);
-  const canvas = $("#ocean"), loading = $("#loading"), skip = $("#skip");
+  const canvas = $("#ocean"), loading = $("#loading"), skip = $("#skip"), scrollHint = $("#scroll-hint");
   loading.hidden = false;
   skip.hidden = false;
   let viewportHeight = innerHeight, viewportWidth = innerWidth;
@@ -183,25 +183,34 @@ export function mountOceanHero(root) {
     state.last = performance.now();
     ambientClock.reset();
   });
+  let paperTransform, paperInert, veilOpacity, loadingHidden, hintOpacity;
   function renderUI() {
     const p = state.progress;
     const composition = heroComposition(p, viewportWidth < 1024, scene?.shipVisualOffset);
     headingExit.render(composition.headingExit, reduced.matches, composition.headingOpacity);
     aboutReading.render(p, reduced.matches);
-    paper.style.transform = `translate3d(0,${composition.panelY * viewportHeight}px,0) scale(${composition.scaleX},${composition.scaleY})`;
-    paper.inert = composition.expansion === 0;
-    root.dataset.composition = composition.expansion.toFixed(4);
-    root.dataset.headingOpacity = composition.headingOpacity.toFixed(4);
-    root.dataset.headingExit = composition.headingExit.toFixed(4);
-    root.dataset.shipCenter = composition.center.toFixed(4);
+    const transform = `translate3d(0,${composition.panelY * viewportHeight}px,0) scale(${composition.scaleX},${composition.scaleY})`;
+    if (transform !== paperTransform) { paper.style.transform = transform; paperTransform = transform; }
+    const inert = composition.expansion === 0;
+    if (inert !== paperInert) { paper.inert = inert; paperInert = inert; }
+    if (import.meta.env.DEV) {
+      root.dataset.composition = composition.expansion.toFixed(4);
+      root.dataset.headingOpacity = composition.headingOpacity.toFixed(4);
+      root.dataset.headingExit = composition.headingExit.toFixed(4);
+      root.dataset.shipCenter = composition.center.toFixed(4);
+    }
     const veil = introVeilOpacity(state.introProgress);
-    root.style.setProperty("--hero-ocean-veil-opacity", state.ready ? veil : 1);
-    loading.hidden = state.ready && veil === 0;
-    $("#scroll-hint").style.opacity = state.ready && !state.autoplay
-      ? Math.max(0, 1 - p * 3) : 0;
-    root.dataset.phase = state.autoplay ? "atmosphere" : "ocean";
-    canvas.dataset.progress = p.toFixed(3);
-    canvas.dataset.introProgress = state.introProgress.toFixed(3);
+    const nextVeilOpacity = state.ready ? veil : 1;
+    if (nextVeilOpacity !== veilOpacity) { root.style.setProperty("--hero-ocean-veil-opacity", nextVeilOpacity); veilOpacity = nextVeilOpacity; }
+    const nextLoadingHidden = state.ready && veil === 0;
+    if (nextLoadingHidden !== loadingHidden) { loading.hidden = nextLoadingHidden; loadingHidden = nextLoadingHidden; }
+    const nextHintOpacity = state.ready && !state.autoplay ? Math.max(0, 1 - p * 3) : 0;
+    if (nextHintOpacity !== hintOpacity) { scrollHint.style.opacity = nextHintOpacity; hintOpacity = nextHintOpacity; }
+    if (import.meta.env.DEV) {
+      root.dataset.phase = state.autoplay ? "atmosphere" : "ocean";
+      canvas.dataset.progress = p.toFixed(3);
+      canvas.dataset.introProgress = state.introProgress.toFixed(3);
+    }
   }
   let unsubscribeFrame;
   function tick(now) {
@@ -216,8 +225,10 @@ export function mountOceanHero(root) {
       if(!state.autoplay)state.progress=state.target;
       return;
     }
-    state.frameMs += (elapsed * 1000 - state.frameMs) * .08;
-    canvas.dataset.frameMs = state.frameMs.toFixed(1);
+    if (import.meta.env.DEV) {
+      state.frameMs += (elapsed * 1000 - state.frameMs) * .08;
+      canvas.dataset.frameMs = state.frameMs.toFixed(1);
+    }
     const previous = state.progress;
     if (state.autoplay) {
       state.introProgress = introTimeline.advance(dt, state.ready, reduced.matches);

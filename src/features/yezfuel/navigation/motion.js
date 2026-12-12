@@ -5,15 +5,18 @@ export function mountNavigationMotion(root) {
   const abort = new AbortController(), options = {signal:abort.signal};
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
   const bar = root.querySelector('.nav_inner');
-  let travel = bar.offsetHeight + 12, move;
+  let travel = bar.offsetHeight + 12, move, lastY, lastInert;
   const context = gsap.context(() => {
     if (scrollY === 0 && !reduced.matches) gsap.set(root, {y:-travel});
     move = gsap.quickTo(root, 'y', {duration:.65, ease:'power3.out'});
   }, root);
   const sync = (immediate = false) => {
     const progress = Math.min(1, Math.max(0, scrollY / (travel * 1.6)));
-    root.inert = progress === 1;
+    const inert = progress === 1;
+    if(inert !== lastInert){root.inert = inert;lastInert = inert}
     const y = -travel * progress;
+    if(y === lastY && !immediate)return;
+    lastY = y;
     if (immediate || reduced.matches) {
       move.tween.pause();
       gsap.set(root, {y});
